@@ -1,0 +1,11 @@
+# binarios y generados (se crean con build_le\compila.cmd)
+*.exe
+build_le/target/
+build_le/src/
+rust_out/
+target/
+__pycache__/
+*.pyc
+*.bak*
+nul
+arreglo.txt

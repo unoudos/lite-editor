@@ -1,0 +1,17 @@
+Windows Registry Editor Version 5.00
+
+; Añade lite-editor a "Abrir con" y al menú contextual (clic derecho) de cualquier archivo.
+; Ajusta la ruta si mueves lite-editor.exe.
+
+[HKEY_CURRENT_USER\Software\Classes\Applications\lite-editor.exe]
+"FriendlyAppName"="lite-editor"
+
+[HKEY_CURRENT_USER\Software\Classes\Applications\lite-editor.exe\shell\open\command]
+@="\"C:\\00\\spork_studio\\workspace\\lite-editor\\lite-editor.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\*\shell\lite-editor]
+@="Editar con lite-editor"
+"Icon"="C:\\00\\spork_studio\\workspace\\lite-editor\\lite-editor.exe"
+
+[HKEY_CURRENT_USER\Software\Classes\*\shell\lite-editor\command]
+@="\"C:\\00\\spork_studio\\workspace\\lite-editor\\lite-editor.exe\" \"%1\""

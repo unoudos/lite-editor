@@ -235,6 +235,7 @@ const LANGS={
   cs:{n:'C#',c:'//',e:'',com:SL,str:DQ,kw:'using namespace class struct interface enum public private protected internal static readonly const void int long short byte float double decimal bool char string object var new this base if else for foreach while do switch case default break continue return try catch finally throw null true false async await in is as out ref params virtual override abstract sealed partial get set record yield lock'},
   kt:{n:'Kotlin',c:'//',e:'',com:SL,str:DQ,kw:'fun val var class object interface enum data sealed open abstract override private public protected internal import package if else when for while do return break continue try catch finally throw null true false in is as by init constructor companion lateinit suspend inline const typealias this super it Int Long Double Float String Boolean Unit Any'},
   go:{n:'Go',c:'//',e:'',com:SL,str:'`[^`]*`|"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])+\'',kw:'break default func interface select case defer go map struct chan else goto package switch const fallthrough if range type continue for import return var nil true false iota int int8 int16 int32 int64 uint uint8 uint16 uint32 uint64 uintptr float32 float64 complex64 complex128 string bool byte rune error any make new len cap append copy delete panic recover print println close'},
+  v:{n:'V',c:'//',e:'',com:SL,str:'"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\])*\'|`(?:\\\\.|[^`\\\\\\n])+`',kw:'as asm assert atomic break const continue defer dump else enum fn for go goto if import in interface is isreftype lock match module mut nil none or pub return rlock select shared sizeof spawn static struct true false type typeof union unsafe volatile __global __offsetof comptime int i8 i16 i32 i64 u8 u16 u32 u64 f32 f64 string bool rune byte voidptr char usize isize any map thread chan println print eprintln eprint panic exit error'},
   julia:{n:'Julia',c:'#',e:'',com:'#=[\\s\\S]*?=#|#[^\\n]*',str:'"""[\\s\\S]*?"""|"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\\\n])\'',kw:'function end if elseif else for while begin let do try catch finally return break continue module baremodule using import export struct mutable abstract primitive type macro quote const global local in isa where true false nothing missing Int Int8 Int16 Int32 Int64 Int128 UInt UInt8 UInt16 UInt32 UInt64 Float16 Float32 Float64 Bool Char String Symbol Vector Matrix Array Dict Set Tuple Any Union Number Real Integer BigInt BigFloat Nothing Function println print show length push! pop! append! size zeros ones rand sum map filter reduce collect range enumerate zip first last sort sort! unique join split replace parse string repeat typeof isempty haskey get keys values min max abs sqrt floor ceil round div mod rem open close readline readlines eof error throw'},
   fortran:{n:'Fortran',c:'!',e:'',ci:1,com:'![^\\n]*',str:'"(?:[^"\\n]|"")*"|\'(?:[^\'\\n]|\'\')*\'',kw:'program end endprogram module endmodule use implicit none contains subroutine endsubroutine function endfunction call return stop if then else elseif endif do enddo while select case endselect where endwhere forall integer real double precision complex character logical type endtype parameter dimension allocatable allocate deallocate intent in out inout pointer target save external interface endinterface only print write read open close format public private optional recursive pure elemental result exit cycle goto continue kind len size shape allocated present associated abs sqrt sin cos tan exp log log10 mod min max sum product matmul transpose dot_product trim adjustl'},
   rust:{n:'Rust',c:'//',e:'',com:SL,str:'"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\\\n])\'',kw:'fn let mut const static struct enum impl trait type use mod pub crate self Self super as in if else match while for loop break continue return where move ref dyn async await unsafe extern true false Some None Ok Err Box Vec String Option Result i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64 bool char str'},
@@ -253,7 +254,7 @@ const LANGS={
 };
 for(const k in LANGS){const L=LANGS[k];L.set=new Set(L.kw?L.kw.split(' '):[]);if(L.ci)L.re=null;
   L.re=new RegExp('('+L.com+')|('+L.str+')|(\\b\\d+(?:\\.\\d+)?\\b)|([$A-Za-z_][\\w$]*)(\\s*\\()?|(<\\?(?:php|=)?|\\?>)',L.ci?'gi':'g')}
-const EXT={xml:'xml',xsd:'xml',xsl:'xml',xslt:'xml',svg:'xml',plist:'xml',csproj:'xml',resx:'xml',xaml:'xml',json:'json',jsonc:'json',webmanifest:'json',toml:'toml',lock:'toml',yml:'yaml',yaml:'yaml',ini:'ini',cfg:'ini',conf:'ini',properties:'ini',md:'md',markdown:'md',csv:'csv',tsv:'csv',log:'csv',sql:'sql',sh:'sh',bash:'sh',zsh:'sh',bat:'bat',cmd:'bat',spk:'spork',wsk:'spork',js:'js',mjs:'js',ts:'ts',tsx:'ts',mts:'ts',py:'py',htx:'html',htv:'html',html:'html',htm:'html',php:'php',phtml:'php',css:'css',txt:'txt',c:'c',h:'c',cpp:'cpp',cc:'cpp',cxx:'cpp',hpp:'cpp',hh:'cpp',cs:'cs',kt:'kt',kts:'kt',rs:'rust',go:'go',jl:'julia',f90:'fortran',f95:'fortran',f03:'fortran',f08:'fortran',f:'fortran',for:'fortran',f77:'fortran'};
+const EXT={xml:'xml',xsd:'xml',xsl:'xml',xslt:'xml',svg:'xml',plist:'xml',csproj:'xml',resx:'xml',xaml:'xml',json:'json',jsonc:'json',webmanifest:'json',toml:'toml',lock:'toml',yml:'yaml',yaml:'yaml',ini:'ini',cfg:'ini',conf:'ini',properties:'ini',md:'md',markdown:'md',csv:'csv',tsv:'csv',log:'csv',sql:'sql',sh:'sh',bash:'sh',zsh:'sh',bat:'bat',cmd:'bat',spk:'spork',wsk:'spork',js:'js',mjs:'js',ts:'ts',tsx:'ts',mts:'ts',py:'py',htx:'html',htv:'html',html:'html',htm:'html',php:'php',phtml:'php',css:'css',txt:'txt',c:'c',h:'c',cpp:'cpp',cc:'cpp',cxx:'cpp',hpp:'cpp',hh:'cpp',cs:'cs',kt:'kt',kts:'kt',rs:'rust',go:'go',v:'v',vv:'v',vsh:'v',jl:'julia',f90:'fortran',f95:'fortran',f03:'fortran',f08:'fortran',f:'fortran',for:'fortran',f77:'fortran'};
 const langOf=n=>EXT[(n.split('.').pop()||'').toLowerCase()]||'txt';
 // .htx/.htv: si el contenido es código Spork (import, fn, html { … }) se colorea como Spork; si empieza por una etiqueta <…> es HTML
 function langFor(n,t){
@@ -370,9 +371,9 @@ document.addEventListener('selectionchange',()=>{if(document.activeElement===ta)
 ta.addEventListener('input',bmatch);ta.addEventListener('scroll',bmatch);
 
 /* ---------- LSP: servidores de lenguaje a través de lsp-bridge.exe (autocompletar, ir a definición, errores en vivo) ---------- */
-const LSPDEF={go:'gopls',c:'clangd',cpp:'clangd',rust:'rust-analyzer',py:'pylsp',ts:'typescript-language-server --stdio',js:'typescript-language-server --stdio'};
-const LSPID={go:'go',c:'c',cpp:'cpp',rust:'rust',py:'python',ts:'typescript',js:'javascript'};
-const LSPPATH='set "PATH=%PATH%;C:\\Program Files\\Go\\bin;C:\\Go\\bin;%USERPROFILE%\\go\\bin;%USERPROFILE%\\.cargo\\bin;%APPDATA%\\npm;%USERPROFILE%\\.bun\\bin;C:\\Program Files\\LLVM\\bin;C:\\msys64\\ucrt64\\bin;C:\\msys64\\mingw64\\bin;C:\\msys64\\clang64\\bin"\r\n';
+const LSPDEF={go:'gopls',v:'v-analyzer',c:'clangd',cpp:'clangd',rust:'rust-analyzer',py:'pylsp',ts:'typescript-language-server --stdio',js:'typescript-language-server --stdio'};
+const LSPID={go:'go',v:'v',c:'c',cpp:'cpp',rust:'rust',py:'python',ts:'typescript',js:'javascript'};
+const LSPPATH='set "PATH=%PATH%;C:\\Program Files\\Go\\bin;C:\\Go\\bin;%USERPROFILE%\\go\\bin;%USERPROFILE%\\.cargo\\bin;%USERPROFILE%\\.config\\v-analyzer\\bin;%APPDATA%\\npm;%USERPROFILE%\\.bun\\bin;C:\\Program Files\\LLVM\\bin;C:\\msys64\\ucrt64\\bin;C:\\msys64\\mingw64\\bin;C:\\msys64\\clang64\\bin"\r\n';
 let LSPCFG={},LSPON=true;try{LSPON=localStorage.getItem('lspon')!=='0'}catch{}
 const lspS={},lspWarned={};
 const toUri=p=>{p=String(p).replace(/\\/g,'/');return(p[0]==='/'?'file://':'file:///')+p.split('/').map(encodeURIComponent).join('/')};
@@ -380,7 +381,7 @@ const fromUri=u=>{let p=decodeURIComponent(String(u).replace(/^file:\/\//,''));i
 (async()=>{try{const V=VV();const ad=await V.env('APPDATA');if(ad){const t=await V.readFile(ad.replace(/[\\\/]+$/,'')+'\\lite-editor.lsp.json');if(t)Object.assign(LSPCFG,JSON.parse(String(t)))}}catch{}})();
 const lspCmd=l=>{const c=LSPCFG[l];return c===undefined?LSPDEF[l]:c};
 async function lspRoot(dir){
-  const V=VV(),mk=['go.mod','Cargo.toml','package.json','tsconfig.json','pyproject.toml','compile_commands.json','CMakeLists.txt','.clangd','.git'];
+  const V=VV(),mk=['go.mod','v.mod','Cargo.toml','package.json','tsconfig.json','pyproject.toml','compile_commands.json','CMakeLists.txt','.clangd','.git'];
   let d=dir;
   for(let i=0;i<8&&d;i++){
     for(const m of mk){try{if(await V.exists(d+(d.includes('\\')?'\\':'/')+m))return d}catch{}}
@@ -727,6 +728,8 @@ function checkSyntax(text,lang){
   if(lang==='php'&&(/\?>\s*\S/.test(text)||text.includes('<<<')))return[];
   if(lang==='go'&&text.includes('`'))return[];
   if(lang==='julia'||lang==='fortran')return[];
+  if(lang==='v'&&(text.includes('${')||text.includes('`')||/\br'/.test(text)))return[]; // interpolación, chars y cadenas raw de V
+
   let extra=[];if(lang==='spork'){const bl=htmlBlocks(text);if(bl.length){const js=scriptsOnly(text,bl);if(/\S/.test(js))extra=checkSyntax(js,'js');text=maskHtmlBlocks(text,bl)}}
   if(lang==='rust'&&(/'[A-Za-z_]\w*(?!['\w])/.test(text)||/\br#*"|\bb"/.test(text)))return[];
   if(/^(?:c|cpp|cs|kt)$/.test(lang)&&(/"""|\bR"|@"|\$"|`/.test(text)||/^\s*#\s*(?:if|ifdef|ifndef|define|region)/m.test(text)))return[];
@@ -1058,6 +1061,7 @@ const RUNS={py:{cmd:'python -u',ext:'py',pre:'set PYTHONIOENCODING=utf-8\r\nset 
   cpp:{ext:'cpp',pre:CPATH,build:(f,t,bx)=>cBuild(f,t,bx,true)},
   cs:{ext:'cs',pre:'set DOTNET_NOLOGO=1\r\n',build:f=>'if exist "*.csproj" (dotnet run) else if exist "..\\*.csproj" (cd .. & dotnet run) else (dotnet run --file "'+f+'")'},
   go:{ext:'go',pre:'set "PATH=%PATH%;C:\\Program Files\\Go\\bin;C:\\Go\\bin;%USERPROFILE%\\go\\bin"\r\nset GOFLAGS=-buildvcs=false\r\n',build:f=>'if exist go.mod (go run .) else if exist ..\\go.mod (go run .) else (go run "'+f+'")'},
+  v:{ext:'v',pre:'',build:f=>'if exist v.mod (v -path ".|@vlib|@vmodules" run "'+f+'") else if exist ..\\v.mod (v -path "..|@vlib|@vmodules" run "'+f+'") else (v run "'+f+'")'},
   julia:{ext:'jl',pre:'set "PATH=%PATH%;%USERPROFILE%\\.juliaup\\bin;%LOCALAPPDATA%\\Programs\\Julia\\bin"\r\n',build:f=>'if exist Project.toml (julia --project=. "'+f+'") else if exist ..\\Project.toml (julia --project=.. "'+f+'") else (julia "'+f+'")'},
   fortran:{ext:'f90',pre:'set "PATH=%PATH%;C:\\msys64\\ucrt64\\bin;C:\\msys64\\mingw64\\bin;C:\\mingw64\\bin;C:\\Program Files\\LLVM\\bin"\r\n',build:(f,t)=>{const o='"%TEMP%\\le_'+t+'.exe"';return 'set "FC="\r\nwhere gfortran >nul 2>nul && set "FC=gfortran"\r\nif not defined FC where flang >nul 2>nul && set "FC=flang"\r\nif not defined FC (echo No se encontro gfortran ni flang. Instala MSYS2: pacman -S mingw-w64-ucrt-x86_64-gcc-fortran) else (%FC% -o '+o+' "'+f+'" && '+o+')'}},
   rust:{ext:'rs',pre:'',build:(f,t)=>{const o='"%TEMP%\\le_'+t+'.exe"';return 'if exist Cargo.toml (cargo run -q) else if exist ..\\Cargo.toml (cd .. & cargo run -q) else (rustc --edition 2021 -o '+o+' "'+f+'" && '+o+')'}},
@@ -1116,6 +1120,7 @@ function linuxLines(d,file,dir,tag,rc){
     php:()=>'php '+f, spork:()=>'spork run '+f,
     js:()=>'if command -v bun >/dev/null 2>&1; then bun run '+f+'; else node '+f+'; fi',
     ts:()=>'if command -v bun >/dev/null 2>&1; then bun run '+f+'; else npx --yes tsx '+f+'; fi',
+    v:()=>'if [ -f v.mod ]; then v -path ".|@vlib|@vmodules" run '+f+'; elif [ -f ../v.mod ]; then v -path "..|@vlib|@vmodules" run '+f+'; else v run '+f+'; fi',
     julia:()=>'if [ -f Project.toml ]; then julia --project=. '+f+'; elif [ -f ../Project.toml ]; then julia --project=.. '+f+'; else julia '+f+'; fi',
     go:()=>'if [ -f go.mod ] || [ -f ../go.mod ]; then go run .; else go run '+f+'; fi',
     rust:()=>'if [ -f Cargo.toml ]; then cargo run -q; elif [ -f ../Cargo.toml ]; then (cd .. && cargo run -q); else o=/tmp/le_'+tag+'; rustc --edition 2021 -o "$o" '+f+' && "$o"; fi',
@@ -1147,6 +1152,11 @@ async function runExternal(d,opt){
     if(!d.path)throw new Error('guarda el archivo antes de compilar (el .exe se deja junto al fuente)');
     const nm=file.split(/[\\\/]/).pop().replace(/\.[^.]+$/,'')+'.exe';
     goKeep='if exist go.mod (go build -o "'+nm+'" .) else if exist ..\\go.mod (go build -o "'+nm+'" .) else (go build -o "'+nm+'" "'+file+'")\r\nif not errorlevel 1 echo Compilado: %CD%\\'+nm;
+  }
+  if(!IS_LINUX&&d.lang==='v'&&opt&&opt.keep){ // F9: «v -o» deja el .exe junto al fuente
+    if(!d.path)throw new Error('guarda el archivo antes de compilar (el .exe se deja junto al fuente)');
+    const nm=file.split(/[\\\/]/).pop().replace(/\.[^.]+$/,'')+'.exe';
+    goKeep='if exist v.mod (v -path ".|@vlib|@vmodules" -o "'+nm+'" "'+file+'") else if exist ..\\v.mod (v -path "..|@vlib|@vmodules" -o "'+nm+'" "'+file+'") else (v -o "'+nm+'" "'+file+'")\r\nif not errorlevel 1 echo Compilado: %CD%\\'+nm;
   }
   if(!IS_LINUX&&d.lang==='rust'&&opt&&opt.keep){ // F9: con Cargo.toml → cargo build --release (target\\release); sin él → rustc -o junto al fuente
     if(!d.path)throw new Error('guarda el archivo antes de compilar (el .exe se deja junto al fuente)');
@@ -1499,7 +1509,7 @@ async function runExt(){
 }
 async function compileOnly(){
   const d=docs[cur];d.text=ta.value;if(autoLang(d))d.syn=checkSyntax(d.text,d.lang);d.run=[];render();showPane('build');setPanel(true);$('p-build').textContent='';
-  if(d.lang!=='c'&&d.lang!=='cpp'&&d.lang!=='go'&&d.lang!=='rust'){blog('Compilar (F9) deja el .exe junto al fuente y por ahora solo vale para C, C++, Go y Rust.','err');return}
+  if(d.lang!=='c'&&d.lang!=='cpp'&&d.lang!=='go'&&d.lang!=='rust'&&d.lang!=='v'){blog('Compilar (F9) deja el .exe junto al fuente y por ahora solo vale para C, C++, Go, Rust y V.','err');return}
   blog(`Compilando «${d.name}»…`);
   try{await runExternal(d,{keep:true})}catch(e){reportText(e&&e.message?e.message:String(e))}
 }
@@ -1803,6 +1813,7 @@ const SYM={
   cs:[[/^\s*(?:(?:public|private|protected|internal|static|abstract|sealed|partial|readonly)\s+)*(?:class|struct|interface|enum|record)\s+(\w+)/,'C'],[/^\s*(?:(?:public|private|protected|internal|static|async|override|virtual|abstract|extern|unsafe)\s+)+[\w<>\[\],.?]+\s+(\w+)\s*\(/,'ƒ']],
   kt:[[/^\s*(?:(?:private|public|internal|protected|override|open|suspend|inline|abstract)\s+)*fun\s+(?:<[^>]*>\s*)?(?:[\w.]+\.)?(\w+)/,'ƒ'],[/^\s*(?:(?:data|sealed|enum|open|abstract|private|public|internal)\s+)*(?:class|object|interface)\s+(\w+)/,'C']],
   go:[[/^func\s+(?:\([^)]*\)\s*)?(\w+)/,'ƒ'],[/^\s*type\s+(\w+)\s+(?:struct|interface)\b/,'C'],[/^\s*type\s+(\w+)\s+/,'I']],
+  v:[[/^\s*(?:pub\s+)?fn\s+(?:\([^)]*\)\s*)?(\w+)/,'ƒ'],[/^\s*(?:pub\s+)?(?:struct|interface|enum|union)\s+(\w+)/,'C'],[/^\s*(?:pub\s+)?type\s+(\w+)/,'I']],
   julia:[[/^\s*(?:function|macro)\s+([\w.!]+)/,'ƒ'],[/^\s*(?:mutable\s+)?struct\s+(\w+)/,'C'],[/^\s*(?:abstract|primitive)\s+type\s+(\w+)/,'C'],[/^\s*(?:bare)?module\s+(\w+)/,'C'],[/^(\w+!?)\([^)]*\)\s*=[^=]/,'ƒ']],
   fortran:[[/^\s*(?:(?:pure|elemental|recursive)\s+)*(?:subroutine|function)\s+(\w+)/i,'ƒ'],[/^\s*(?:program|module)\s+(\w+)/i,'C'],[/^\s*type(?:\s*,[^:]*)?(?:\s*::)?\s+(?!is\b)(\w+)\s*$/i,'C'],[/^\s*(?:integer|real|double precision|complex|logical|character)[^:\n]*function\s+(\w+)/i,'ƒ']],
   rust:[[/^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?(?:unsafe\s+)?fn\s+(\w+)/,'ƒ'],[/^\s*(?:pub(?:\([^)]*\))?\s+)?(?:struct|enum|trait|mod|union)\s+(\w+)/,'C'],[/^\s*impl(?:<[^>]*>)?\s+(?:[\w:<>]+\s+for\s+)?([\w:]+)/,'I']],

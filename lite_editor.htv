@@ -105,6 +105,8 @@ button,select,input{font:inherit;color:var(--fg)}
 #ti::placeholder{color:#6b6b6b}#ti:disabled{opacity:.6}
 #p-build{outline:none;cursor:text}.ty{color:var(--fg);background:rgba(120,160,255,.15)}
 #mp pre[hidden]{display:none}.err{color:#d32f2f}
+#sw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}#swi{position:absolute;left:0;top:0}#swi i{position:absolute;box-sizing:border-box;border:1px solid var(--mut);border-radius:2px;pointer-events:auto;cursor:pointer}#swi i::after{content:"";position:absolute;inset:-3px}
+#swp{position:fixed;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none}
 #dg{position:absolute;inset:0;overflow:hidden;pointer-events:none}#dgi{position:absolute;left:0;right:0;top:0}
 #dgi div{position:absolute;left:0;right:0;height:var(--lh);background:rgba(229,57,53,.13);border-left:3px solid #e53935}
 #gut .er{color:#e53935;font-weight:700}
@@ -125,7 +127,7 @@ button,select,input{font:inherit;color:var(--fg)}
 #pv.max{position:fixed;inset:0;width:auto!important;max-width:none;z-index:45}
 #cmp{display:none;flex:1 1 50%;min-width:240px;flex-direction:column;border-left:2px solid var(--bd);background:var(--bg);overflow:hidden}
 #cmp.show{display:flex}
-#abt{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99}#abt .box{background:var(--ui);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:22px 34px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4);min-width:300px}#abt h2{margin:0 0 4px;font-size:26px}#abt .ver{color:var(--mut);margin-bottom:10px}#abt p{margin:8px 0}#abt a{color:var(--acc);text-decoration:none;font-weight:600}#abt a:hover{text-decoration:underline}#abt button{margin-top:10px;padding:3px 18px}
+#synp{position:fixed;right:18px;top:96px;z-index:99;background:var(--ui);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:12px 16px;box-shadow:0 8px 30px rgba(0,0,0,.4);display:grid;gap:8px;min-width:270px}#synp .sm{font-size:12px;opacity:.7}#synp label{display:flex;justify-content:space-between;align-items:center;gap:14px}#synp input[type=color]{width:48px;height:24px;padding:0;border:1px solid var(--bd);background:none}#synp .br{display:flex;gap:8px;justify-content:flex-end}#synp #synnm{flex:1;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--bd);padding:3px 6px}#abt{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99}#abt .box{background:var(--ui);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:22px 34px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4);min-width:300px}#abt h2{margin:0 0 4px;font-size:26px}#abt .ver{color:var(--mut);margin-bottom:10px}#abt p{margin:8px 0}#abt a{color:var(--acc);text-decoration:none;font-weight:600}#abt a:hover{text-decoration:underline}#abt button{margin-top:10px;padding:3px 18px}
 #cmph{display:none;gap:6px;align-items:center;padding:3px 8px;background:var(--ui);border-bottom:1px solid var(--bd)}
 #cmph button,#cmph select{background:var(--bg);border:1px solid var(--bd);border-radius:3px;padding:1px 8px}
 #cmph select{max-width:190px}#cmpn{color:var(--mut)}
@@ -149,6 +151,21 @@ body.cmpon #cmph{display:flex;border-top:1px solid var(--bd)}
 .mi:hover{background:var(--sel)}.mi.dis{color:var(--mut)}.mi.dis:hover{background:none}
 .mi .ck{width:16px;text-align:center}.mi em{margin-left:auto;padding-left:24px;font-style:normal;color:var(--mut)}
 .dd hr{border:0;border-top:1px solid var(--bd);margin:3px 0}
+
+/* ---- modo Arduino (arduino-cli) ---- */
+#ard-grp{display:none;align-items:center;gap:2px}
+[data-ard] #ard-grp{display:flex}
+[data-ard] #toolbar{border-bottom:2px solid #00979d}
+[data-ard] #menubar{box-shadow:inset 0 -1px 0 #00979d66}
+[data-ard] .tab.on{box-shadow:inset 0 2px 0 #00979d}
+[data-ard] #st{background:#00979d;color:#fff;border-top:0}
+[data-ard] #st select{background:#fff;color:#000}
+#ard-tag{color:#00979d;font-size:12px;padding:0 4px}
+.tb.ard{color:#00979d;font-weight:700}
+#b-ard.on{background:#00979d;color:#fff!important;border-color:#007a80}
+#ard-grp .ent input{width:150px}#ard-grp .tb,#ard-tag{white-space:nowrap}
+#ard-port{border:0;background:none;height:100%;max-width:170px;outline:0}
+[data-theme=qb] #ard-tag,[data-theme=qb] .tb.ard{color:#000}
 </style>
 </head>
 <body>
@@ -172,6 +189,13 @@ body.cmpon #cmph{display:flex;border-top:1px solid var(--bd)}
   <button class="tb" id="run" title="Ejecutar (F5)">▶ Run</button>
   <button class="tb" id="b-stop" title="Detener el programa en ejecución (Ctrl+F2)" hidden style="color:#c00;font-weight:bold">■ Stop</button>
   <button class="tb" id="runx" title="Ejecutar en una consola cmd externa (Mayús+F5)">▶⌂</button>
+  <button class="tb" id="runcfg" title="Configurar Run: comando y carpeta desde la que se ejecuta (como en Geany)">⚙</button>
+  <span id="ard-grp"><span class="vs"></span><b id="ard-tag" title="Modo Arduino (arduino-cli)">Arduino</b>
+    <div class="ent" title="Placa (FQBN), p. ej. arduino:avr:uno"><input id="ard-fqbn" list="ard-boards" placeholder="Placa: arduino:avr:uno" spellcheck="false" autocomplete="off"><datalist id="ard-boards"></datalist></div>
+    <div class="ent" title="Puerto de la placa"><select id="ard-port"><option value="">(sin puerto)</option></select><button id="ard-rf" title="Buscar placas conectadas">↻</button></div>
+    <button class="tb ard" id="ard-ver" title="Verificar / compilar (Ctrl+R)">✔ Verificar</button>
+    <button class="tb ard" id="ard-up" title="Compilar y subir a la placa (Ctrl+U)">➜ Subir</button></span>
+  
   <span class="vs"></span>
   <div class="ent"><input id="q" placeholder="Buscar (Ctrl+F)" spellcheck="false"><button id="b-case" title="Distinguir mayúsculas">Aa</button><button id="b-next" title="Siguiente (F3)">⏷</button><button id="b-prev" title="Anterior (Mayús+F3)">⏶</button></div>
   <div class="ent"><input id="g" placeholder="Ir a línea" spellcheck="false"></div>
@@ -179,6 +203,7 @@ body.cmpon #cmph{display:flex;border-top:1px solid var(--bd)}
   <button class="tb" id="b-fm" title="Reducir letra (Ctrl+−)">A−</button><button class="tb" id="b-fp" title="Aumentar letra (Ctrl++)">A+</button>
   <button class="tb" id="b-theme" title="Tema claro / oscuro">☀/☾</button>
   <button class="tb" id="b-old" title="Modo old (estilo QBasic)">OLD</button>
+  <button class="tb" id="b-ard" title="Modo Arduino (arduino-cli): placas, subir, librerías">ARD</button>
 </div>
 <div id="repl">
   <span>Reemplazar con:</span><div class="ent"><input id="r" spellcheck="false"></div>
@@ -188,7 +213,7 @@ body.cmpon #cmph{display:flex;border-top:1px solid var(--bd)}
 <div id="cmph"><b>Comparar con</b><select id="cmps"></select><button id="cmpo" title="Abrir otro archivo para compararlo">Abrir…</button><button id="cmpswap" title="Intercambiar lados">⇄</button><label><input type="checkbox" id="cmpsy" checked> scroll</label><span class="sp"></span><span id="cmpn"></span><button id="cmpp" title="Diferencia anterior">▲</button><button id="cmpnx" title="Diferencia siguiente">▼</button><button id="cmpx" title="Cerrar">✕</button></div>
 <div id="main">
   <div id="gut"></div>
-  <div id="wrap"><div id="cl"></div><div id="df"><div id="dfi"></div></div><div id="dg"><div id="dgi"></div></div><div id="mg"></div><pre id="fl"></pre><pre id="hl"></pre><textarea id="ta" lang="es" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+  <div id="wrap"><div id="cl"></div><div id="df"><div id="dfi"></div></div><div id="dg"><div id="dgi"></div></div><div id="mg"></div><pre id="fl"></pre><pre id="hl"></pre><div id="sw"><div id="swi"></div></div><textarea id="ta" lang="es" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
   <div id="cmp">
     <div id="cmpb"><div id="cmpw"><div id="ct"></div><pre id="cg"></pre><pre id="cc"></pre></div></div>
     <div id="cmpe"><div>Abre otro archivo para compararlo.</div><button id="cmpo2">Abrir…</button></div></div>
@@ -208,7 +233,7 @@ body.cmpon #cmph{display:flex;border-top:1px solid var(--bd)}
 <div id="st"><span id="pos"></span><span id="dgc"></span><span id="smsg"></span><span class="sp" style="flex:1"></span><select id="lang"></select></div>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), ta=$('ta'), hl=$('hl'), fl=$('fl'), gut=$('gut'), cl=$('cl'), mg=$('mg'), dgi=$('dgi');
+const $=id=>document.getElementById(id), ta=$('ta'), hl=$('hl'), fl=$('fl'), gut=$('gut'), cl=$('cl'), mg=$('mg'), dgi=$('dgi'), swi=$('swi');
 let LH=20; const PAD=8;
 const FAMS=['DejaVu Sans Mono','Consolas','Cascadia Mono','Cascadia Code','Lucida Console','Courier New','JetBrains Mono','Fira Code','Source Code Pro','Ubuntu Mono'];
 let FAM='DejaVu Sans Mono';try{const f=localStorage.getItem('slff');if(f)FAM=f}catch{}
@@ -222,20 +247,25 @@ const SL='\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/', HASH='#[^\\n]*', NONE='(?!)';
 const HC='<'+'!--[\\s\\S]*?--'+'>';
 const JSX='(?<=[=(,:\\[!&|?{};+*%<>~^-]\\s*|\\b(?:return|typeof)\\s+)\\/(?![\\/*\\s])(?:\\\\.|\\[(?:\\\\.|[^\\]\\\\\\n])*\\]|[^\\/\\\\\\n\\[])+\\/[dgimsuvy]*'+'|'+'`(?:\\\\.|[^`\\\\])*`';
 const DQ='"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'', DQO='"[^"\\n]*"';
+const CSSTR='\\$*"""[\\s\\S]*?"""|\\$?@\\$?"(?:[^"]|"")*"|\\$"(?:\\\\.|[^"\\\\\\n])*"|'; // C#: raw """…""", verbatim @"…", interpolada $"…"
 const JSSTR=DQ+'|'+JSX;
 const LANGS={
   spork:{n:'Spork',c:'#',e:'',com:'#(?![0-9a-fA-F]{3,8}\\b)[^\\n]*|(?<![^\\n])[ \\t]*\\/\\/[^\\n]*',str:DQ,kw:'fn let const var if else for while return import export class struct enum match true false null in of break continue'},
+  sb:{n:'Spork Basic',c:'//',e:'',com:SL,str:DQ,kw:'fn func let var global struct if else while for in return break continue true false try catch import int float str bool'},
   js:{n:'JavaScript',c:'//',e:'',com:SL,str:JSSTR,kw:'function let const var if else for while return import export class new true false null undefined async await break continue switch case this typeof'},
   py:{n:'Python',c:'#',e:'',com:HASH,str:DQ,kw:'def if elif else for while return import from class True False None in not and or pass lambda with as try except finally raise yield'},
   php:{n:'PHP',c:'//',e:'',com:SL+'|#[^\\n]*',str:DQ,kw:'php function class public private protected static return if elseif else foreach for while do switch case default break continue echo print new use namespace try catch finally throw require include require_once include_once true false null array isset empty unset as extends implements interface trait abstract final const fn match global and or xor self parent'},
   html:{n:'HTML',c:'<'+'!--',e:'--'+'>',com:HC,str:DQO,kw:''},
   css:{n:'CSS',c:'/*',e:'*/',com:'\\/\\*[\\s\\S]*?\\*\\/',str:DQ,kw:'color background margin padding border display position width height font top left right bottom flex grid content overflow opacity transition transform cursor outline visibility float clear order gap filter animation direction resize appearance none auto inherit initial unset block inline absolute relative fixed sticky hidden visible solid dashed dotted bold normal italic center important media import keyframes root hover focus active before after'},
   c:{n:'C',c:'//',e:'',com:SL,str:DQ,kw:'if else for while do switch case default break continue return goto sizeof typedef struct union enum static const extern volatile register inline void int char short long float double signed unsigned auto NULL true false bool'},
+  ino:{n:'Arduino (.ino)',c:'//',e:'',com:SL,str:DQ,kw:'if else for while do switch case default break continue return goto sizeof typedef struct union enum static const extern volatile register inline void int char short long float double signed unsigned auto class public private protected virtual override final template typename namespace using new delete this try catch throw nullptr true false bool constexpr setup loop pinMode digitalWrite digitalRead analogRead analogWrite analogReference delay delayMicroseconds millis micros Serial Serial1 Serial2 Serial3 Wire SPI Servo HIGH LOW INPUT OUTPUT INPUT_PULLUP LED_BUILTIN byte boolean word String attachInterrupt detachInterrupt digitalPinToInterrupt interrupts noInterrupts tone noTone pulseIn shiftOut shiftIn map constrain abs min max sq sqrt pow random randomSeed bitRead bitWrite bitSet bitClear lowByte highByte A0 A1 A2 A3 A4 A5 A6 A7 PI HEX DEC BIN OCT uint8_t uint16_t uint32_t uint64_t int8_t int16_t int32_t int64_t size_t PROGMEM F'},
   cpp:{n:'C++',c:'//',e:'',com:SL,str:DQ,kw:'if else for while do switch case default break continue return goto sizeof typedef struct union enum static const extern volatile register inline void int char short long float double signed unsigned auto class public private protected virtual override final template typename namespace using new delete this try catch throw nullptr true false bool constexpr noexcept operator friend explicit mutable decltype std'},
-  cs:{n:'C#',c:'//',e:'',com:SL,str:DQ,kw:'using namespace class struct interface enum public private protected internal static readonly const void int long short byte float double decimal bool char string object var new this base if else for foreach while do switch case default break continue return try catch finally throw null true false async await in is as out ref params virtual override abstract sealed partial get set record yield lock'},
+  cs:{n:'C#',c:'//',e:'',com:SL+'|'+HASH,str:CSSTR+DQ,kw:'using namespace class struct interface enum public private protected internal static readonly const void int long short byte float double decimal bool char string object var new this base if else for foreach while do switch case default break continue return try catch finally throw null true false async await in is as out ref params virtual override abstract sealed partial get set record yield lock delegate event explicit implicit operator unsafe checked unchecked fixed goto stackalloc sizeof typeof nameof extern volatile uint ulong ushort sbyte nint nuint dynamic with required'},
   kt:{n:'Kotlin',c:'//',e:'',com:SL,str:DQ,kw:'fun val var class object interface enum data sealed open abstract override private public protected internal import package if else when for while do return break continue try catch finally throw null true false in is as by init constructor companion lateinit suspend inline const typealias this super it Int Long Double Float String Boolean Unit Any'},
   go:{n:'Go',c:'//',e:'',com:SL,str:'`[^`]*`|"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])+\'',kw:'break default func interface select case defer go map struct chan else goto package switch const fallthrough if range type continue for import return var nil true false iota int int8 int16 int32 int64 uint uint8 uint16 uint32 uint64 uintptr float32 float64 complex64 complex128 string bool byte rune error any make new len cap append copy delete panic recover print println close'},
   v:{n:'V',c:'//',e:'',com:SL,str:'"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\])*\'|`(?:\\\\.|[^`\\\\\\n])+`',kw:'as asm assert atomic break const continue defer dump else enum fn for go goto if import in interface is isreftype lock match module mut nil none or pub return rlock select shared sizeof spawn static struct true false type typeof union unsafe volatile __global __offsetof comptime int i8 i16 i32 i64 u8 u16 u32 u64 f32 f64 string bool rune byte voidptr char usize isize any map thread chan println print eprintln eprint panic exit error'},
+  java:{n:'Java',c:'//',e:'',com:SL,str:DQ,kw:'abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while var record sealed permits yield null true false String Object System'},
+  lua:{n:'Lua',c:'--',e:'',com:'--\\[\\[[\\s\\S]*?\\]\\]|--[^\\n]*',str:'\\[\\[[\\s\\S]*?\\]\\]|"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'',kw:'and break do else elseif end false for function goto if in local nil not or repeat return then true until while self require print pairs ipairs table string math os io type tostring tonumber setmetatable getmetatable pcall error assert'},
   julia:{n:'Julia',c:'#',e:'',com:'#=[\\s\\S]*?=#|#[^\\n]*',str:'"""[\\s\\S]*?"""|"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\\\n])\'',kw:'function end if elseif else for while begin let do try catch finally return break continue module baremodule using import export struct mutable abstract primitive type macro quote const global local in isa where true false nothing missing Int Int8 Int16 Int32 Int64 Int128 UInt UInt8 UInt16 UInt32 UInt64 Float16 Float32 Float64 Bool Char String Symbol Vector Matrix Array Dict Set Tuple Any Union Number Real Integer BigInt BigFloat Nothing Function println print show length push! pop! append! size zeros ones rand sum map filter reduce collect range enumerate zip first last sort sort! unique join split replace parse string repeat typeof isempty haskey get keys values min max abs sqrt floor ceil round div mod rem open close readline readlines eof error throw'},
   fortran:{n:'Fortran',c:'!',e:'',ci:1,com:'![^\\n]*',str:'"(?:[^"\\n]|"")*"|\'(?:[^\'\\n]|\'\')*\'',kw:'program end endprogram module endmodule use implicit none contains subroutine endsubroutine function endfunction call return stop if then else elseif endif do enddo while select case endselect where endwhere forall integer real double precision complex character logical type endtype parameter dimension allocatable allocate deallocate intent in out inout pointer target save external interface endinterface only print write read open close format public private optional recursive pure elemental result exit cycle goto continue kind len size shape allocated present associated abs sqrt sin cos tan exp log log10 mod min max sum product matmul transpose dot_product trim adjustl'},
   rust:{n:'Rust',c:'//',e:'',com:SL,str:'"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\\\n])\'',kw:'fn let mut const static struct enum impl trait type use mod pub crate self Self super as in if else match while for loop break continue return where move ref dyn async await unsafe extern true false Some None Ok Err Box Vec String Option Result i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64 bool char str'},
@@ -254,7 +284,7 @@ const LANGS={
 };
 for(const k in LANGS){const L=LANGS[k];L.set=new Set(L.kw?L.kw.split(' '):[]);if(L.ci)L.re=null;
   L.re=new RegExp('('+L.com+')|('+L.str+')|(\\b\\d+(?:\\.\\d+)?\\b)|([$A-Za-z_][\\w$]*)(\\s*\\()?|(<\\?(?:php|=)?|\\?>)',L.ci?'gi':'g')}
-const EXT={xml:'xml',xsd:'xml',xsl:'xml',xslt:'xml',svg:'xml',plist:'xml',csproj:'xml',resx:'xml',xaml:'xml',json:'json',jsonc:'json',webmanifest:'json',toml:'toml',lock:'toml',yml:'yaml',yaml:'yaml',ini:'ini',cfg:'ini',conf:'ini',properties:'ini',md:'md',markdown:'md',csv:'csv',tsv:'csv',log:'csv',sql:'sql',sh:'sh',bash:'sh',zsh:'sh',bat:'bat',cmd:'bat',spk:'spork',wsk:'spork',js:'js',mjs:'js',ts:'ts',tsx:'ts',mts:'ts',py:'py',htx:'html',htv:'html',html:'html',htm:'html',php:'php',phtml:'php',css:'css',txt:'txt',c:'c',h:'c',cpp:'cpp',cc:'cpp',cxx:'cpp',hpp:'cpp',hh:'cpp',cs:'cs',kt:'kt',kts:'kt',rs:'rust',go:'go',v:'v',vv:'v',vsh:'v',jl:'julia',f90:'fortran',f95:'fortran',f03:'fortran',f08:'fortran',f:'fortran',for:'fortran',f77:'fortran'};
+const EXT={xml:'xml',xsd:'xml',xsl:'xml',xslt:'xml',svg:'xml',plist:'xml',csproj:'xml',resx:'xml',xaml:'xml',json:'json',jsonc:'json',webmanifest:'json',toml:'toml',lock:'toml',yml:'yaml',yaml:'yaml',ini:'ini',cfg:'ini',conf:'ini',properties:'ini',md:'md',markdown:'md',csv:'csv',tsv:'csv',log:'csv',sql:'sql',sh:'sh',bash:'sh',zsh:'sh',bat:'bat',cmd:'bat',spk:'spork',wsk:'spork',sb:'sb',js:'js',mjs:'js',ts:'ts',tsx:'ts',mts:'ts',py:'py',htx:'html',htv:'html',html:'html',htm:'html',php:'php',phtml:'php',css:'css',txt:'txt',c:'c',h:'c',cpp:'cpp',ino:'ino',pde:'ino',cc:'cpp',cxx:'cpp',hpp:'cpp',hh:'cpp',cs:'cs',kt:'kt',kts:'kt',rs:'rust',go:'go',v:'v',vv:'v',vsh:'v',jl:'julia',java:'java',lua:'lua',f90:'fortran',f95:'fortran',f03:'fortran',f08:'fortran',f:'fortran',for:'fortran',f77:'fortran'};
 const langOf=n=>EXT[(n.split('.').pop()||'').toLowerCase()]||'txt';
 // .htx/.htv: si el contenido es código Spork (import, fn, html { … }) se colorea como Spork; si empieza por una etiqueta <…> es HTML
 function langFor(n,t){
@@ -332,7 +362,85 @@ function sync(){
   dgi.style.transform=dfi.style.transform=`translateY(${-ta.scrollTop}px)`;
   for(const e of [hl,fl,gut]){e.scrollTop=ta.scrollTop} hl.scrollLeft=fl.scrollLeft=ta.scrollLeft;
   mg.style.left=(PAD+80*CW-ta.scrollLeft)+'px'; mg.style.display=showMargin?'':'none';
-  placeCL();
+  placeCL(); drawColors();
+}
+/* ---------- muestra de color junto a "#0d47a1", rgb(…) ---------- */
+let swText=null, swLines=[];
+const SW_RE=/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\brgba?\(\s*\d[\d\s.,%\/]*\)/g;
+const vcol=(s,n)=>{let c=0;for(let i=0;i<n;i++)c+=s[i]==='\t'?4-c%4:1;return c};   // columna en pantalla (tabuladores de 4)
+// dónde empieza el comentario de la línea (según el lenguaje), o -1
+function comStart(s){
+  const d=docs[cur], L=LANGS[d.lang==='html'?'js':d.lang]||LANGS.txt, re=L.re; let m;
+  re.lastIndex=0;
+  while((m=re.exec(s))){if(m[0]==='')break;if(m[1])return m.index}
+  return -1;
+}
+/* clic en el recuadro: selector de color; se reescribe el literal en el mismo formato (se puede deshacer) */
+const swp=document.createElement('input'); swp.type='color'; swp.id='swp'; swp.tabIndex=-1; document.body.appendChild(swp);
+let swEdit=null;
+// color escrito en el código -> [r,g,b,alfa o null]
+function swParse(c){
+  if(c[0]==='#'){
+    let h=c.slice(1); if(h.length<5)h=[...h].map(x=>x+x).join('');
+    return [0,2,4].map(i=>parseInt(h.substr(i,2),16)).concat(h.length===8?h.slice(6):null);
+  }
+  const v=c.slice(c.indexOf('(')+1,-1).split(/[\s,\/]+/).filter(Boolean);
+  return v.slice(0,3).map(x=>Math.min(255,Math.round(x.endsWith('%')?parseFloat(x)*2.55:+x))).concat(v.length>3?v[3]:null);
+}
+// color nuevo (#rrggbb del selector) con el formato del antiguo, conservando la transparencia
+function swFormat(viejo,hex){
+  const old=swParse(viejo), [r,g,b]=swParse(hex);
+  if(viejo[0]!=='#')return old[3]===null?`rgb(${r}, ${g}, ${b})`:`rgba(${r}, ${g}, ${b}, ${old[3]})`;
+  const out=hex.slice(1)+(old[3]||'');
+  return '#'+(/[A-F]/.test(viejo)?out.toUpperCase():out.toLowerCase());
+}
+swi.addEventListener('mousedown',e=>e.preventDefault());
+swi.addEventListener('click',e=>{
+  const i=e.target.closest('i'); if(!i)return;
+  swEdit={n:+i.dataset.n,a:+i.dataset.a,c:i.dataset.c,doc:docs[cur]};
+  swp.value='#'+swParse(swEdit.c).slice(0,3).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const r=i.getBoundingClientRect(); swp.style.left=r.left+'px'; swp.style.top=r.bottom+'px';
+  try{swp.showPicker()}catch{swp.click()}
+});
+swp.addEventListener('change',()=>{
+  const x=swEdit; if(!x||x.doc!==docs[cur])return;
+  const lines=ta.value.split('\n'); let s=x.a; for(let k=0;k<x.n;k++)s+=lines[k].length+1;
+  if(ta.value.substr(s,x.c.length)!==x.c)return;           // el texto cambió mientras tanto
+  const nuevo=swFormat(x.c,swp.value); if(nuevo===x.c)return;
+  const d=nuevo.length-x.c.length, mv=p=>p>s?p+d:p, a=mv(ta.selectionStart), b=mv(ta.selectionEnd), top=ta.scrollTop, left=ta.scrollLeft;
+  replaceRange(s,s+x.c.length,nuevo,a,b);
+  ta.scrollTop=top; ta.scrollLeft=left; sync();
+  x.c=nuevo;
+});
+function drawColors(){
+  if(ta.value!==swText){swText=ta.value;swLines=swText.split('\n')}
+  const first=Math.max(0,Math.floor(ta.scrollTop/LH)-1), last=Math.min(swLines.length,first+Math.ceil(ta.clientHeight/LH)+3);
+  const size=Math.max(6,Math.floor(LH*.6));
+  let h='';
+  for(let n=first;n<last;n++){
+    const s=swLines[n]; if(s.length>2000||(s.indexOf('#')<0&&s.indexOf('rgb')<0))continue;
+    SW_RE.lastIndex=0; let m; const cols=[];
+    while((m=SW_RE.exec(s))){
+      const a=m.index, q=s[a-1], quoted=q==='"'||q==="'"||q==='`';
+      if(m[0][0]==='#'){
+        if(/[\w&#]/.test(q||''))continue;                                   // x#abc, &#123;
+        if(m[0].length<6&&!quoted&&!/:\s*$/.test(s.slice(0,a)))continue;    // #123 suelto no es un color
+      }
+      if(CSS.supports('color',m[0]))cols.push({c:m[0],a,n});
+    }
+    if(!cols.length)continue;
+    // con comentario detrás, el recuadro va en el hueco entre el código y el comentario; si no, al final de la línea
+    const com=comStart(s), code=com>0?s.slice(0,com).trimEnd().length:0, gap=com>0?vcol(s,com)-vcol(s,code):0;
+    let before=0, after=0;
+    const antes=gap>0?cols.filter(x=>x.a<com).length:0, paso=antes?Math.min(size+3,gap*CW/antes):0;
+    for(const x of cols){
+      let left, sz=size;
+      if(antes&&x.a<com){sz=Math.max(4,Math.min(size,Math.floor(paso)));left=PAD+vcol(s,code)*CW+paso*before++ +(paso-sz)/2}
+      else{left=PAD+(vcol(s,s.trimEnd().length)+1+after)*CW;after+=2}
+      h+=`<i title="Cambiar color" data-n="${x.n}" data-a="${x.a}" data-c="${x.c}" style="left:${left}px;top:${PAD+n*LH+Math.round((LH-sz)/2)}px;width:${sz}px;height:${sz}px;background:${x.c}"></i>`;
+    }
+  }
+  swi.innerHTML=h; swi.style.transform=`translate(${-ta.scrollLeft}px,${-ta.scrollTop}px)`;
 }
 function placeCL(){
   const ln=ta.value.slice(0,ta.selectionStart).split('\n').length;
@@ -423,7 +531,7 @@ function lspStart(lang,root){
   const S=lspS[key]={key,cmd,root,id:null,seq:0,pend:{},ready:false,failed:false,open:{},caps:{}};
   S.readyP=(async()=>{
     try{
-      if(IS_LINUX){const A0=(window.__vspk_args||[]).map(String).find(a=>/lite_editor\.htv$/i.test(a));const hd=A0?A0.replace(/[\\\/][^\\\/]*$/,''):'.';
+      if(IS_LINUX){const A0=(window.__spkui_args||[]).map(String).find(a=>/lite_editor\.htv$/i.test(a));const hd=A0?A0.replace(/[\\\/][^\\\/]*$/,''):'.';
         S.id=await runCmd('export PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin:$HOME/go/bin:$HOME/.bun/bin:/usr/local/go/bin"\ncd \''+root.replace(/'/g,"'\\''")+'\'\npython3 \''+hd+'/lsp-bridge.py\' '+cmd,false)}
       else S.id=await runCmd('chcp 65001 >nul\r\n'+LSPPATH+'cd /d "'+root+'"\r\n"%~dp0lsp-bridge.exe" '+cmd,false);
       procWatch(S.id,x=>lspMsg(S,x));
@@ -529,7 +637,7 @@ function tabs(){
 }
 function mdAuto(){const d=docs[cur];if(!d)return;const on=$('pv').classList.contains('show');
   if(d.lang==='md')mdShow(d);
-  else if(d.lang==='html'&&d.text.trim()){if(cmpOpen)return;pvRef=d;$('pv').classList.add('show');$('pvf').srcdoc=pvDoc(d.text);sync()}
+  else if(d.lang==='html'&&d.text.trim()){if(cmpOpen)return;pvRef=d;$('pv').classList.add('show');pvSet(d);sync()}
   else if(on&&pvRef&&(pvRef.lang==='md'||pvRef.lang==='html'))pvClose()}
 function load(){const prev=curRef;curRef=docs[cur];if(cmpOpen&&(cmpDoc===curRef||!docs.includes(cmpDoc)))cmpDoc=(prev&&prev!==curRef&&docs.includes(prev))?prev:(docs.find(d=>d!==curRef)||null);ta.value=docs[cur].text;docs[cur].syn=checkSyntax(docs[cur].text,docs[cur].lang);$('lang').value=docs[cur].lang;tabs();render();ta.focus();ta.setSelectionRange(0,0);pos();try{mdAuto()}catch{}}
 function newDoc(){docs[cur].text=ta.value;docs.push({name:'sin título',lang:'spork',text:'',handle:null,dirty:false,auto:true});cur=docs.length-1;load();status('Se ha abierto un archivo nuevo: «sin título».')}
@@ -562,7 +670,7 @@ async function openUrl(u){
 async function save(as){
   const d=docs[cur]; d.text=ta.value;
   try{
-    if(d.path&&as!==true&&window.__vspk){await window.__vspk.writeFile(d.path,fileText(d))}
+    if(d.path&&as!==true&&window.__spkui){await window.__spkui.writeFile(d.path,fileText(d))}
     else if(window.showSaveFilePicker){
       if(!d.handle||as===true){d.handle=await showSaveFilePicker({suggestedName:d.name});d.name=d.handle.name;d.path=null;d.lang=langOf(d.name);$('lang').value=d.lang}
       const w=await d.handle.createWritable();await w.write(d.text);await w.close();
@@ -570,7 +678,7 @@ async function save(as){
     d.dirty=false; tabs(); render(); status('Archivo guardado: '+d.name);
   }catch(e){if(e.name!=='AbortError')status('Error al guardar: '+e.message)}
 }
-// Puntos de entrada para abrir directamente un archivo (vspk, línea de comandos, asociación de archivos):
+// Puntos de entrada para abrir directamente un archivo (spkui, línea de comandos, asociación de archivos):
 window.sporkOpen=(nameOrUrl,text)=>text==null?openUrl(nameOrUrl):add(nameOrUrl,text,null);
 if('launchQueue' in window)launchQueue.setConsumer(async p=>{for(const h of p.files||[])add(h.name,await(await h.getFile()).text(),h)});
 addEventListener('dragover',e=>e.preventDefault());
@@ -727,7 +835,7 @@ function checkSyntax(text,lang){
   if(lang==='py'&&(text.includes('"'+'""')||text.includes("'"+"''")))return[];
   if(lang==='php'&&(/\?>\s*\S/.test(text)||text.includes('<<<')))return[];
   if(lang==='go'&&text.includes('`'))return[];
-  if(lang==='julia'||lang==='fortran')return[];
+  if(lang==='julia'||lang==='fortran'||lang==='lua')return[];
   if(lang==='v'&&(text.includes('${')||text.includes('`')||/\br'/.test(text)))return[]; // interpolación, chars y cadenas raw de V
 
   let extra=[];if(lang==='spork'){const bl=htmlBlocks(text);if(bl.length){const js=scriptsOnly(text,bl);if(/\S/.test(js))extra=checkSyntax(js,'js');text=maskHtmlBlocks(text,bl)}}
@@ -848,6 +956,32 @@ function pvDoc(t){
   const m=/<head[^>]*>/i.exec(t)||/<html[^>]*>/i.exec(t)||/<!doctype[^>]*>/i.exec(t);
   return m?t.slice(0,m.index+m[0].length)+HOOK+t.slice(m.index+m[0].length):HOOK+t;
 }
+/* Vista previa del panel (srcdoc): las rutas relativas no apuntan a la carpeta del archivo. Si está guardado, se meten
+   dentro los <script src="…"> (también type="text/spork") y <link rel="stylesheet" href="…"> locales: assets/ui.js, sporkc.js… */
+const pvCache=new Map();let pvSeqN=0;
+const pvRel=u=>u&&!/^([a-z][\w+.-]*:|\/\/|\/|#)/i.test(u);
+async function pvRead(dir,u){
+  const f=dir+'\\'+u.split(/[?#]/)[0].replace(/\//g,'\\'),c=pvCache.get(f),now=Date.now();
+  if(c&&now-c.t<3000)return c.v;
+  let v=null;try{const t=await VV().readFile(f);v=t==null?null:String(t)}catch{}
+  pvCache.set(f,{t:now,v});return v;
+}
+async function pvInline(d,t){
+  if(!d||!d.path)return null;
+  const dir=dirOf(d.path),reS=/<script\b([^>]*?)\bsrc\s*=\s*["']([^"']+)["']([^>]*)>\s*<\/script>/gi,reL=/<link\b[^>]*>/gi;
+  let hit=false;const jobs=[];
+  t.replace(reS,(m,a,u,b)=>{if(pvRel(u)){hit=true;jobs.push(pvRead(dir,u))}return m});
+  t.replace(reL,m=>{const r=/\brel\s*=\s*["']?stylesheet/i.test(m),h=/\bhref\s*=\s*["']([^"']+)["']/i.exec(m);if(r&&h&&pvRel(h[1])){hit=true;jobs.push(pvRead(dir,h[1]))}return m});
+  if(!hit)return null;
+  const got=await Promise.all(jobs);let i=0;
+  t=t.replace(reS,(m,a,u,b)=>{if(!pvRel(u))return m;const v=got[i++];if(v==null)return m;return'<script'+a+b+'>'+v.replace(/<\/script/gi,'<\\/script')+'</'+'script>'});
+  t=t.replace(reL,m=>{const r=/\brel\s*=\s*["']?stylesheet/i.test(m),h=/\bhref\s*=\s*["']([^"']+)["']/i.exec(m);if(!(r&&h&&pvRel(h[1])))return m;const v=got[i++];if(v==null)return m;return'<style>'+v.replace(/<\/style/gi,'<\\/style')+'</style>'});
+  return t;
+}
+function pvSet(d){ // pinta ya y, si hay archivos locales, repinta con ellos dentro
+  const n=++pvSeqN;$('pvf').srcdoc=pvDoc(d.text);
+  pvInline(d,d.text).then(t=>{if(t!=null&&n===pvSeqN&&pvRef===d)$('pvf').srcdoc=pvDoc(t)}).catch(()=>{});
+}
 const looksHtml=t=>{t=t.trimStart();return t[0]==='<'&&/^<(!doctype|html|head|body|[a-z][\w-]*[\s>\/])/i.test(t)};
 function autoLang(d){ // un documento sin título que parece HTML pasa a HTML
   if(d.auto&&d.lang!=='html'&&looksHtml(d.text)){d.lang='html';if(d===docs[cur])$('lang').value='html';return true}
@@ -929,13 +1063,13 @@ img{max-width:100%}a{color:${dark?'#6cb6ff':'#0969da'}}hr{border:0;border-top:1p
 }
 function mdShow(d){pvRef=d;let y=0;try{y=$('pvf').contentWindow.scrollY||0}catch{}$('pv').classList.add('show');$('pvf').srcdoc=mdDoc(d.text,y);sync()}
 let pvRef=null,pvT=0;
-function preview(d){if(d.lang==='md'){if(cmpOpen)toggleCmp();mdShow(d);return}if(cmpOpen)toggleCmp();pvRef=d;d.run=[];render();$('pv').classList.add('show');$('pvf').srcdoc=pvDoc(d.text);sync()}
+function preview(d){if(d.lang==='md'){if(cmpOpen)toggleCmp();mdShow(d);return}if(cmpOpen)toggleCmp();pvRef=d;d.run=[];render();$('pv').classList.add('show');pvSet(d);sync()}
 function pvClose(){$('pv').classList.remove('show','max');try{$('pvm').textContent='⤢'}catch{}sync()}
 let pvWin=null,OUT=true;try{OUT=localStorage.getItem('slo')!=='0'}catch{}
 let vwN=0;
 const dirOf=f=>f.replace(/[\\\/][^\\\/]*$/,'');
-async function appDirAsk(){ // una sola vez: señalar lite_editor.htv para saber su carpeta (vspk solo ejecuta ficheros de ahí)
-  const V=window.__vspk;
+async function appDirAsk(){ // una sola vez: señalar lite_editor.htv para saber su carpeta (spkui solo ejecuta ficheros de ahí)
+  const V=window.__spkui;
   blog('Señala el archivo lite_editor.htv (solo esta vez) para localizar la carpeta del editor.');
   let f=null;try{f=await V.dialog({kind:'open',type:'open',title:'Señala lite_editor.htv (carpeta del editor)',filter:['htv']})}catch(e){blog('Diálogo: '+(e&&e.message||e),'err')}
   if(f&&typeof f==='object')f=f.path||f[0]||null;
@@ -943,16 +1077,16 @@ async function appDirAsk(){ // una sola vez: señalar lite_editor.htv para saber
   const d=dirOf(String(f));try{localStorage.setItem('sled',d)}catch{}return d;
 }
 async function runCmd(lines,ask=true){ // ejecuta un .cmd temporal en la carpeta del editor (procOpen solo ejecuta ficheros de ahí)
-  const V=window.__vspk;if(!V||!V.invoke)throw new Error('sin API vspk');
+  const V=window.__spkui;if(!V||!V.invoke)throw new Error('sin API spkui');
   const join=(a,n)=>a?a.replace(/[\\\/]+$/,'')+(a.includes('\\')?'\\':'/')+n:n;
-  const AD=((window.__vspk_args||[]).map(String).find(a=>a.startsWith('@dir='))||'').slice(5); // el lanzador la pasa; vspk NO escapa args[0] y pierde las «\»
+  const AD=((window.__spkui_args||[]).map(String).find(a=>a.startsWith('@dir='))||'').slice(5); // el lanzador la pasa; spkui NO escapa args[0] y pierde las «\»
   const me='lite_editor.htv';
   let cfg='';try{const ad=await V.env('APPDATA');if(ad)cfg=join(ad,'lite-editor.dir')}catch{}
   const cand=[];const add=d=>{if(d!=null&&!cand.includes(d))cand.push(d)};
   if(AD)add(AD);
-  try{const A0=(window.__vspk_args||[]).map(String).find(a=>/lite_editor\.htv$/i.test(a));if(A0)add(A0.replace(/[\\\/][^\\\/]*$/,''))}catch{}   // carpeta del propio .htv (primer argumento; imprescindible en Linux)
+  try{const A0=(window.__spkui_args||[]).map(String).find(a=>/lite_editor\.htv$/i.test(a));if(A0)add(A0.replace(/[\\\/][^\\\/]*$/,''))}catch{}   // carpeta del propio .htv (primer argumento; imprescindible en Linux)
   try{const la=await V.env('LOCALAPPDATA');if(la)add(join(la,'lite-editor'))}catch{} // donde lite-editor.exe extrae el editor
-  if(cfg){try{const t=await V.readFile(cfg);if(t)add(String(t).trim())}catch{}} // carpeta recordada (localStorage no persiste: el puerto de vspk cambia)
+  if(cfg){try{const t=await V.readFile(cfg);if(t)add(String(t).trim())}catch{}} // carpeta recordada (localStorage no persiste: el puerto de spkui cambia)
   try{const e=await V.env('LITE_EDITOR_DIR');if(e)add(e)}catch{}
   add('');['C:\\opt\\lite-editor','C:\\00\\spork_studio\\workspace\\lite-editor'].forEach(add);
   const cmd='.spk_'+Date.now().toString(36)+(++vwN)+(IS_LINUX?'.sh':'.cmd');lastRunName=cmd;const txt0=0,txt=IS_LINUX?'#!/bin/bash\n'+lines+'\nrm -f "$0"\n':'@echo off\r\n'+lines+'\r\n(goto) 2>nul & del "%~f0"\r\n';
@@ -971,35 +1105,37 @@ async function runCmd(lines,ask=true){ // ejecuta un .cmd temporal en la carpeta
   if(ask&&!asked){const nd=await appDirAsk();if(nd){try{await V.writeFile(join(nd,cmd),txt);const id=await V.invoke('procOpen',{path:cmd});if(cfg){try{await V.writeFile(cfg,nd)}catch{}}return id}catch(e){last=(e&&e.message||String(e))}}}
   throw new Error(last+(trace.length?' ['+trace.join(' · ')+']':''));
 }
-async function startDetached(target){ // «start» de Windows: abre un archivo (con vspk) o una URL sin esperar
-  const V=window.__vspk;
+async function startDetached(target){ // «start» de Windows: abre un archivo (con spkui) o una URL sin esperar
+  const V=window.__spkui;
   if(IS_LINUX){await runCmd('xdg-open "'+target+'" >/dev/null 2>&1 &',false);return}
   try{await runCmd('start "" "'+target+'"',false);return}catch{}
   try{const r=await V.invoke('shell',{cmd:'cmd',args:['/c','start','',target],timeout:10});if(!(r&&r.error))return}catch{}
   await runCmd('start "" "'+target+'"',true);
 }
-async function openVspk(d){ // ventana vspk independiente: .htv temporal + .cmd que lo abre
-  const V=window.__vspk;if(!V||!V.invoke)return false;
+async function openSpkui(d){ // ventana spkui independiente: .htv temporal + .cmd que lo abre
+  const V=window.__spkui;if(!V||!V.invoke)return false;
   const id=Date.now().toString(36)+(++vwN),title=(d.name||'vista previa').replace(/[\r\n:<]/g,' ');
   const body='title: '+title+'\nwidth: 1000\nheight: 760\ndevtools: true\n\n'+d.text;
   const join=(a,n)=>a?a.replace(/[\\\/]+$/,'')+(a.includes('\\')?'\\':'/')+n:n;
   try{
     let tmp='';try{tmp=(await V.env('TEMP'))||(await V.env('TMP'))||''}catch{}
     if(!tmp)throw new Error('no hay carpeta TEMP');
-    const htv=join(tmp,'spk_pv_'+id+'.htv');
+    // junto al archivo (si está guardado): así assets/ui.js, assets/sporkc.js… se encuentran; si no, en TEMP
+    const htv=d.path?join(dirOf(d.path),'.spk_pv.htv'):join(tmp,'spk_pv_'+id+'.htv');
     await V.writeFile(htv,body);
     await startDetached(htv);
-    blog('Abierto en una ventana vspk aparte (F12 allí para ver errores).');
+    blog('Abierto en una ventana spkui aparte (F12 allí para ver errores).');
     return true;
-  }catch(e){blog('Ventana vspk: '+(e&&e.message||e),'err');status('No se pudo abrir la ventana aparte: '+(e&&e.message||e))}
+  }catch(e){blog('Ventana spkui: '+(e&&e.message||e),'err');status('No se pudo abrir la ventana aparte: '+(e&&e.message||e))}
   return false;
 }
 // ---- Run de verdad (como Geany): lanza el intérprete y muestra su salida en «Salida» ----
 // ---- C / C++: dependencias (#include "x.h" → x.c), entornos (gcc, clang, zig, tcc, cl; MSYS2/MinGW/TDM en PATH) y órdenes propias
 const CPATH='set "PATH=%PATH%;C:\\msys64\\ucrt64\\bin;C:\\msys64\\mingw64\\bin;C:\\msys64\\clang64\\bin;C:\\mingw64\\bin;C:\\TDM-GCC-64\\bin;C:\\Program Files\\LLVM\\bin;C:\\tcc;C:\\zig"\r\n';
 const CLIBS={'math.h':'-lm','pthread.h':'-lpthread','winsock2.h':'-lws2_32','ws2tcpip.h':'-lws2_32','sqlite3.h':'-lsqlite3','curl/curl.h':'-lcurl','zlib.h':'-lz','gdiplus.h':'-lgdiplus','mmsystem.h':'-lwinmm','conio.h':''};
+const q0=x=>'"'+x+'"';
 async function cExtra(d,file,dir){
-  const V=window.__vspk,cpp=d.lang==='cpp',out={srcs:[],libs:[],flags:'',custom:'',notes:[]};
+  const V=window.__spkui,cpp=d.lang==='cpp',out={srcs:[],libs:[],flags:'',custom:'',notes:[]};
   const sep=a=>a.includes('\\')?'\\':'/',join=(a,n)=>a.replace(/[\\\/]+$/,'')+sep(a)+n,low=x=>x.toLowerCase().replace(/\//g,'\\');
   const head=d.text.split(/\r?\n/).slice(0,40);
   for(const l of head){ // órdenes propias en cabecera: «// build: …», «// flags: …», «// src: a.c b.c», «// run: …»
@@ -1032,6 +1168,13 @@ async function cExtra(d,file,dir){
     }
   };
   await walk(d.text,dir,0);
+  { // spkui: si el fuente (o lo que incluye) usa spkui, se busca spkui.dll; en C se enlaza, en C++ (spkui.hpp) se carga en ejecución
+    const alls=d.text+' '+out.notes.join(' ');const uC=/#\s*include\s*"[^"]*spkui_(?:ui|dll)\.h"/.test(d.text),uP=/#\s*include\s*"[^"]*spkui(?:_ui)?\.hpp"/.test(d.text);
+    if(uC||uP){let a=dir;for(let i=0;i<6&&a;i++){let hit='';for(const r of [a,join(a,'target\\release'),join(a,'bin')]){const p=join(r,'spkui.dll');if(await exists(p)){hit=p;break}}
+        if(hit){out.dll=hit;if(uC)out.libs.push(q0(hit));out.notes.push('spkui.dll ('+hit+')');break}
+        const up=dirOf(a);if(!up||up===a)break;a=up}
+      if(!out.dll)out.notes.push('spkui.dll no encontrada (pon «// flags: ruta\\spkui.dll»)')}
+  }
   out.libs=[...new Set(out.libs)].filter(Boolean);
   return out;
 }
@@ -1047,7 +1190,8 @@ function cBuild(f,t,bx,cpp){
   let b='set "LE_CC="\r\n';
   const names=cpp?['g++','clang++','zig','tcc']:['gcc','clang','zig','tcc'];
   names.forEach((n,i)=>{b+='if not defined LE_CC where '+n+' >nul 2>&1 && set "LE_CC='+cc[i]+'"\r\n'});
-  const run=bx.noRun?'echo Compilado: '+o.replace(/"/g,''):(bx.run?bx.run.replace(/%o/g,o):o);
+  const dllc=bx.dll?'copy /y '+q(bx.dll)+' '+(bx.out?q(bx.out.replace(/[\\\/][^\\\/]*$/,'')+'\\'):'"%TEMP%\\"')+' >nul && ':'';
+  const run=dllc+(bx.noRun?'echo Compilado: '+o.replace(/"/g,''):(bx.run?bx.run.replace(/%o/g,o):o));
   b+='if not defined LE_CC where cl >nul 2>&1 && (cl /nologo '+(cpp?'/EHsc /std:c++17 ':'')+'/Fe:'+o+' /Fo%TEMP%\\ '+q(f)+' '+srcs+' && '+run+' & exit /b)\r\n';
   b+='if not defined LE_CC (echo No se encontro compilador '+(cpp?'C++':'C')+': instala MSYS2/MinGW, LLVM, zig o tcc, o usa una orden propia: // build: ... & exit /b 9)\r\n';
   b+='echo [%LE_CC%] '+q(f).replace(/"/g,'')+(bx.srcs.length?' + '+bx.srcs.length+' fuente(s)':'')+'\r\n';
@@ -1055,13 +1199,24 @@ function cBuild(f,t,bx,cpp){
   return b;
 }
 const BUNPATH='set "PATH=%PATH%;%USERPROFILE%\\.bun\\bin;%APPDATA%\\npm"\r\n';
-const RUNS={py:{cmd:'python -u',ext:'py',pre:'set PYTHONIOENCODING=utf-8\r\nset PYTHONUNBUFFERED=1\r\n'},php:{cmd:'php',ext:'php',pre:''},spork:{cmd:'spork run',ext:'spk',pre:''},
+const RUNS={html:{cmd:'spk',ext:'html',pre:''},py:{cmd:'python -u',ext:'py',pre:'set PYTHONIOENCODING=utf-8\r\nset PYTHONUNBUFFERED=1\r\n'},php:{cmd:'php',ext:'php',pre:''},spork:{cmd:'spork run',ext:'spk',pre:''},sb:{cmd:'spk run',ext:'sb',pre:''},
   // compilados: compilan a %TEMP% y ejecutan (gcc/clang, dotnet 10+ con «dotnet run archivo.cs», kotlinc + java)
   c:{ext:'c',pre:CPATH,build:(f,t,bx)=>cBuild(f,t,bx,false)},
   cpp:{ext:'cpp',pre:CPATH,build:(f,t,bx)=>cBuild(f,t,bx,true)},
-  cs:{ext:'cs',pre:'set DOTNET_NOLOGO=1\r\n',build:f=>'if exist "*.csproj" (dotnet run) else if exist "..\\*.csproj" (cd .. & dotnet run) else (dotnet run --file "'+f+'")'},
+  cs:{ext:'cs',pre:'set DOTNET_NOLOGO=1\r\n',build:f=>{const nm=f.split(/[\\\/]/).pop().replace(/\.[^.]+$/,'').replace(/[^\w.-]/g,'');
+    // si la ejecución anterior sigue abierta, su .exe queda bloqueado y «dotnet run» no puede recompilar: se cierra antes
+    const kill=n=>'powershell -NoProfile -Command "Get-Process \''+n+'\' -ErrorAction SilentlyContinue | Stop-Process -Force" >nul 2>nul\r\n';
+    return (/^(?:dotnet|cmd|powershell|explorer)$/i.test(nm)?'':kill(nm))+'for %%p in (*.csproj ..\\*.csproj) do powershell -NoProfile -Command "Get-Process \'%%~np\' -ErrorAction SilentlyContinue | Stop-Process -Force" >nul 2>nul\r\n'
+      +'if exist "*.csproj" (dotnet run) else if exist "..\\*.csproj" (cd .. & dotnet run) else (dotnet run --file "'+f+'")'}},
   go:{ext:'go',pre:'set "PATH=%PATH%;C:\\Program Files\\Go\\bin;C:\\Go\\bin;%USERPROFILE%\\go\\bin"\r\nset GOFLAGS=-buildvcs=false\r\n',build:f=>'if exist go.mod (go run .) else if exist ..\\go.mod (go run .) else (go run "'+f+'")'},
   v:{ext:'v',pre:'',build:f=>'if exist v.mod (v -path ".|@vlib|@vmodules" run "'+f+'") else if exist ..\\v.mod (v -path "..|@vlib|@vmodules" run "'+f+'") else (v run "'+f+'")'},
+  java:{ext:'java',pre:'',build:(f,t,bx)=>{const o='"%TEMP%\\le_'+t+'_cls"',cp='"%USERPROFILE%\\.spork\\jars\\*;%USERPROFILE%\\.spork\\jars;lib\\*;..\\lib\\*"';return [
+    'where java >nul 2>&1 || (if exist "C:\\opt\\jdk-21.0.12.101-hotspot\\bin\\java.exe" (set "JAVA_HOME=C:\\opt\\jdk-21.0.12.101-hotspot") else if exist "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe" set "JAVA_HOME=C:\\Program Files\\Android\\Android Studio\\jbr")',
+    'if defined JAVA_HOME set "PATH=%JAVA_HOME%\\bin;%PATH%"',
+    'where java >nul 2>&1 || (echo No se encontro java: instala un JDK 11 o superior & exit /b 9)',
+    bx&&bx.pkg?'where javac >nul 2>&1 || (echo No se encontro javac: hace falta un JDK completo, no solo el JRE & exit /b 9)\r\nset "CP='+cp.replace(/"/g,'')+'"\r\nif exist '+o+' rmdir /s /q '+o+'\r\njavac -encoding UTF-8 -cp "%CP%" -sourcepath "'+bx.root+'" -d '+o+' "'+f+'" && java -cp '+o+';"%CP%" '+bx.cls
+      :'java "'+f+'"'].join('\r\n')}},
+  lua:{ext:'lua',pre:'set "PATH=%PATH%;C:\\Program Files\\Lua;C:\\Lua;C:\\opt\\lua;%LOCALAPPDATA%\\Programs\\Lua"\r\n',build:f=>'where lua >nul 2>&1 && (lua "'+f+'") || (where luajit >nul 2>&1 && (luajit "'+f+'") || (echo No se encontro lua ni luajit: instala Lua & exit /b 9))'},
   julia:{ext:'jl',pre:'set "PATH=%PATH%;%USERPROFILE%\\.juliaup\\bin;%LOCALAPPDATA%\\Programs\\Julia\\bin"\r\n',build:f=>'if exist Project.toml (julia --project=. "'+f+'") else if exist ..\\Project.toml (julia --project=.. "'+f+'") else (julia "'+f+'")'},
   fortran:{ext:'f90',pre:'set "PATH=%PATH%;C:\\msys64\\ucrt64\\bin;C:\\msys64\\mingw64\\bin;C:\\mingw64\\bin;C:\\Program Files\\LLVM\\bin"\r\n',build:(f,t)=>{const o='"%TEMP%\\le_'+t+'.exe"';return 'set "FC="\r\nwhere gfortran >nul 2>nul && set "FC=gfortran"\r\nif not defined FC where flang >nul 2>nul && set "FC=flang"\r\nif not defined FC (echo No se encontro gfortran ni flang. Instala MSYS2: pacman -S mingw-w64-ucrt-x86_64-gcc-fortran) else (%FC% -o '+o+' "'+f+'" && '+o+')'}},
   rust:{ext:'rs',pre:'',build:(f,t)=>{const o='"%TEMP%\\le_'+t+'.exe"';return 'if exist Cargo.toml (cargo run -q) else if exist ..\\Cargo.toml (cd .. & cargo run -q) else (rustc --edition 2021 -o '+o+' "'+f+'" && '+o+')'}},
@@ -1077,14 +1232,15 @@ const RUNS={py:{cmd:'python -u',ext:'py',pre:'set PYTHONIOENCODING=utf-8\r\nset 
     'echo [kotlinc] "%KC%"',
     'call "%KC%" "'+f+'" -include-runtime -d '+j+' && java -jar '+j].join('\r\n')}}};
 const procH={},procBuf={};let curProc=null,lastRunName='';
+let CSAOT=true;try{CSAOT=localStorage.getItem('csaot')!=='0'}catch{} // F9 en C#: con AOT (.exe nativo) o normal
 $('b-stop').hidden=true;setInterval(()=>{const h=curProc==null;if($('b-stop').hidden!==h)$('b-stop').hidden=h},300);
 addEventListener('message',e=>{let x=e.data;if(!x)return;let id;
-  if(x.__vspk_proc!=null)id=x.__vspk_proc;
-  else if(x.__vspk_shell!=null){id='s'+x.__vspk_shell;x=x.done?{k:'exit',code:x.error?-1:x.code,line:x.error}:{k:'out',line:x.line}}
+  if(x.__spkui_proc!=null)id=x.__spkui_proc;
+  else if(x.__spkui_shell!=null){id='s'+x.__spkui_shell;x=x.done?{k:'exit',code:x.error?-1:x.code,line:x.error}:{k:'out',line:x.line}}
   else return;
   const h=procH[id];if(h)h(x);else(procBuf[id]=procBuf[id]||[]).push(x)});
 let shN=1000;
-async function shellStream(V,cmdfile,cwd){ // vspk «shell» en modo stream: no exige que el .cmd esté en la carpeta del editor
+async function shellStream(V,cmdfile,cwd){ // spkui «shell» en modo stream: no exige que el .cmd esté en la carpeta del editor
   const sid=++shN;
   const r=await V.invoke('shell',{cmd:'cmd',args:['/c',cmdfile],cwd:cwd,stream:true,__cb:sid,timeout:3600});
   if(r&&r.error)throw new Error(r.error);
@@ -1117,7 +1273,7 @@ function linuxLines(d,file,dir,tag,rc){
   const q=x=>"'"+String(x).replace(/'/g,"'\\''")+"'", f=q(file), l=d.lang;
   const run={
     py:()=>(rc&&/^uv /.test(rc)?rc:'python3 -u')+' '+f,
-    php:()=>'php '+f, spork:()=>'spork run '+f,
+    php:()=>'php '+f, spork:()=>'spork run '+f, sb:()=>'spk run '+f,
     js:()=>'if command -v bun >/dev/null 2>&1; then bun run '+f+'; else node '+f+'; fi',
     ts:()=>'if command -v bun >/dev/null 2>&1; then bun run '+f+'; else npx --yes tsx '+f+'; fi',
     v:()=>'if [ -f v.mod ]; then v -path ".|@vlib|@vmodules" run '+f+'; elif [ -f ../v.mod ]; then v -path "..|@vlib|@vmodules" run '+f+'; else v run '+f+'; fi',
@@ -1126,14 +1282,60 @@ function linuxLines(d,file,dir,tag,rc){
     rust:()=>'if [ -f Cargo.toml ]; then cargo run -q; elif [ -f ../Cargo.toml ]; then (cd .. && cargo run -q); else o=/tmp/le_'+tag+'; rustc --edition 2021 -o "$o" '+f+' && "$o"; fi',
     c:()=>'o=/tmp/le_'+tag+'; cc -o "$o" '+f+' -lm && "$o"',
     cpp:()=>'o=/tmp/le_'+tag+'; c++ -std=c++17 -o "$o" '+f+' && "$o"',
+    java:()=>{const bx=d.bx||{};return bx.pkg?'o=/tmp/le_'+tag+'_cls; rm -rf "$o"; cp="$HOME/.spork/jars/*:lib/*:../lib/*"; javac -encoding UTF-8 -cp "$cp" -sourcepath '+q(bx.root)+' -d "$o" '+f+' && java -cp "$o:$cp" '+bx.cls:'java '+f},
+    lua:()=>'if command -v lua >/dev/null 2>&1; then lua '+f+'; else luajit '+f+'; fi',
     fortran:()=>'o=/tmp/le_'+tag+'; gfortran -o "$o" '+f+' && "$o"',
     cs:()=>'dotnet run --file '+f
   }[l];
   const head='export PYTHONIOENCODING=utf-8 PYTHONUNBUFFERED=1\nexport PATH="$PATH:$HOME/.bun/bin:$HOME/.cargo/bin:$HOME/.juliaup/bin:/usr/local/go/bin:$HOME/go/bin"\ncd '+q(dir)+'\n';
   return head+(run?run():'echo "Run todavia no esta disponible en Linux para: '+l+'"; exit 1');
 }
+function javaBx(d,file,dir){ // «package a.b;» → la raíz de fuentes es la carpeta que contiene a/b; se compila con javac -sourcepath para ver las otras clases del paquete
+  const pk=(String(d.text||'').match(/^\s*package\s+([\w.]+)\s*;/m)||[])[1]||'';let root=dir;
+  if(pk){const seg=pk.split('.'),parts=dir.replace(/[\\\/]+$/,'').split(/[\\\/]/),n=seg.length;
+    if(parts.length>n&&parts.slice(-n).join('/').toLowerCase()===seg.join('/').toLowerCase())root=parts.slice(0,-n).join(dir.includes('\\')?'\\':'/')}
+  return{pkg:pk,root:root,cls:(pk?pk+'.':'')+file.split(/[\\\/]/).pop().replace(/\.java$/i,'')};
+}
+/* ---------- Configurar Run (como «Establecer comandos de construcción» de Geany) ---------- */
+// Por lenguaje: «cmd» (vacío = el comando por defecto) y «dir» (vacío = carpeta del archivo).
+// Variables: %f ruta completa · %n nombre con extensión · %e nombre sin extensión · %d carpeta del archivo · %p carpeta del proyecto (la abierta en el explorador)
+let RUNCFG={};try{RUNCFG=JSON.parse(localStorage.getItem('runcfg')||'{}')||{}}catch{}
+const runCfgSave=()=>{try{localStorage.setItem('runcfg',JSON.stringify(RUNCFG))}catch{}};
+const runCfgGet=l=>RUNCFG[l]||{};
+function runVars(s,file,dir){
+  const nm=file.split(/[\\\/]/).pop();
+  return String(s||'').replace(/%(f|n|e|d|p)(?![A-Za-z])/g,(m,k)=>k==='f'?file:k==='n'?nm:k==='e'?nm.replace(/\.[^.]+$/,''):k==='d'?dir:(sroot||dir));
+}
+function runDirOf(d,file,dir){ // carpeta desde la que se ejecuta: la configurada (relativa → respecto al archivo) o la del archivo
+  const c=runCfgGet(d.lang);let r=runVars((c.dir||'').trim(),file,dir).replace(/^"(.*)"$/,'$1');
+  if(!r)return dir;
+  if(!/^([A-Za-z]:|[\\\/]|~)/.test(r))r=dir.replace(/[\\\/]+$/,'')+(dir.includes('\\')?'\\':'/')+r;
+  return r;
+}
+const runCustomCmd=(d,file,dir)=>{const c=(runCfgGet(d.lang).cmd||'').trim();return c?runVars(c,file,dir):''};
+function runCfgDlg(){
+  if($('rcfg'))return;const d=docs[cur];if(!d)return;const lg=d.lang,nm=(LANGS[lg]&&LANGS[lg].n)||lg,c=runCfgGet(lg);
+  const ov=document.createElement('div');ov.id='rcfg';ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:120;display:flex;align-items:center;justify-content:center';
+  const inS='width:100%;box-sizing:border-box;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:3px;padding:5px 7px;font:13px Consolas,monospace';
+  ov.innerHTML='<div style="background:var(--ui);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:14px;width:min(640px,92vw);font:13px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5)">'
+   +'<b style="font-size:14px">Configurar Run — '+nm+'</b>'
+   +'<p style="margin:8px 0 4px">Comando de ejecución <span style="opacity:.6">(vacío = el predeterminado de lite-editor)</span></p>'
+   +'<input id="rc-cmd" style="'+inS+'" spellcheck="false" placeholder="p. ej.  python -u %f   ·   gcc %f -o %e.exe && %e.exe">'
+   +'<p style="margin:10px 0 4px">Ejecutar desde la carpeta <span style="opacity:.6">(vacío = la carpeta del archivo)</span></p>'
+   +'<div style="display:flex;gap:6px"><input id="rc-dir" style="'+inS+'" spellcheck="false" placeholder="p. ej.  C:\\\\proyectos\\\\app   ·   ..   ·   %p"><button id="rc-br" class="tb">Examinar…</button></div>'
+   +'<p style="margin:10px 0 0;opacity:.7;font-size:12px;line-height:1.5">Variables: <code>%f</code> ruta completa · <code>%n</code> nombre · <code>%e</code> nombre sin extensión · <code>%d</code> carpeta del archivo · <code>%p</code> carpeta abierta en el explorador.<br>Una ruta relativa se calcula desde la carpeta del archivo. Vale para Run (F5) y para la consola externa (Mayús+F5). Se guarda por lenguaje.</p>'
+   +'<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button id="rc-def" class="tb">Restablecer</button><button id="rc-no" class="tb">Cancelar</button><button id="rc-ok" class="tb" style="font-weight:700">Guardar</button></div></div>';
+  document.body.append(ov);$('rc-cmd').value=c.cmd||'';$('rc-dir').value=c.dir||'';
+  const close=()=>ov.remove();
+  $('rc-no').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  $('rc-def').onclick=()=>{$('rc-cmd').value='';$('rc-dir').value=''};
+  $('rc-br').onclick=async()=>{const V=window.__spkui;if(!V||!V.dialog)return;try{const f=await V.dialog({kind:'folder',title:'Carpeta desde la que ejecutar'});if(f)$('rc-dir').value=String(f)}catch{}};
+  $('rc-ok').onclick=()=>{const cmd=$('rc-cmd').value.trim(),dir=$('rc-dir').value.trim();if(cmd||dir)RUNCFG[lg]={cmd,dir};else delete RUNCFG[lg];runCfgSave();close();status('Run de '+nm+' configurado'+(dir?' · carpeta: '+dir:'')+(cmd?' · comando propio':''))};
+  ov.addEventListener('keydown',e=>{if(e.key==='Escape')close();else if(e.key==='Enter'&&e.target.tagName==='INPUT')$('rc-ok').click()});
+  $('rc-cmd').focus();
+}
 async function runExternal(d,opt){
-  const V=window.__vspk,R=RUNS[d.lang];
+  const V=window.__spkui,R=RUNS[d.lang]||{ext:'txt',pre:''};
   const join=(a,n)=>a.replace(/[\\\/]+$/,'')+(a.includes('\\')?'\\':'/')+n;
   let file,dir;
   if(d.path){await V.writeFile(d.path,fileText(d));file=d.path;dir=dirOf(d.path);d.dirty=false;tabs()}
@@ -1146,7 +1348,7 @@ async function runExternal(d,opt){
     if(pk.length){rc='uv run -q '+pk.map(x=>'--with "'+x+'"').join(' ');blog('uv: '+pk.join(', '))}
   }
   const tag=Date.now().toString(36);
-  if(!IS_LINUX&&(d.lang==='c'||d.lang==='cpp')){d.bx=await cExtra(d,file,dir);if(opt&&opt.keep){if(!d.path)throw new Error('guarda el archivo antes de compilar (el .exe se deja junto al fuente)');d.bx.out=join(dir,file.split(/[\\\/]/).pop().replace(/\.[^.]+$/,'')+'.exe');d.bx.noRun=true;d.bx.custom=''}if(d.bx.notes.length)blog('Dependencias: '+d.bx.notes.join(', ')+(d.bx.libs.length?' · libs: '+d.bx.libs.join(' '):''));if(d.bx.custom)blog('Orden propia: '+d.bx.custom)}
+  if(!IS_LINUX&&(d.lang==='c'||d.lang==='cpp')){d.bx=await cExtra(d,file,dir);if(opt&&opt.keep){if(!d.path)throw new Error('guarda el archivo antes de compilar (el .exe se deja junto al fuente)');d.bx.out=join(dir,file.split(/[\\\/]/).pop().replace(/\.[^.]+$/,'')+'.exe');d.bx.noRun=true;d.bx.custom='';if(d.bx.dll)d.bx.flags+=' -mwindows'}if(d.bx.notes.length)blog('Dependencias: '+d.bx.notes.join(', ')+(d.bx.libs.length?' · libs: '+d.bx.libs.join(' '):''));if(d.bx.custom)blog('Orden propia: '+d.bx.custom)}
   let goKeep='';
   if(!IS_LINUX&&d.lang==='go'&&opt&&opt.keep){ // F9: «go build» deja el .exe junto al fuente
     if(!d.path)throw new Error('guarda el archivo antes de compilar (el .exe se deja junto al fuente)');
@@ -1158,24 +1360,40 @@ async function runExternal(d,opt){
     const nm=file.split(/[\\\/]/).pop().replace(/\.[^.]+$/,'')+'.exe';
     goKeep='if exist v.mod (v -path ".|@vlib|@vmodules" -o "'+nm+'" "'+file+'") else if exist ..\\v.mod (v -path "..|@vlib|@vmodules" -o "'+nm+'" "'+file+'") else (v -o "'+nm+'" "'+file+'")\r\nif not errorlevel 1 echo Compilado: %CD%\\'+nm;
   }
+  if(!IS_LINUX&&d.lang==='cs'&&opt&&opt.keep){ // F9: con la casilla «AOT» → un .exe nativo sin .NET; sin ella → build normal (carpeta que necesita .NET)
+    if(!d.path)throw new Error('guarda el archivo antes de compilar (el .exe se deja junto al fuente)');
+    const nm=file.split(/[\\\/]/).pop().replace(/\.[^.]+$/,'');
+    const aot=CSAOT;
+    goKeep=['set "CSP="',
+      'if exist *.csproj set "CSP=."',
+      'if not defined CSP if exist ..\\*.csproj set "CSP=.."',
+      // con proyecto: carpeta publish\ ; archivo suelto (.NET 10): <nombre>.exe (AOT) o <nombre>_net\ (normal)
+      'if defined CSP (cd /d "%CSP%" & dotnet publish -c Release -p:PublishAot='+(aot?'true':'false')+' -o publish && echo Publicado en publish) else ('+
+        (aot?'dotnet publish "'+file+'" -o "%TEMP%\\le_cs_'+tag+'" && copy /y "%TEMP%\\le_cs_'+tag+'\\'+nm+'.exe" "'+nm+'.exe" >nul && echo Compilado: %CD%\\'+nm+'.exe'
+            :'dotnet publish "'+file+'" -p:PublishAot=false -o "'+nm+'_net" && echo Compilado: %CD%\\'+nm+'_net\\'+nm+'.exe necesita .NET')+')'].join('\r\n');
+  }
   if(!IS_LINUX&&d.lang==='rust'&&opt&&opt.keep){ // F9: con Cargo.toml → cargo build --release (target\\release); sin él → rustc -o junto al fuente
     if(!d.path)throw new Error('guarda el archivo antes de compilar (el .exe se deja junto al fuente)');
     const nm=file.split(/[\\\/]/).pop().replace(/\.[^.]+$/,'')+'.exe';
     goKeep='if exist Cargo.toml (cargo build --release && echo Compilado en target\\release) else if exist ..\\Cargo.toml (cd .. && cargo build --release && echo Compilado en target\\release) else (rustc --edition 2021 -o "'+nm+'" "'+file+'" && echo Compilado: %CD%\\'+nm+')';
   }
-  const lines=IS_LINUX?linuxLines(d,file,dir,tag,rc):'chcp 65001 >nul\r\n'+R.pre+'cd /d "'+dir+'"\r\n'+pkgPre(d)+(goKeep?goKeep:R.build?R.build(file,tag,d.bx):rc+' "'+file+'"');
+  if(d.lang==='java')d.bx=javaBx(d,file,dir);
+  const rdir=runDirOf(d,file,dir),ccmd=(opt&&opt.keep)?'':runCustomCmd(d,file,dir);
+  if(rdir!==dir)blog('Carpeta de ejecución: '+rdir);if(ccmd)blog('Comando: '+ccmd);
+  const lines=IS_LINUX?(ccmd?'export PATH="$PATH:$HOME/.bun/bin:$HOME/.cargo/bin:$HOME/go/bin:/usr/local/go/bin"\ncd \''+rdir.replace(/'/g,"'\\''")+'\'\n'+ccmd:linuxLines(d,file,rdir,tag,rc))
+    :'chcp 65001 >nul\r\n'+R.pre+'cd /d "'+rdir+'"\r\n'+pkgPre(d)+(ccmd?ccmd:goKeep?goKeep:R.build?R.build(file,tag,d.bx):rc+' "'+file+'"');
   let id,merged=false;
-  const viaShell=async()=>{ // vspk «shell»: no exige la carpeta del editor; stderr mezclado con 2>&1
+  const viaShell=async()=>{ // spkui «shell»: no exige la carpeta del editor; stderr mezclado con 2>&1
     let tmp='';try{tmp=(await V.env('TEMP'))||(await V.env('TMP'))||''}catch{}
     if(!tmp)throw new Error('sin TEMP');
     const cf=join(tmp,'spk_run_'+Date.now().toString(36)+'.cmd');
     await V.writeFile(cf,'@echo off\r\n'+lines+' 2>&1\r\n(goto) 2>nul & del "%~f0"\r\n');
-    id=await shellStream(V,cf,dir);merged=true;
+    id=await shellStream(V,cf,rdir);merged=true;
   };
   if(IS_LINUX){id=await runCmd(lines,false);curProc=id}
   else try{id=await runCmd(lines,false);curProc=id}                       // 1.º: procOpen (permite escribir en stdin: input())
   catch(e1){
-    try{await viaShell()}                                            // 2.º: vspk «shell» (sin stdin; no exige la carpeta del htv)
+    try{await viaShell()}                                            // 2.º: spkui «shell» (sin stdin; no exige la carpeta del htv)
     catch(e2){blog('· procOpen: '+(e1&&e1.message||e1)+' · shell: '+(e2&&e2.message||e2));id=await runCmd(lines,true);curProc=id} // 3.º: preguntar carpeta
   }
   if(!merged){showPane('build');typed='';renderTy();setTimeout(()=>$('p-build').focus(),50)}
@@ -1223,9 +1441,9 @@ let typed='';
 const tyEl=()=>{let t=$('ty');if(!t||!t.isConnected){t=document.createElement('span');t.id='ty';t.className='ty';$('p-build').append(t)}return t};
 function renderTy(){const p=$('p-build');if(curProc==null){const t=$('ty');if(t)t.remove();typed='';return}tyEl().textContent=typed+'▏';p.append(tyEl());p.scrollTop=1e9}
 async function sendTyped(t){
-  if(curProc==null||!window.__vspk)return;
+  if(curProc==null||!window.__spkui)return;
   blog(t);
-  try{await window.__vspk.invoke('procSend',{id:curProc,line:t})}catch(x){blog('No se pudo enviar: '+(x&&x.message||x),'err')}
+  try{await window.__spkui.invoke('procSend',{id:curProc,line:t})}catch(x){blog('No se pudo enviar: '+(x&&x.message||x),'err')}
 }
 $('p-build').addEventListener('keydown',async e=>{
   if(curProc==null||e.altKey)return;
@@ -1251,7 +1469,7 @@ const BUNSHIM='set "PATH=%PATH%;%USERPROFILE%\\.bun\\bin;%APPDATA%\\npm"\r\n'+
 async function tstart(){
   if(tproc!=null||tstarting)return;tstarting=true;
   try{
-    const V=window.__vspk;if(!V||!V.invoke)throw new Error('Sin API vspk: la consola solo funciona dentro de vspk.');
+    const V=window.__spkui;if(!V||!V.invoke)throw new Error('Sin API spkui: la consola solo funciona dentro de spkui.');
     if(!tcwd){const d=docs[cur];if(d&&d.path)tcwd=dirOf(d.path);
       if(!tcwd){try{tcwd=(await V.env(IS_LINUX?'HOME':'USERPROFILE'))||''}catch{}}}
     // PROMPT imprime «@@CWD@@carpeta» en su propia línea tras cada orden: así sabemos dónde estamos y cuándo terminó
@@ -1275,7 +1493,7 @@ async function tinit(){
   await tstart();tprompt();
 }
 async function trun(line){
-  const V=window.__vspk;if(!line.trim())return;
+  const V=window.__spkui;if(!line.trim())return;
   if(thist[thist.length-1]!==line)thist.push(line);thi=thist.length;
   tout(tcwd+'> '+line,'tcmd');
   if(/^\s*(cls|clear)\s*$/i.test(line)){$('p-term').textContent='';return}
@@ -1285,7 +1503,7 @@ async function trun(line){
 }
 async function tkill(){
   if(tproc==null)return;const id=tproc;tproc=null;
-  try{await window.__vspk.invoke('procClose',{id})}catch{}
+  try{await window.__spkui.invoke('procClose',{id})}catch{}
   tout('^C (consola reiniciada)','err');
 }
 $('p-term').addEventListener('mouseup',()=>{if(!getSelection().toString())$('ti').focus()});
@@ -1296,8 +1514,8 @@ $('ti').addEventListener('keydown',e=>{
   else if(e.key==='ArrowDown'){e.preventDefault();if(thi<thist.length-1){thi++;e.target.value=thist[thi]}else{thi=thist.length;e.target.value=''}}
 });
 async function stopProc(){
-  if(curProc==null||!window.__vspk){status('No hay ningún proceso en ejecución.');return}
-  const nm=lastRunName,V=window.__vspk,pid=curProc;
+  if(curProc==null||!window.__spkui){status('No hay ningún proceso en ejecución.');return}
+  const nm=lastRunName,V=window.__spkui,pid=curProc;
   // 1.º matar el árbol (julia, python, ventanas de OpenCV…) MIENTRAS el cmd padre sigue vivo; si se cierra antes, los hijos quedan huérfanos y no se encuentran
   if(nm){
     try{
@@ -1315,8 +1533,182 @@ async function openLink(u){
   try{if(window.open(u,'_blank'))return}catch{}
   try{await navigator.clipboard.writeText(u);status('No se pudo abrir el navegador; enlace copiado: '+u)}catch{status(u)}
 }
+/* ---------- Arduino (arduino-cli) ---------- */
+let ARD=false,ARDF='',ARDP='';
+try{ARD=localStorage.getItem('sla')==='1';ARDF=localStorage.getItem('ardf')||'';ARDP=localStorage.getItem('ardp')||''}catch{}
+const ardStrip=s=>String(s).replace(/\x1b\[[0-9;?]*[A-Za-z]/g,'');
+const ardSan=(s,re)=>String(s).replace(re,'').trim();
+const shq=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
+function ardApply(){const r=document.documentElement;if(ARD)r.dataset.ard='1';else delete r.dataset.ard;const b=$('b-ard');if(b)b.classList.toggle('on',ARD)}
+function toggleArd(){
+  ARD=!ARD;try{localStorage.setItem('sla',ARD?'1':'0')}catch{}ardApply();
+  if(ARD){ardPorts();ardBoards();status('Modo Arduino: elige la placa y el puerto en la barra. Ctrl+R verifica y Ctrl+U sube.')}
+  else status('Modo Arduino desactivado.');
+}
+function ardLines(body){ // arduino-cli: en el PATH o el que trae el Arduino IDE 2
+  if(IS_LINUX)return 'ACLI=arduino-cli\ncommand -v arduino-cli >/dev/null 2>&1 || { for p in "$HOME/.local/bin/arduino-cli" "$HOME/.arduinoIDE/arduino-cli" "$HOME/bin/arduino-cli" /usr/local/bin/arduino-cli /opt/arduino-ide/resources/app/lib/backend/resources/arduino-cli; do [ -x "$p" ] && ACLI="$p"; done; }\n"$ACLI" version >/dev/null 2>&1 || { echo "ERROR: no encuentro arduino-cli. Usa el menu Arduino > Instalar arduino-cli (o ponlo en el PATH)"; exit 127; }\n'+body.replace(/@CLI@/g,'"$ACLI"');
+  return 'chcp 65001 >nul\r\nset "ACLI=arduino-cli"\r\nwhere arduino-cli >nul 2>nul || (for %%P in ("%LOCALAPPDATA%\\lite\\bin\\arduino-cli.exe" "%LOCALAPPDATA%\\Programs\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe" "%ProgramFiles%\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe" "%USERPROFILE%\\.arduinoIDE\\arduino-cli.exe" "C:\\arduino-cli\\arduino-cli.exe") do if exist %%P set "ACLI=%%~P")\r\n"%ACLI%" version >nul 2>nul || (echo ERROR: no encuentro arduino-cli. Usa el menu Arduino > Instalar arduino-cli (o ponlo en el PATH) & exit /b 9009)\r\n'+body.replace(/@CLI@/g,'"%ACLI%"').replace(/\n/g,'\r\n');
+}
+async function ardStart(body,ask){const lines=ardLines(body);try{return await runCmd(lines,false)}catch(e){if(!ask)throw e;return await runCmd(lines,true)}}
+const ardWatch=(id,fn)=>new Promise(res=>procWatch(id,x=>{if(x.k==='exit'){res(x.code);return}fn(ardStrip(x.line||''),x.k==='err')}));
+async function ardCapture(body,ask){const id=await ardStart(body,ask);let out='',er='';const code=await ardWatch(id,(l,e)=>{if(e)er+=l+'\n';else out+=l+'\n'});return{code,out,er}}
+const ardIsErr=L=>/\berror\b|failed|fatal|not found|denied|timeout|ERROR:|Error during|can't|cannot|no se encuentra/i.test(L);
+const ARD_PS=["$ErrorActionPreference='Stop'","$d=Join-Path $env:LOCALAPPDATA 'lite\\bin'","New-Item -ItemType Directory -Force $d | Out-Null","$z=Join-Path $env:TEMP 'arduino-cli.zip'","Write-Host 'Descargando arduino-cli...'","[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12","Invoke-WebRequest 'https://downloads.arduino.cc/arduino-cli/arduino-cli_latest_Windows_64bit.zip' -OutFile $z","Expand-Archive $z -DestinationPath $d -Force","Remove-Item $z","$p=[Environment]::GetEnvironmentVariable('Path','User'); if(-not $p){$p=''}","if(($p -split ';') -notcontains $d){[Environment]::SetEnvironmentVariable('Path',($p.TrimEnd(';')+';'+$d).TrimStart(';'),'User')}","$c=Join-Path $d 'arduino-cli.exe'","& $c version","& $c core update-index","& $c core install arduino:avr","Write-Host 'Listo.'"].join('; ');
+const ARD_SH='set -e\nmkdir -p "$HOME/.local/bin"\ncurl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh\n"$HOME/.local/bin/arduino-cli" core update-index\n"$HOME/.local/bin/arduino-cli" core install arduino:avr\necho "Listo. Si no ves el puerto: sudo usermod -aG dialout $USER"\n';
+async function ardInstallCli(){ // descarga oficial de arduino-cli a %LOCALAPPDATA%\lite\bin (~/.local/bin) y prepara el núcleo AVR
+  if(!window.__spkui||!window.__spkui.invoke){status('Esto solo funciona dentro de spkui.');return}
+  showPane('build');setPanel(true);$('p-build').textContent='';blog('Instalando arduino-cli (descarga oficial)…');
+  const lines=IS_LINUX?ARD_SH:'chcp 65001 >nul\r\npowershell -NoProfile -ExecutionPolicy Bypass -Command "'+ARD_PS+'"\r\n';
+  try{
+    let id;try{id=await runCmd(lines,false)}catch(e){id=await runCmd(lines,true)}
+    curProc=id;typed='';
+    const code=await ardWatch(id,L=>blog(L,ardIsErr(L)?'err':''));
+    curProc=null;blog(`(terminado con código ${code})`,code?'err':'');
+    if(!code){ardPorts(false);ardBoards(false)}
+  }catch(e){curProc=null;blog('No se pudo instalar: '+(e&&e.message||e),'err')}
+}
+async function ardPlain(title,body){ // ejecuta y muestra la salida en «Salida»
+  if(!window.__spkui||!window.__spkui.invoke){status('Esto solo funciona dentro de spkui.');return}
+  showPane('build');setPanel(true);$('p-build').textContent='';blog(title);
+  try{
+    const id=await ardStart(body,true);curProc=id;typed='';
+    const code=await ardWatch(id,L=>blog(L,ardIsErr(L)?'err':''));
+    curProc=null;blog(`(terminado con código ${code})`,code?'err':'');
+  }catch(e){curProc=null;blog('No se pudo ejecutar: '+(e&&e.message||e),'err')}
+}
+async function ardPorts(loud){
+  const sel=$('ard-port');if(!sel)return;
+  try{
+    const r=await ardCapture('@CLI@ board list --format json --no-color',false);
+    if(r.code){if(loud)status('arduino-cli board list falló: '+(r.er||r.out).trim().split('\n')[0]);return}
+    const j=JSON.parse(r.out),arr=Array.isArray(j)?j:(j.detected_ports||[]);
+    const ports=arr.map(x=>{const p=x.port||x;return{addr:p.address,label:p.protocol_label||p.label||'',proto:p.protocol||'',boards:x.matching_boards||x.boards||[]}}).filter(p=>p.addr&&(!p.proto||p.proto==='serial'));
+    const keep=sel.value||ARDP;
+    sel.innerHTML='<option value="">(sin puerto)</option>'+ports.map(p=>'<option value="'+esc(p.addr)+'">'+esc(p.addr+(p.boards[0]?' — '+p.boards[0].name:(p.label?' — '+p.label:'')))+'</option>').join('');
+    if(ports.some(p=>p.addr===keep))sel.value=keep;else if(ports.length)sel.value=ports[0].addr;
+    ARDP=sel.value;try{localStorage.setItem('ardp',ARDP)}catch{}
+    const det=(ports.find(p=>p.addr===sel.value)||{boards:[]}).boards[0];
+    const fq=$('ard-fqbn');if(det&&det.fqbn&&fq&&!fq.value.trim()){fq.value=det.fqbn;ARDF=det.fqbn;try{localStorage.setItem('ardf',ARDF)}catch{}}
+    if(loud)status(ports.length?('Puertos: '+ports.map(p=>p.addr).join(', ')):'No hay ninguna placa conectada.');
+  }catch(e){if(loud)status('Puertos: '+(e&&e.message||e))}
+}
+async function ardBoards(loud){
+  const dl=$('ard-boards');if(!dl)return;
+  try{
+    const r=await ardCapture('@CLI@ board listall --format json --no-color',false);
+    if(r.code){if(loud)status('arduino-cli board listall falló.');return}
+    const j=JSON.parse(r.out),bs=(j.boards||j||[]).filter(b=>b&&b.fqbn);
+    dl.innerHTML=bs.slice(0,4000).map(b=>'<option value="'+esc(b.fqbn)+'">'+esc(b.name||'')+'</option>').join('');
+    if(loud||!bs.length)status(bs.length?(bs.length+' placas instaladas. Escribe en el campo de placa para filtrar.'):'No hay placas instaladas: Arduino ▸ Instalar núcleo… (por ejemplo arduino:avr).');
+  }catch(e){if(loud)status('Placas: '+(e&&e.message||e))}
+}
+async function ardAct(kind){
+  const V=window.__spkui,d=docs[cur];d.text=ta.value;
+  if(!V||!V.invoke){status('Esto solo funciona dentro de spkui.');return}
+  if(d.lang!=='ino'){status('Abre un archivo .ino (o elige Documento ▸ Arduino) para verificar o subir.');return}
+  if(!ARD){ARD=true;try{localStorage.setItem('sla','1')}catch{}ardApply();ardPorts();ardBoards()}
+  showPane('build');setPanel(true);$('p-build').textContent='';for(const x of docs)x.run=[];render();
+  const fq=ardSan($('ard-fqbn').value,/[^\w:.=,\-]/g),port=ardSan($('ard-port').value,/[^\w.\/\\\-]/g);
+  if(!fq){blog('Elige la placa en la barra (por ejemplo arduino:avr:uno). Pulsa ↻ con la placa conectada o usa Arduino ▸ Instalar núcleo….','err');return}
+  if(kind==='upload'&&!port){blog('Elige el puerto de la placa (↻ para buscarlo).','err');return}
+  if(curProc!=null){blog('Hay un proceso en ejecución: detenlo antes (Ctrl+F2).','err');return}
+  const join=(a,n)=>a.replace(/[\\\/]+$/,'')+(a.includes('\\')?'\\':'/')+n;
+  let src=d.path,tmp='';
+  try{tmp=(await V.env('TEMP'))||(await V.env('TMP'))||''}catch{}
+  if(!tmp&&IS_LINUX)tmp='/tmp';
+  const tag=Date.now().toString(36);
+  try{
+    if(d.path){await V.writeFile(d.path,fileText(d));d.dirty=false;tabs()}
+    else{if(!tmp)throw new Error('no hay carpeta TEMP');src=join(tmp,'le_'+tag+'.ino');await V.writeFile(src,d.text)}
+    const name=((d.name||'sketch').replace(/\.[^.]*$/,'').replace(/[^\w\-]/g,'_')||'sketch').slice(0,60);
+    const dir=dirOf(src),same=d.path&&dir.split(/[\\\/]/).pop().toLowerCase()===name.toLowerCase();
+    const act=(kind==='upload'?'--upload -p '+port+' ':'')+'--fqbn '+fq;
+    let body;
+    if(IS_LINUX){
+      body=same?'SK='+shq(dir)+'\n':'SK=/tmp/le_ard/'+name+'\nmkdir -p "$SK"\ncp '+shq(src)+' "$SK/'+name+'.ino"\n'+(d.path?'cp '+shq(dir)+'/*.h '+shq(dir)+'/*.hpp '+shq(dir)+'/*.cpp '+shq(dir)+'/*.c "$SK/" 2>/dev/null\n':'');
+      body+='@CLI@ compile --no-color '+act+' "$SK"';
+    }else{
+      const s=bq(src),dd=bq(dir);
+      body=same?'set "SK='+dd+'"\n':'set "SK=%TEMP%\\le_ard\\'+name+'"\nmkdir "%SK%" 2>nul\ncopy /y "'+s+'" "%SK%\\'+name+'.ino" >nul\n'+(d.path?'copy /y "'+dd+'\\*.h" "%SK%\\" >nul 2>nul\ncopy /y "'+dd+'\\*.hpp" "%SK%\\" >nul 2>nul\ncopy /y "'+dd+'\\*.cpp" "%SK%\\" >nul 2>nul\ncopy /y "'+dd+'\\*.c" "%SK%\\" >nul 2>nul\n':'');
+      body+='@CLI@ compile --no-color '+act+' "%SK%"';
+    }
+    blog((kind==='upload'?'Compilando y subiendo «':'Verificando «')+d.name+'» para '+fq+(kind==='upload'?' en '+port:'')+'…');
+    const t0=performance.now(),id=await ardStart(body,true);curProc=id;typed='';
+    const code=await ardWatch(id,L=>{
+      const m=/^(.*?\.(?:ino|cpp|c|h|hpp)):(\d+):(\d+):\s*(?:fatal )?(error|warning):\s*(.*)$/i.exec(L);
+      if(m){
+        const mine=m[1].split(/[\\\/]/).pop().replace(/\.(?:ino|cpp)$/i,'')===name,ln=+m[2],col=+m[3];
+        if(m[4].toLowerCase()==='error'){blog(L,'err',mine?ln:0,col);if(mine)addRunDiag(ln,col,m[5],d)}else blog(L);
+        return;
+      }
+      blog(L,ardIsErr(L)?'err':'');
+    });
+    curProc=null;blog(`(terminado con código ${code} en ${Math.round((performance.now()-t0)/100)/10} s)`,code?'err':'');
+    if(code===0)status(kind==='upload'?'Subido a la placa.':'Verificado sin errores.');
+  }catch(e){curProc=null;blog('No se pudo ejecutar arduino-cli: '+(e&&e.message||e),'err')}
+}
+async function ardSearch(kind){
+  const q=await mdl(kind==='core'?'Buscar placa / núcleo':'Buscar librería',{msg:kind==='core'?'Texto a buscar (p. ej. esp32, uno, rp2040):':'Texto a buscar (p. ej. servo, dht, neopixel):',input:true,ok:'Buscar'});
+  const s=q&&ardSan(q,/[^\w .\-+:@]/g);if(!s)return;
+  ardPlain('Buscando «'+s+'»…','@CLI@ '+kind+' search "'+s+'" --no-color');
+}
+async function ardInstall(kind){
+  const q=await mdl(kind==='core'?'Instalar núcleo (placas)':'Instalar librería',{msg:kind==='core'?'Id del núcleo, p. ej. arduino:avr o esp32:esp32 (las de ESP32/ESP8266/Pico necesitan antes «Añadir placas…»):':'Nombre exacto de la librería, p. ej. Servo o Adafruit NeoPixel:',input:true,ok:'Instalar'});
+  const s=q&&ardSan(q,/[^\w .\-+:@]/g);if(!s)return;
+  await ardPlain('Instalando «'+s+'»… (puede tardar: descarga compiladores)','@CLI@ '+kind+' install "'+s+'" --no-color');
+  if(kind==='core')ardBoards();
+}
+async function ardUrl(u){
+  await ardPlain('Añadiendo la URL de placas…','@CLI@ config add board_manager.additional_urls '+u+' --no-color\n@CLI@ core update-index --no-color');
+  status('Listo. Ahora Arduino ▸ Instalar núcleo… (esp32:esp32, esp8266:esp8266 o rp2040:rp2040).');
+}
+$('b-ard').onclick=toggleArd;$('ard-ver').onclick=()=>ardAct('verify');$('ard-up').onclick=()=>ardAct('upload');$('ard-rf').onclick=()=>ardPorts(true);
+$('ard-fqbn').value=ARDF;
+$('ard-fqbn').onchange=()=>{ARDF=$('ard-fqbn').value.trim();try{localStorage.setItem('ardf',ARDF)}catch{}};
+$('ard-fqbn').onfocus=()=>{if(!$('ard-boards').children.length)ardBoards()};
+$('ard-port').onchange=()=>{ARDP=$('ard-port').value;try{localStorage.setItem('ardp',ARDP)}catch{}};
+ardApply();
+if(ARD)setTimeout(()=>{ardPorts();ardBoards()},1200);
 const BUILD='2026-11-21 v60 (XML JSON TOML YAML INI MD CSV SQL SH BAT; CSS con colores; tipo de letra en Ver)';
-const ABOUT=`<div id="abt"><div class="box"><h2>lite-editor</h2><div class="ver">editor ligero para vspk y Spork</div><div class="ver">versión ${BUILD}</div><p>by <b>@uno_u_dos</b></p>
+/* ---------- colores de sintaxis (editables, por tema claro/oscuro) ---------- */
+const SYNK=[['kw','Palabras clave'],['str','Cadenas'],['num','Números'],['com','Comentarios'],['fn','Funciones / llamadas']];
+const SYNP={clasico:{n:'Clásico',light:{},dark:{}},
+ claude:{n:'Claude',light:{kw:'#7c3aed',str:'#0a7d4f',num:'#c2410c',com:'#6b7280',fn:'#2563eb'},dark:{kw:'#c4a1ff',str:'#7ee0a8',num:'#ffb27a',com:'#7d8590',fn:'#7cb7ff'}}};
+let SYN={light:{...SYNP.claude.light},dark:{...SYNP.claude.dark}};
+try{const j=JSON.parse(localStorage.getItem('syn')||'null');if(j&&j.light&&j.dark)SYN=j}catch{}
+function synApply(){
+  let css='';for(const t of ['light','dark']){const o=SYN[t]||{},r=SYNK.filter(([k])=>/^#[0-9a-f]{6}$/i.test(o[k]||'')).map(([k])=>'--'+k+':'+o[k]).join(';');if(r)css+='[data-theme='+t+']{'+r+'}'}
+  let st=$('synst');if(!st){st=document.createElement('style');st.id='synst';document.head.appendChild(st)}st.textContent=css;
+  try{localStorage.setItem('syn',JSON.stringify(SYN))}catch{}
+}
+let SYNU={};try{SYNU=JSON.parse(localStorage.getItem('synu')||'{}')||{}}catch{}
+const synSaveU=()=>{try{localStorage.setItem('synu',JSON.stringify(SYNU))}catch{}};
+const synGet=id=>id.startsWith('u:')?SYNU[id.slice(2)]:SYNP[id];
+function synDialog(){
+  if($('synp')){$('synp').remove();return}
+  const t=BASE==='dark'?'dark':'light',esc2=x=>x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.body.insertAdjacentHTML('beforeend','<div id="synp"><b>Colores de sintaxis</b><div class="sm">Tema '+(t==='dark'?'oscuro':'claro')+(OLD?' (el modo old usa sus propios colores)':'')+'</div>'+
+    '<select id="synsel"></select>'+
+    SYNK.map(([k,n])=>'<label>'+n+'<input type="color" data-k="'+k+'"></label>').join('')+
+    '<div class="br"><input id="synnm" placeholder="Nombre del esquema" maxlength="30"><button id="synsv">Guardar</button></div>'+
+    '<div class="br"><button id="synrm">Borrar este</button><button id="synrs">Restablecer</button><button id="synx">Cerrar</button></div></div>');
+  const cs=getComputedStyle(document.documentElement),fill=()=>document.querySelectorAll('#synp input[data-k]').forEach(i=>{const v=cs.getPropertyValue('--'+i.dataset.k).trim();if(/^#[0-9a-f]{6}$/i.test(v))i.value=v});
+  const same=(o,p)=>SYNK.every(([k])=>(o[k]||'')===(p[k]||''));
+  const which=()=>{const o=SYN[t]||{};for(const id of ['clasico','claude',...Object.keys(SYNU).map(n=>'u:'+n)]){const p=synGet(id);if(p&&same(o,p[t]||{}))return id}return 'custom'};
+  const list=sel=>{$('synsel').innerHTML='<option value="clasico">Clásico</option><option value="claude">Claude</option>'+Object.keys(SYNU).map(n=>'<option value="u:'+esc2(n)+'">'+esc2(n)+'</option>').join('')+'<option value="custom">Personalizado</option>';$('synsel').value=sel;$('synrm').disabled=!sel.startsWith('u:')};
+  fill();list(which());
+  $('synsel').onchange=e=>{const id=e.target.value;if(id==='custom')return;const p=synGet(id);if(!p)return;SYN={light:{...p.light},dark:{...p.dark}};synApply();fill();$('synrm').disabled=!id.startsWith('u:')};
+  document.querySelectorAll('#synp input[data-k]').forEach(i=>i.oninput=()=>{SYN[t]=SYN[t]||{};SYNK.forEach(([k])=>{if(!SYN[t][k])SYN[t][k]=cs.getPropertyValue('--'+k).trim()});SYN[t][i.dataset.k]=i.value;synApply();$('synsel').value='custom';$('synrm').disabled=true});
+  $('synsv').onclick=()=>{const n=$('synnm').value.trim();if(!n){$('synnm').focus();return}
+    if(/^(clásico|clasico|claude|personalizado)$/i.test(n)){status('Ese nombre está reservado');return}
+    const full=m=>{const o={};SYNK.forEach(([k])=>{o[k]=(SYN[m]||{})[k]||''});return o};
+    // si el otro tema aún no tiene colores propios, se guardan los actuales del esquema clásico (vacío = los de siempre)
+    SYNU[n]={light:full('light'),dark:full('dark')};synSaveU();list('u:'+n);$('synnm').value='';status('Esquema «'+n+'» guardado')};
+  $('synrm').onclick=()=>{const id=$('synsel').value;if(!id.startsWith('u:'))return;delete SYNU[id.slice(2)];synSaveU();list('custom');status('Esquema borrado (los colores actuales se mantienen)')};
+  $('synrs').onclick=()=>{SYN={light:{...SYNP.claude.light},dark:{...SYNP.claude.dark}};synApply();fill();list('claude')};
+  $('synx').onclick=()=>$('synp').remove();
+}
+const ABOUT=`<div id="abt"><div class="box"><h2>lite-editor</h2><div class="ver">editor ligero para spkui y Spork</div><div class="ver">versión ${BUILD}</div><p>by <b>@uno_u_dos</b></p>
 <p><a href="#" data-u="https://x.com/uno_u_dos">𝕏 / Twitter · @uno_u_dos</a></p><p><a href="#" data-u="https://github.com/unoudos">GitHub · unoudos</a></p>
 <button id="abtx">Cerrar</button></div></div>`;
 function about(){
@@ -1328,12 +1720,12 @@ function about(){
   $('abtx').focus();
 }
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('abt'))$('abt').remove()});
-async function openOut(d){ // intenta sacar la página del editor: host (vspk) o ventana nueva
+async function openOut(d){ // intenta sacar la página del editor: host (spkui) o ventana nueva
   if(d.lang==='md')d=Object.assign({},d,{lang:'html',text:mdDoc(d.text),name:d.name.replace(/\.[^.]*$/,'')+'.html'});
   if(typeof window.sporkRun==='function'){
     try{showPane('build');reportText(await window.sporkRun('html',d.text,d.name));return true}catch(e){status('Error: '+e.message)}
   }
-  if(await openVspk(d))return true;
+  if(await openSpkui(d))return true;
   try{
     const w=window.open('','spork_preview','width=1000,height=720');
     if(w&&!w.closed){pvWin=w;w.document.open();w.document.write(pvDoc(d.text));w.document.close();try{w.focus()}catch{}return true}
@@ -1485,7 +1877,7 @@ function reportText(text){ // muestra la salida; marca líneas con errores y nú
 }
 async function runWindow(d){ if(IS_LINUX){blog('La consola externa (Mayús+F5) aún no está disponible en Linux: usa Run (F5).','err');return}
   // Run fuera del editor: abre una consola cmd aparte (útil con programas interactivos, colores, curses…)
-  const V=window.__vspk,R=RUNS[d.lang];
+  const V=window.__spkui,R=RUNS[d.lang]||(runCfgGet(d.lang).cmd?{ext:'txt',pre:''}:null);
   if(!R||!V||!V.invoke){blog('Este lenguaje no se puede ejecutar en una consola externa.','err');return}
   let tmp='';try{tmp=(await V.env('TEMP'))||(await V.env('TMP'))||''}catch{}
   if(!tmp)throw new Error('no hay carpeta TEMP');
@@ -1497,7 +1889,9 @@ async function runWindow(d){ if(IS_LINUX){blog('La consola externa (Mayús+F5) a
   if(d.lang==='py'){const pk=uvPkgs(d.text);if(pk.length)rc='uv run -q '+pk.map(x=>'--with "'+x+'"').join(' ')}
   const tag=Date.now().toString(36);
   if(d.lang==='c'||d.lang==='cpp')d.bx=await cExtra(d,file,dir);
-  const lines='chcp 65001 >nul\r\n'+R.pre+'cd /d "'+dir+'"\r\n'+pkgPre(d)+(R.build?R.build(file,tag,d.bx):rc+' "'+file+'"');
+  if(d.lang==='java')d.bx=javaBx(d,file,dir);
+  const rdir=runDirOf(d,file,dir),ccmd=runCustomCmd(d,file,dir);
+  const lines='chcp 65001 >nul\r\n'+R.pre+'cd /d "'+rdir+'"\r\n'+pkgPre(d)+(ccmd?ccmd:R.build?R.build(file,tag,d.bx):rc+' "'+file+'"');
   const inner=join(tmp,'spk_win_'+tag+'.cmd');
   await V.writeFile(inner,'@echo off\r\nchcp 65001 >nul\r\ntitle lite-editor: '+d.name.replace(/[&|<>^"%]/g,'_')+'\r\n'+lines+'\r\nset RC=%errorlevel%\r\necho.\r\necho (terminado con codigo %RC%) - pulsa una tecla para cerrar\r\npause >nul\r\n(goto) 2>nul & del "%~f0"\r\n');
   const id=await runCmd('start "lite-editor" cmd /c ""'+inner+'""',true);
@@ -1509,24 +1903,26 @@ async function runExt(){
 }
 async function compileOnly(){
   const d=docs[cur];d.text=ta.value;if(autoLang(d))d.syn=checkSyntax(d.text,d.lang);d.run=[];render();showPane('build');setPanel(true);$('p-build').textContent='';
-  if(d.lang!=='c'&&d.lang!=='cpp'&&d.lang!=='go'&&d.lang!=='rust'&&d.lang!=='v'){blog('Compilar (F9) deja el .exe junto al fuente y por ahora solo vale para C, C++, Go, Rust y V.','err');return}
+  if(d.lang!=='c'&&d.lang!=='cpp'&&d.lang!=='go'&&d.lang!=='rust'&&d.lang!=='v'&&d.lang!=='cs'){blog('Compilar (F9) deja el .exe junto al fuente y por ahora solo vale para C, C++, Go, Rust, V y C#.','err');return}
   blog(`Compilando «${d.name}»…`);
   try{await runExternal(d,{keep:true})}catch(e){reportText(e&&e.message?e.message:String(e))}
 }
 async function run(){
   const d=docs[cur]; d.text=ta.value; d.run=[]; if(autoLang(d))d.syn=checkSyntax(d.text,d.lang); render();
-  if(d.lang==='md'){mdShow(d);return} showPane('build');setPanel(true); $('p-build').textContent='';
+  if(d.lang==='md'){mdShow(d);return} if(d.lang==='ino'){ardAct('verify');return} showPane('build');setPanel(true); $('p-build').textContent='';
   blog(`Ejecutando «${d.name}» (${LANGS[d.lang].n})…`); const t0=performance.now();
   try{
+    if(d.lang==='cs'&&curProc!=null)await stopProc();
     if(d.lang==='html'){
       pvRef=d;
-      if(OUT&&await openOut(d))blog('Abierto en una ventana nueva. Los errores y console.log de la página aparecen aquí.');
+      if(window.__spkui&&window.__spkui.invoke&&!IS_LINUX){await runExternal(d);blog('Página abierta con spk (ventana spkui). La vista previa del panel sigue en el ojo.')}
+      else if(OUT&&await openOut(d))blog('Abierto en una ventana nueva. Los errores y console.log de la página aparecen aquí.');
       else{preview(d);blog(OUT?'No se pudo abrir una ventana nueva (el WebView la bloquea): vista previa en el panel.':'Vista previa actualizada. Los errores y console.log de la página aparecen aquí.')}
     }
     else if(typeof window.sporkRun==='function')reportText(await window.sporkRun(d.lang,d.text,d.name));
-    else if(d.lang==='js'&&!(window.__vspk&&window.__vspk.invoke)){const L=console.log;console.log=(...a)=>blog(a.join(' '));try{await new Function('return (async()=>{'+d.text+'\n})()')()}finally{console.log=L}}
-    else if(RUNS[d.lang]&&window.__vspk&&window.__vspk.invoke)await runExternal(d);
-    else blog('Sin backend para '+LANGS[d.lang].n+': el host (vspk) debe definir window.sporkRun(lang, code, name). Si es una página web, elige Documento ▸ HTML.','err');
+    else if(d.lang==='js'&&!(window.__spkui&&window.__spkui.invoke)){const L=console.log;console.log=(...a)=>blog(a.join(' '));try{await new Function('return (async()=>{'+d.text+'\n})()')()}finally{console.log=L}}
+    else if((RUNS[d.lang]||runCfgGet(d.lang).cmd)&&window.__spkui&&window.__spkui.invoke)await runExternal(d);
+    else blog('Sin backend para '+LANGS[d.lang].n+': el host (spkui) debe definir window.sporkRun(lang, code, name). Si es una página web, elige Documento ▸ HTML.','err');
   }catch(e){
     const mm=/<anonymous>:(\d+):(\d+)/.exec(e&&e.stack||'');
     if(d.lang==='js'&&mm){const ln=+mm[1]-2;blog(String(e),'err',ln,+mm[2]);addRunDiag(ln,+mm[2],String(e.message||e))}
@@ -1545,13 +1941,18 @@ const MENUS={
    ['Alternar comentario','Ctrl+E',()=>comment('toggle')],['Comentar líneas','',()=>comment('on')],['Descomentar líneas','',()=>comment('off')],'-',
    ['Aumentar sangría','Tab',()=>indent(1)],['Reducir sangría','Mayús+Tab',()=>indent(-1)]],
  'Buscar':()=>[['Buscar…','Ctrl+F',focusFind],['Siguiente','F3',()=>findNext(1)],['Anterior','Mayús+F3',()=>findNext(-1)],['Reemplazar…','Ctrl+H',()=>showRepl(true)],['Ir a línea…','Ctrl+L',()=>$('g').focus()],['Buscar en archivos…','Ctrl+Mayús+F',()=>showPane('find')],['Siguiente problema','F8',nextDiag],'-',['Distinguir mayúsculas','',()=>$('b-case').click(),fcase]],
- 'Ver':()=>[['Tema claro','',()=>theme('light'),BASE==='light'&&!OLD],['Tema oscuro','',()=>theme('dark'),BASE==='dark'&&!OLD],['Modo old (estilo QBasic)','',()=>setOld(!OLD),OLD],'-',
+ 'Ver':()=>[['Tema claro','',()=>theme('light'),BASE==='light'&&!OLD],['Tema oscuro','',()=>theme('dark'),BASE==='dark'&&!OLD],['Modo old (estilo QBasic)','',()=>setOld(!OLD),OLD],['Colores de sintaxis…','',synDialog],'-',
    ['Aumentar letra','Ctrl++',()=>setFont(FS+1)],['Reducir letra','Ctrl+−',()=>setFont(FS-1)],['Tamaño de letra normal','Ctrl+0',()=>setFont(DEF)],'-',...FAMS.map(f=>['Letra: '+f,'',()=>setFam(f),FAM===f]),'-',
    ['Margen de 80 columnas','',()=>{showMargin=!showMargin;sync()},showMargin],['Comparar dos archivos (dividir pantalla)','',toggleCmp,cmpOpen],['Vista previa HTML','',()=>$('pv').classList.contains('show')?pvClose():preview(docs[cur]),$('pv').classList.contains('show')],['Panel lateral (archivos y símbolos)','Ctrl+B',toggleSide,!$('side').hidden],['Panel de mensajes','',()=>setPanel(),!$('msg').classList.contains('hide')]],
  'Documento':()=>Object.keys(LANGS).map(k=>[LANGS[k].n,'',()=>{docs[cur].lang=k;docs[cur].auto=false;$('lang').value=k;recheck()},docs[cur].lang===k]),
  'Proyecto':()=>[['(sin proyectos todavía)','',null]],
- 'Construir':()=>[['Ejecutar','F5',run],['Ejecutar en consola externa (cmd)','Mayús+F5',runExt],['Compilar (dejar el .exe junto al fuente)','F9',compileOnly],['Detener proceso','Ctrl+F2',stopProc],['Abrir fuera de la vista previa','',openExternal],['HTML: abrir en ventana aparte al ejecutar','',()=>{OUT=!OUT;try{localStorage.setItem('slo',OUT?'1':'0')}catch{}},OUT],['Limpiar salida','',()=>{$('p-build').textContent=''}]],
+ 'Construir':()=>[['Ejecutar','F5',run],['Ejecutar en consola externa (cmd)','Mayús+F5',runExt],['Configurar Run… (comando y carpeta)','',runCfgDlg],['Compilar (dejar el .exe junto al fuente)','F9',compileOnly],['Detener proceso','Ctrl+F2',stopProc],...(docs[cur]&&docs[cur].lang==='cs'?[['C#: compilar con AOT (.exe nativo, sin .NET)','',()=>{CSAOT=!CSAOT;try{localStorage.setItem('csaot',CSAOT?'1':'0')}catch{}},CSAOT]]:[]),['Abrir fuera de la vista previa','',openExternal],['HTML: abrir en ventana aparte al ejecutar','',()=>{OUT=!OUT;try{localStorage.setItem('slo',OUT?'1':'0')}catch{}},OUT],['Limpiar salida','',()=>{$('p-build').textContent=''}]],
  'Herramientas':()=>[['Autocompletar (LSP)','Ctrl+Espacio',()=>{ta.focus();lspComplete(true)}],['Ir a la definición (LSP)','F12',lspDef],['Servidor de lenguaje (LSP) activo','',lspToggle,LSPON],['Reiniciar servidores LSP','',lspRestart],'-',['Limpiar mensajes de estado','',()=>{$('p-status').textContent=''}]],
+ 'Arduino':()=>[['Modo Arduino (arduino-cli)','',toggleArd,ARD],'-',['Verificar / compilar','Ctrl+R',()=>ardAct('verify')],['Subir a la placa','Ctrl+U',()=>ardAct('upload')],'-',
+   ['Buscar placas conectadas','',()=>ardPorts(true)],['Actualizar lista de placas instaladas','',()=>ardBoards(true)],'-',
+   ['Buscar placa / núcleo…','',()=>ardSearch('core')],['Instalar núcleo…','',()=>ardInstall('core')],['Buscar librería…','',()=>ardSearch('lib')],['Instalar librería…','',()=>ardInstall('lib')],'-',
+   ['Añadir placas ESP32','',()=>ardUrl('https://espressif.github.io/arduino-esp32/package_esp32_index.json')],['Añadir placas ESP8266','',()=>ardUrl('https://arduino.esp8266.com/stable/package_esp8266com_index.json')],['Añadir placas RP2040 (Pico)','',()=>ardUrl('https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json')],'-',
+   ['Núcleos instalados','',()=>ardPlain('Núcleos instalados','@CLI@ core list --no-color')],['Librerías instaladas','',()=>ardPlain('Librerías instaladas','@CLI@ lib list --no-color')],['Actualizar índices','',()=>ardPlain('Actualizando índices…','@CLI@ core update-index --no-color && @CLI@ lib update-index --no-color')],['Versión de arduino-cli','',()=>ardPlain('arduino-cli','@CLI@ version')],'-',['Instalar arduino-cli (descarga oficial)','',ardInstallCli]],
  'Ayuda':()=>[['Atajos de teclado','',()=>{showPane('status');status('Ctrl+E comentar · Tab/Mayús+Tab sangría · Ctrl+F buscar · F3 siguiente · Ctrl+H reemplazar · Ctrl+L ir a línea · F5 ejecutar')}],['Acerca de lite-editor','',about]]
 };
 const bar=$('menubar'); let openM=null;
@@ -1576,7 +1977,7 @@ $('b-new').onclick=newDoc; $('b-open').onclick=openDlg; $('b-save').onclick=()=>
 $('b-undo').onclick=()=>exec('undo'); $('b-redo').onclick=()=>exec('redo');
 $('b-com').onclick=()=>comment('toggle'); $('b-ind').onclick=()=>indent(1); $('b-uni').onclick=()=>indent(-1);
 $('b-pv').onclick=()=>{const d=docs[cur];d.text=ta.value;$('pv').classList.contains('show')?pvClose():preview(d)};
-$('run').onclick=run;$('runx').onclick=runExt; $('b-theme').onclick=toggleTheme;$('b-old').onclick=()=>setOld(!OLD);applyTheme();
+$('run').onclick=run;$('runx').onclick=runExt;$('runcfg').onclick=runCfgDlg; $('b-theme').onclick=toggleTheme;synApply();$('b-old').onclick=()=>setOld(!OLD);applyTheme();
 $('b-fm').onclick=()=>setFont(FS-1); $('b-fp').onclick=()=>setFont(FS+1);
 $('wrap').addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setFont(FS+(e.deltaY<0?1:-1))}},{passive:false});
 document.addEventListener('keydown',e=>{
@@ -1590,7 +1991,7 @@ document.addEventListener('keydown',e=>{
   if(c&&!e.altKey&&e.shiftKey&&k==='o'){e.preventDefault();openFolder();return}
   if(c&&!e.altKey&&!e.shiftKey&&k==='b'){e.preventDefault();toggleSide();return}
   if(c&&!e.altKey){
-    const m={n:newDoc,o:openDlg,s:()=>save(e.shiftKey),f:focusFind,h:()=>showRepl(true),l:()=>$('g').focus(),e:()=>comment('toggle'),w:()=>closeTab()}[k];
+    const m={n:newDoc,o:openDlg,s:()=>save(e.shiftKey),f:focusFind,h:()=>showRepl(true),l:()=>$('g').focus(),e:()=>comment('toggle'),w:()=>closeTab(),r:()=>ardAct('verify'),u:()=>ardAct('upload')}[k];
     if(m){e.preventDefault();m();return}
   }
   if(e.key==='F12'){e.preventDefault();lspDef()}
@@ -1604,9 +2005,9 @@ addEventListener('resize',sync);
 
 
 /* ---------- IDE: panel lateral (archivos/símbolos), buscar en archivos, llaves automáticas, recarga y sesión ---------- */
-const VV=()=>window.__vspk;
+const VV=()=>window.__spkui;
 const baseName=p=>String(p).split(/[\\\/]/).pop();
-/* Guardar como: ruta editable dentro del editor (el diálogo de Windows de vspk falla con «No se encuentra el archivo»);
+/* Guardar como: ruta editable dentro del editor (el diálogo de Windows de spkui falla con «No se encuentra el archivo»);
    «Examinar…» sigue probando el diálogo del sistema. */
 function askSavePath(defPath,title){
   return new Promise(res=>{
@@ -1680,7 +2081,7 @@ async function drawTree(){
 function markTree(){const c=docs[cur]&&docs[cur].path;document.querySelectorAll('#sf .tr').forEach(r=>r.classList.toggle('on',!!c&&r.dataset.p===c))}
 function setRoot(p){sroot=String(p);sexp.clear();drawTree();sessSoon()}
 async function openFolder(){
-  const V=VV();if(!V||!V.dialog){status('Abrir carpeta solo funciona dentro de vspk.');return}
+  const V=VV();if(!V||!V.dialog){status('Abrir carpeta solo funciona dentro de spkui.');return}
   let f=null;try{f=await V.dialog({kind:'folder',title:'Abrir carpeta'})}catch(e){status('Diálogo: '+(e&&e.message||e))}
   if(f){setRoot(f);showSide('files')}
 }
@@ -1808,12 +2209,15 @@ const SYM={
   py:[[/^\s*(?:async\s+)?def\s+(\w+)/,'ƒ'],[/^\s*class\s+(\w+)/,'C']],
   js:[[/^\s*(?:export\s+)?(?:default\s+)?(?:async\s+)?function\*?\s+(\w+)/,'ƒ'],[/^\s*(?:export\s+)?(?:abstract\s+)?class\s+(\w+)/,'C'],[/^\s*(?:export\s+)?(?:const|let|var)\s+(\w+)\s*=\s*(?:async\s*)?(?:function\b|\([^)]*\)\s*(?::[^=]+)?=>|\w+\s*=>)/,'ƒ']],
   php:[[/^\s*(?:(?:public|private|protected|static|final|abstract)\s+)*function\s+&?(\w+)/,'ƒ'],[/^\s*(?:abstract\s+|final\s+)?(?:class|interface|trait|enum)\s+(\w+)/,'C']],
+  sb:[[/^\s*(?:export\s+)?(?:fn|func)\s+(\w+)/,'ƒ'],[/^\s*struct\s+(\w+)/,'C']],
   spork:[[/^\s*(?:export\s+)?fn\s+(\w+)/,'ƒ'],[/^\s*(?:export\s+)?(?:class|struct|enum|trait)\s+(\w+)/,'C']],
   c:[[/^\s*(?:typedef\s+)?(?:struct|enum|union)\s+(\w+)/,'C'],[/^[A-Za-z_][\w\s\*&:<>,~]*?[\s\*&]([A-Za-z_~]\w*)\s*\([^;{}]*\)\s*\{?\s*$/,'ƒ',/^(?:if|for|while|switch|return|else|sizeof|do)$/]],
   cs:[[/^\s*(?:(?:public|private|protected|internal|static|abstract|sealed|partial|readonly)\s+)*(?:class|struct|interface|enum|record)\s+(\w+)/,'C'],[/^\s*(?:(?:public|private|protected|internal|static|async|override|virtual|abstract|extern|unsafe)\s+)+[\w<>\[\],.?]+\s+(\w+)\s*\(/,'ƒ']],
   kt:[[/^\s*(?:(?:private|public|internal|protected|override|open|suspend|inline|abstract)\s+)*fun\s+(?:<[^>]*>\s*)?(?:[\w.]+\.)?(\w+)/,'ƒ'],[/^\s*(?:(?:data|sealed|enum|open|abstract|private|public|internal)\s+)*(?:class|object|interface)\s+(\w+)/,'C']],
   go:[[/^func\s+(?:\([^)]*\)\s*)?(\w+)/,'ƒ'],[/^\s*type\s+(\w+)\s+(?:struct|interface)\b/,'C'],[/^\s*type\s+(\w+)\s+/,'I']],
   v:[[/^\s*(?:pub\s+)?fn\s+(?:\([^)]*\)\s*)?(\w+)/,'ƒ'],[/^\s*(?:pub\s+)?(?:struct|interface|enum|union)\s+(\w+)/,'C'],[/^\s*(?:pub\s+)?type\s+(\w+)/,'I']],
+  java:[[/^\s*(?:(?:public|private|protected|static|final|abstract|sealed|synchronized|native|default)\s+)*(?:class|interface|enum|record)\s+(\w+)/,'C'],[/^\s*(?:(?:public|private|protected|static|final|abstract|synchronized|native|default)\s+)+(?:<[^>]*>\s*)?[\w<>\[\],.?]+\s+(\w+)\s*\(/,'ƒ']],
+  lua:[[/^\s*(?:local\s+)?function\s+([\w.:]+)/,'ƒ'],[/^\s*(?:local\s+)?([\w.]+)\s*=\s*function\b/,'ƒ']],
   julia:[[/^\s*(?:function|macro)\s+([\w.!]+)/,'ƒ'],[/^\s*(?:mutable\s+)?struct\s+(\w+)/,'C'],[/^\s*(?:abstract|primitive)\s+type\s+(\w+)/,'C'],[/^\s*(?:bare)?module\s+(\w+)/,'C'],[/^(\w+!?)\([^)]*\)\s*=[^=]/,'ƒ']],
   fortran:[[/^\s*(?:(?:pure|elemental|recursive)\s+)*(?:subroutine|function)\s+(\w+)/i,'ƒ'],[/^\s*(?:program|module)\s+(\w+)/i,'C'],[/^\s*type(?:\s*,[^:]*)?(?:\s*::)?\s+(?!is\b)(\w+)\s*$/i,'C'],[/^\s*(?:integer|real|double precision|complex|logical|character)[^:\n]*function\s+(\w+)/i,'ƒ']],
   rust:[[/^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?(?:unsafe\s+)?fn\s+(\w+)/,'ƒ'],[/^\s*(?:pub(?:\([^)]*\))?\s+)?(?:struct|enum|trait|mod|union)\s+(\w+)/,'C'],[/^\s*impl(?:<[^>]*>)?\s+(?:[\w:<>]+\s+for\s+)?([\w:]+)/,'I']],
@@ -2005,8 +2409,8 @@ addEventListener('beforeunload',e=>{if(docs.some(d=>d.dirty)){recSave();e.preven
 
 /* ---------- ajustes en SQLite ---------- */
 // El localStorage del WebView depende del origen (puerto) y puede perderse: los ajustes se guardan además en
-// <datos de la app>/settings.db (vspk: sqlOpen/sqlExec/sqlQuery). Al arrancar manda lo guardado en SQLite;
-// sin vspk, o sin SQL en esa versión, se sigue como antes con localStorage.
+// <datos de la app>/settings.db (spkui: sqlOpen/sqlExec/sqlQuery). Al arrancar manda lo guardado en SQLite;
+// sin spkui, o sin SQL en esa versión, se sigue como antes con localStorage.
 const KV={db:null,applying:false,pend:{},KEYS:['slff','slf2','slt','slo','lspon','sled']};
 const kvExec=(sql,params)=>VV().invoke('sqlExec',{db:KV.db,sql,params});
 async function kvFlush(){const p=KV.pend;KV.pend={};for(const k in p){try{await kvExec('INSERT INTO kv(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v',[k,String(p[k])])}catch{}}}
@@ -2046,21 +2450,21 @@ try{if(localStorage.getItem('slpn')==='0')setPanel(false)}catch{}
 load(); status('Esto es lite-editor · versión '+BUILD+'.'); status('Se ha abierto un archivo nuevo: «sin título».');
 (async()=>{
   const p=new URLSearchParams(location.search);
-  // vspk lite_editor.htv "ruta\archivo.py": vspk inyecta window.__vspk_args = [htv, ruta1, ruta2…]
-  status('args recibidos: '+(Array.isArray(window.__vspk_args)?JSON.stringify(window.__vspk_args):'ninguno')+' · '+location.href);
-  const __abiertos=new Set(); // evita abrir dos veces el mismo archivo (open.txt y __vspk_args)
-  try{ // archivos que dejó lite-editor.exe en %LOCALAPPDATA%\lite-editor\open.txt (vspk no siempre entrega los argumentos)
-    const V=window.__vspk,la=V&&await V.env('LOCALAPPDATA');
+  // spkui lite_editor.htv "ruta\archivo.py": spkui inyecta window.__spkui_args = [htv, ruta1, ruta2…]
+  status('args recibidos: '+(Array.isArray(window.__spkui_args)?JSON.stringify(window.__spkui_args):'ninguno')+' · '+location.href);
+  const __abiertos=new Set(); // evita abrir dos veces el mismo archivo (open.txt y __spkui_args)
+  try{ // archivos que dejó lite-editor.exe en %LOCALAPPDATA%\lite-editor\open.txt (spkui no siempre entrega los argumentos)
+    const V=window.__spkui,la=V&&await V.env('LOCALAPPDATA');
     if(la){const of=la.replace(/[\\\/]+$/,'')+'\\lite-editor\\open.txt';let t='';try{t=String(await V.readFile(of)||'')}catch{}
       if(t.trim()){try{await V.writeFile(of,'')}catch{}
         for(const f of t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){
           try{if(__abiertos.has(f))continue;__abiertos.add(f);const c=await V.readFile(f);add(f.split(/[\\/]/).pop(),typeof c==='string'?c:String(c),null,f)}catch(e){status('No se pudo abrir '+f+': '+(e&&e.message||e))}}}}
   }catch(e){status('open.txt: '+(e&&e.message||e))}
-  if(Array.isArray(window.__vspk_args)&&window.__vspk&&window.__vspk.readFile){
-    for(const f of window.__vspk_args.slice(1)){
+  if(Array.isArray(window.__spkui_args)&&window.__spkui&&window.__spkui.readFile){
+    for(const f of window.__spkui_args.slice(1)){
       if(String(f)[0]==='@')continue; // marcador del lanzador
       if(__abiertos.has(String(f)))continue; __abiertos.add(String(f));
-      try{const t=await window.__vspk.readFile(f);add(String(f).split(/[\\/]/).pop(),typeof t==='string'?t:String(t),null,f)}
+      try{const t=await window.__spkui.readFile(f);add(String(f).split(/[\\/]/).pop(),typeof t==='string'?t:String(t),null,f)}
       catch(e){status('No se pudo abrir '+f+': '+(e&&e.message||e))}
     }
   }

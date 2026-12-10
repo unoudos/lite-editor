@@ -2,8 +2,8 @@
 # ═══════════════════════════════════════════════════════════════
 # lite-editor.spk — lanzador nativo (exe real) de lite-editor, by @uno_u_dos
 # Compilar:  spork build lite-editor.spk --target rust
-# Sirve para "Abrir con…" de Windows: abre vspk con lite_editor.htv y
-# le pasa los archivos recibidos (vspk los entrega en window.__vspk_args).
+# Sirve para "Abrir con…" de Windows: abre spkui con lite_editor.htv y
+# le pasa los archivos recibidos (spkui los entrega en window.__spkui_args).
 # Mismo código que lite-editor-launcher.rs (el lanzador ya compilado con icono).
 # ═══════════════════════════════════════════════════════════════
 
@@ -13,20 +13,20 @@ rust {
   use std::process::{Command, Stdio};
 
   let dir = std::env::current_exe().ok().and_then(|e| e.parent().map(|p| p.to_path_buf())).unwrap_or_default();
-  let candidatos_vspk = vec![
-    dir.join("vspk.exe"),
-    PathBuf::from(r"C:\spork\vspk.exe"),
+  let candidatos_spkui = vec![
+    dir.join("spkui.exe"),
+    PathBuf::from(r"C:\spork\spkui.exe"),
   ];
   let candidatos_htv = vec![
     dir.join("lite_editor.htv"),
     PathBuf::from(r"C:\opt\lite-editor\lite_editor.htv"),
   ];
-  let vspk = candidatos_vspk.into_iter().find(|p| p.is_file());
+  let spkui = candidatos_spkui.into_iter().find(|p| p.is_file());
   let htv  = candidatos_htv.into_iter().find(|p| p.is_file());
-  if let (Some(vspk), Some(htv)) = (vspk, htv) {
+  if let (Some(spkui), Some(htv)) = (spkui, htv) {
     let mut extra: Vec<String> = std::env::args().skip(1).collect();
-    if extra.is_empty() { extra.push("@lite".into()); }   // vspk solo inyecta __vspk_args si hay algún argumento
-    let _ = Command::new(vspk)
+    if extra.is_empty() { extra.push("@lite".into()); }   // spkui solo inyecta __spkui_args si hay algún argumento
+    let _ = Command::new(spkui)
       .arg(htv)
       .args(extra)
       .stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null())

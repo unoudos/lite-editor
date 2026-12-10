@@ -1,22 +1,20 @@
 [package]
 name    = "lite-editor"
-version = "0.1.0"
+version = "0.2.0-beta.1"
 edition = "2021"
 
 [features]
 http   = ["dep:ureq"]
 dates  = ["dep:chrono"]
 async  = ["dep:tokio"]
-sqlite = ["dep:rusqlite", "dep:serde_json"]
+sqlite = []
 server = ["dep:ureq"]
 
 [dependencies]
 ureq       = { version = "2", features = ["charset"], optional = true }
 chrono     = { version = "0.4", default-features = false, features = ["clock", "std"], optional = true }
 tokio      = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "macros", "time"], optional = true }
-rusqlite   = { version = "0.31", features = ["bundled"], optional = true }
-serde_json = { version = "1", optional = true }
-tiny_http  = "0.12"
+spkui      = { path = "../../spork/spkui", features = ["sql"] }
 
 [build-dependencies]
 winres = "0.1"

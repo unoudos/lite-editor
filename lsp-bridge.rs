@@ -1,4 +1,4 @@
-// lsp-bridge: puente entre el editor (vspk procOpen: una línea = un mensaje JSON) y un servidor de lenguaje (LSP: cabeceras Content-Length).
+// lsp-bridge: puente entre el editor (spkui procOpen: una línea = un mensaje JSON) y un servidor de lenguaje (LSP: cabeceras Content-Length).
 // uso: lsp-bridge servidor [argumentos…]
 use std::io::{BufRead, BufReader, Read, Write};
 use std::process::{Command, Stdio};

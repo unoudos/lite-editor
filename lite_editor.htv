@@ -653,6 +653,8 @@ function closeTab(i=cur){
 const nlN=s=>String(s).replace(/\r\n/g,'\n');
 const fileText=d=>{let t=nlN(d.text);if(t&&!t.endsWith('\n'))t+='\n';   // siempre termina en salto de línea (evita W292 y diffs ruidosos)
  const e=d.eol||(/\.(cmd|bat)$/i.test(d.name||'')?'\r\n':'\n');return e==='\r\n'?t.replace(/\n/g,'\r\n'):t};
+// tras escribir un documento se anota lo escrito, para no tomar el propio guardado como un cambio externo
+const marcaDisco=d=>{d.disk=d.text;d.dirty=false;d.warned=0;d.warnedT=null};
 function add(name,text,handle,path){
   const d={name,lang:langFor(name,text),text,handle,path,dirty:false,eol:/\r\n/.test(text)?'\r\n':'\n'}, c=docs[cur];
   docs[cur].text=ta.value;
@@ -1338,7 +1340,7 @@ async function runExternal(d,opt){
   const V=window.__spkui,R=RUNS[d.lang]||{ext:'txt',pre:''};
   const join=(a,n)=>a.replace(/[\\\/]+$/,'')+(a.includes('\\')?'\\':'/')+n;
   let file,dir;
-  if(d.path){await V.writeFile(d.path,fileText(d));file=d.path;dir=dirOf(d.path);d.dirty=false;tabs()}
+  if(d.path){await V.writeFile(d.path,fileText(d));file=d.path;dir=dirOf(d.path);marcaDisco(d);tabs()}
   else{let tmp='';try{tmp=(await V.env('TEMP'))||(await V.env('TMP'))||''}catch{}
     if(!tmp&&IS_LINUX)tmp='/tmp';if(!tmp)throw new Error('no hay carpeta TEMP');dir=tmp;file=join(tmp,'spk_run_'+Date.now().toString(36)+'.'+R.ext);await V.writeFile(file,d.text)}
   const base=file.split(/[\\\/]/).pop();
@@ -1618,7 +1620,7 @@ async function ardAct(kind){
   if(!tmp&&IS_LINUX)tmp='/tmp';
   const tag=Date.now().toString(36);
   try{
-    if(d.path){await V.writeFile(d.path,fileText(d));d.dirty=false;tabs()}
+    if(d.path){await V.writeFile(d.path,fileText(d));marcaDisco(d);tabs()}
     else{if(!tmp)throw new Error('no hay carpeta TEMP');src=join(tmp,'le_'+tag+'.ino');await V.writeFile(src,d.text)}
     const name=((d.name||'sketch').replace(/\.[^.]*$/,'').replace(/[^\w\-]/g,'_')||'sketch').slice(0,60);
     const dir=dirOf(src),same=d.path&&dir.split(/[\\\/]/).pop().toLowerCase()===name.toLowerCase();
@@ -1883,7 +1885,7 @@ async function runWindow(d){ if(IS_LINUX){blog('La consola externa (Mayús+F5) a
   if(!tmp)throw new Error('no hay carpeta TEMP');
   const join=(a,n)=>a.replace(/[\\\/]+$/,'')+(a.includes('\\')?'\\':'/')+n;
   let file,dir;
-  if(d.path){await V.writeFile(d.path,fileText(d));file=d.path;dir=dirOf(d.path);d.dirty=false;tabs()}
+  if(d.path){await V.writeFile(d.path,fileText(d));file=d.path;dir=dirOf(d.path);marcaDisco(d);tabs()}
   else{dir=tmp;file=join(tmp,'spk_run_'+Date.now().toString(36)+'.'+R.ext);await V.writeFile(file,d.text)}
   let rc=R.cmd||'';
   if(d.lang==='py'){const pk=uvPkgs(d.text);if(pk.length)rc='uv run -q '+pk.map(x=>'--with "'+x+'"').join(' ')}
@@ -2332,7 +2334,7 @@ async function diskCheck(){
         const f=await askSavePath(defSavePath(dd,dd.name));if(!f)return;const np=String(f);
         await V2.writeFile(np,fileText(dd));dd.path=np;dd.name=np.split(/[\\\/]/).pop();dd.lang=langFor(dd.name,dd.text);dd.disk=dd.text;dd.dirty=false;dd.warned=0;dd.warnedT=null;
         tabs();if(dd===docs[cur]){$('lang').value=dd.lang;render()}status('Guardado como '+np+' (el original conserva la versión del disco).')}catch(e){status('Error al guardar: '+(e&&e.message||e))}}],
-      ['Ignorar',()=>{}]]);
+      ['Ignorar',()=>{dd.disk=tt;dd.dirty=true;dd.warned=0;dd.warnedT=null;tabs();status('«'+dd.name+'»: se conserva lo del editor; al guardar se sobrescribe el disco.')}]]);
   }}finally{dcBusy=false}
 }
 addEventListener('focus',diskCheck);

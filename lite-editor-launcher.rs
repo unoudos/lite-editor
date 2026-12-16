@@ -50,8 +50,7 @@ fn main() {
         height: 780,
         min_size: Some((640, 400)),
         icon: Some(base.join("icon.ico")),
-        data_dir: Some(base.clone()),
-        base_dir: Some(base),
+        base_dir: Some(base.clone()),
         args,
         ..Default::default()
     };

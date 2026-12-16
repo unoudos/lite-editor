@@ -1,10 +1,10 @@
 # lite-editor
 
-> **Beta 0.2.0-beta.1** — en desarrollo activo: puede haber fallos y cambios. Cualquier comentario o error, en los *issues* del repositorio.
+> **Beta 0.5.1-beta.1** — en desarrollo activo: puede haber fallos y cambios. Cualquier comentario o error, en los *issues* del repositorio.
 
 Editor de código ligero para Windows y Linux (tipo Geany), hecho con HTML/JS sobre [spkui](https://github.com/unoudos/spkui).
 Resaltado de sintaxis, pestañas, buscar/reemplazar, consola integrada, panel de salida y botón **Run** para muchos lenguajes
-(Python, JS/TS, Go, Rust, V, C/C++, C#, Julia, PHP, Fortran, Java, Kotlin…), con LSP opcional (autocompletar, errores en vivo).
+(Python, JS/TS, Go, Rust, V, C/C++, C#, Julia, PHP, Fortran, NASM, Java, Kotlin…), con LSP opcional (autocompletar, errores en vivo).
 
 ## Atajos
 | | |
@@ -14,6 +14,10 @@ Resaltado de sintaxis, pestañas, buscar/reemplazar, consola integrada, panel de
 | ⚙ (barra) / Construir ▸ Configurar Run… | Comando y carpeta de ejecución por lenguaje (variables `%f %n %e %d %p`), como en Geany |
 | F9 | Compilar y dejar el `.exe` junto al fuente (C, C++, Go, Rust, V, C#). En C#, la casilla *Construir ▸ C#: compilar con AOT* elige un `.exe` nativo sin .NET (necesita las herramientas de C++ de Visual Studio) o el build normal (`nombre_net\`) |
 | Ctrl+E · Ctrl+F · F3 · Ctrl+H · Ctrl+L | comentar · buscar · siguiente · reemplazar · ir a línea |
+| Ctrl+Shift+E | ir al explorador de archivos; allí ↑ ↓ Inicio Fin AvPág RePág navegan, → / ← abren y cierran carpetas, Intro abre, Esc vuelve al editor |
+| Imágenes | rueda = zoom hacia el puntero · `+` `−` · `0` ajustar · `1` tamaño real · flechas o arrastrar para mover · doble clic ajusta |
+| PDF | se abre en el panel de vista previa, con el visor del WebView |
+| Archivos grandes | a partir de unos 400.000 caracteres y 5.000 líneas se editan por bloques (◀ ▶); Buscar salta entre bloques |
 
 ## Requisitos
 - Windows 10/11 (WebView2 ya viene) o Linux con WebKitGTK. **No hace falta nada más para abrir el editor**: `lite-editor.exe` lleva dentro la ventana ([spkui](https://github.com/unoudos/spkui), enlazado como librería) y el puente LSP.

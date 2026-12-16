@@ -1,6 +1,6 @@
 [package]
 name    = "lite-editor"
-version = "0.2.0-beta.1"
+version = "0.5.1-beta.1"
 edition = "2021"
 
 [features]
@@ -14,7 +14,7 @@ server = ["dep:ureq"]
 ureq       = { version = "2", features = ["charset"], optional = true }
 chrono     = { version = "0.4", default-features = false, features = ["clock", "std"], optional = true }
 tokio      = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "macros", "time"], optional = true }
-spkui      = { path = "../../spork/spkui", features = ["sql"] }
+spkui      = { path = "../../spork/spkui" }
 
 [build-dependencies]
 winres = "0.1"

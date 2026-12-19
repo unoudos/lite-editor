@@ -32,6 +32,7 @@
 [data-theme=qb] #st select{color:#000}
 [data-theme=qb] #b-old.on{background:#0000aa;color:#fff!important;border-color:#fff}
 [data-theme=qb] #run,[data-theme=qb] #toolbar #run{color:#000!important;font-weight:700}
+[data-theme=qb] #mp button{color:#000;background:#aaaaaa;border:1px solid #fff}
 [data-theme=dark]{--bmk:rgba(120,220,120,.25);--bmo:#6fcf6f;--gfg:#8a9199;--bg:#1e1f22;--fg:#d4d7da;--ui:#2b2d30;--ui2:#232427;--bd:#3c3f41;--mut:#8a9199;--gut:#26282b;--clbg:#26282c;--mgl:#34373b;--acc:#4caf50;--sel:#264f78;--hit:#5a4d12;--hitc:#8a6a10;--kw:#cc7de8;--str:#ffa24d;--num:#e0a85c;--com:#ff7b7b;--fn:#6fa8ff;--hov:#3a3d41}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
 body{display:flex;flex-direction:column;background:var(--ui);color:var(--fg);font:13px "Segoe UI",system-ui,sans-serif}

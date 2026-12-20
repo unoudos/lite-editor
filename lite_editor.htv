@@ -263,7 +263,7 @@ const CSSTR='\\$*"""[\\s\\S]*?"""|\\$?@\\$?"(?:[^"]|"")*"|\\$"(?:\\\\.|[^"\\\\\\
 const JSSTR=DQ+'|'+JSX;
 const LANGS={
   spork:{n:'Spork',c:'#',e:'',com:'#(?![0-9a-fA-F]{3,8}\\b)[^\\n]*|(?<![^\\n])[ \\t]*\\/\\/[^\\n]*',str:DQ,kw:'fn let const var if else for while return import export class struct enum match true false null in of break continue'},
-  sb:{n:'Spork Basic',c:'//',e:'',com:'<#[\\s\\S]*?#>|'+SL,str:DQ,kw:'fn func let var global struct if else while loop for in return break continue true false try catch import int float str bool'},
+  sb:{n:'Spork Basic',c:'//',e:'',com:'<#[\\s\\S]*?#>|'+SL,str:'"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'',kw:'fn func let var global struct if else while loop for in return break continue true false try catch import int float str bool'},
   js:{n:'JavaScript',c:'//',e:'',com:SL,str:JSSTR,kw:'function let const var if else for while return import export class new true false null undefined async await break continue switch case this typeof'},
   py:{n:'Python',c:'#',e:'',com:HASH,str:DQ,kw:'def if elif else for while return import from class True False None in not and or pass lambda with as try except finally raise yield'},
   php:{n:'PHP',c:'//',e:'',com:SL+'|#[^\\n]*',str:DQ,kw:'php function class public private protected static return if elseif else foreach for while do switch case default break continue echo print new use namespace try catch finally throw require include require_once include_once true false null array isset empty unset as extends implements interface trait abstract final const fn match global and or xor self parent'},

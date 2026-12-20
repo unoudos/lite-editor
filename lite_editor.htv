@@ -489,35 +489,45 @@ swp.addEventListener('change',()=>{
   x.c=nuevo;
 });
 function drawColors(){
-  if(wrapOn()||esGrande()){swi.innerHTML='';return}   // los cuadritos de color no se colocan con líneas partidas
+  // El recuadro se coloca midiendo el propio texto pintado (capa hl), no con cuentas de líneas: así no se desajusta
+  // con el DPI, el ajuste de línea ni el paso de línea fraccionario. Va justo detrás del color (y de su comilla/coma).
+  if(esGrande()){swi.innerHTML='';return}
   if(ta.value!==swText){swText=ta.value;swLines=swText.split('\n')}
-  const first=Math.max(0,Math.floor(ta.scrollTop/LH)-1), last=Math.min(swLines.length,first+Math.ceil(ta.clientHeight/LH)+3);
-  const size=Math.max(6,Math.floor(LH*.6));
-  let h='';
-  for(let n=first;n<last;n++){
-    const s=swLines[n]; if(s.length>2000||(s.indexOf('#')<0&&s.indexOf('rgb')<0))continue;
-    SW_RE.lastIndex=0; let m; const cols=[];
-    while((m=SW_RE.exec(s))){
-      const a=m.index, q=s[a-1], quoted=q==='"'||q==="'"||q==='`';
-      if(m[0][0]==='#'){
-        if(/[\w&#]/.test(q||''))continue;                                   // x#abc, &#123;
-        if(m[0].length<6&&!quoted&&!/:\s*$/.test(s.slice(0,a)))continue;    // #123 suelto no es un color
+  const cand=[]; let off=0;
+  for(let n=0;n<swLines.length;n++){
+    const s=swLines[n];
+    if(s.length<=2000&&(s.indexOf('#')>=0||s.indexOf('rgb')>=0)){
+      SW_RE.lastIndex=0; let m;
+      while((m=SW_RE.exec(s))){
+        const a=m.index, q=s[a-1], quoted=q==='"'||q==="'"||q==='`';
+        if(m[0][0]==='#'){
+          if(/[\w&#]/.test(q||''))continue;
+          if(m[0].length<6&&!quoted&&!/:\s*$/.test(s.slice(0,a)))continue;
+        }
+        if(!CSS.supports('color',m[0]))continue;
+        let e=a+m[0].length; if(/["'`]/.test(s[e]||''))e++; if(/[,;)\]]/.test(s[e]||''))e++;
+        cand.push({c:m[0],a,n,end:off+e-1});
       }
-      if(CSS.supports('color',m[0]))cols.push({c:m[0],a,n});
     }
-    if(!cols.length)continue;
-    // con comentario detrás, el recuadro va en el hueco entre el código y el comentario; si no, al final de la línea
-    const com=comStart(s), code=com>0?s.slice(0,com).trimEnd().length:0, gap=com>0?vcol(s,com)-vcol(s,code):0;
-    let before=0, after=0;
-    const antes=gap>0?cols.filter(x=>x.a<com).length:0, paso=antes?Math.min(size+3,gap*CW/antes):0;
-    for(const x of cols){
-      let left, sz=size;
-      if(antes&&x.a<com){sz=Math.max(4,Math.min(size,Math.floor(paso)));left=PAD+vcol(s,code)*CW+paso*before++ +(paso-sz)/2}
-      else{left=PAD+(vcol(s,s.trimEnd().length)+1+after)*CW;after+=2}
-      h+=`<i title="Cambiar color" data-n="${x.n}" data-a="${x.a}" data-c="${x.c}" style="left:${left}px;top:${PAD+n*LH+Math.round((LH-sz)/2)}px;width:${sz}px;height:${sz}px;background:${x.c}"></i>`;
-    }
+    off+=s.length+1;
   }
-  swi.innerHTML=h; swi.style.transform=`translate(${-ta.scrollLeft}px,${-ta.scrollTop}px)`;
+  if(!cand.length){swi.innerHTML='';return}
+  // nodos de texto de hl con su desplazamiento en el texto
+  const nodes=[],starts=[]; let acc=0;
+  const tw=document.createTreeWalker(hl,NodeFilter.SHOW_TEXT); let t;
+  while((t=tw.nextNode())){nodes.push(t);starts.push(acc);acc+=t.nodeValue.length}
+  const wr=$('wrap').getBoundingClientRect(), hr=hl.getBoundingClientRect(), rg=document.createRange();
+  let h='';
+  for(const x of cand){
+    let lo=0,hi=nodes.length-1;
+    while(lo<hi){const mid=(lo+hi+1)>>1; if(starts[mid]<=x.end)lo=mid; else hi=mid-1}
+    const nd=nodes[lo]; if(!nd)continue; const o=x.end-starts[lo]; if(o<0||o>=nd.nodeValue.length)continue;
+    rg.setStart(nd,o); rg.setEnd(nd,o+1);
+    const r=rg.getBoundingClientRect(); if(!r.height||r.bottom<hr.top||r.top>hr.bottom)continue;
+    const sz=Math.max(8,Math.min(Math.floor(r.height*.6),Math.round(r.width)||CW));
+    h+=`<i title="Cambiar color" data-n="${x.n}" data-a="${x.a}" data-c="${x.c}" style="left:${(r.right-wr.left).toFixed(1)}px;top:${(r.top-wr.top+(r.height-sz)/2).toFixed(1)}px;width:${sz}px;height:${sz}px;background:${x.c}"></i>`;
+  }
+  swi.innerHTML=h; swi.style.transform='none';
 }
 function placeCL(){
   const ln=ta.value.slice(0,ta.selectionStart).split('\n').length;

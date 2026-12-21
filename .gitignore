@@ -9,3 +9,6 @@ __pycache__/
 *.bak*
 nul
 arreglo.txt
+*.old
+*.pdb
+*.rcgu.o

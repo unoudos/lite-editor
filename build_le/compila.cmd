@@ -14,6 +14,11 @@ taskkill /f /im lite-editor.exe >nul 2>&1
 cargo build --release || goto :fallo
 echo [3/4] Copiando lite-editor.exe...
 copy /y target\release\lite-editor.exe "%P%\lite-editor.exe" >nul || goto :fallo
+rem lite-mcp.exe: servidor MCP para IAs (independiente; lo arranca la IA, no va dentro de lite-editor.exe)
+rem Si esta en marcha no se puede sobrescribir, pero si renombrar: se aparta y se borra en la siguiente compilacion
+del /q "%P%\lite-mcp.*.old" >nul 2>&1
+if exist "%P%\lite-mcp.exe" ren "%P%\lite-mcp.exe" lite-mcp.%RANDOM%.old
+rustc -O "%P%\lite-mcp.rs" -o "%P%\lite-mcp.exe" || echo (aviso: no se pudo compilar lite-mcp.exe)
 echo [4/4] Instalando...
 call "%P%\instalar.cmd"
 exit /b 0

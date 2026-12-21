@@ -102,6 +102,13 @@ button,select,input{font:inherit;color:var(--fg)}
 #fbar input[type=text],#fq,#fx{height:22px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);padding:0 6px}#fq{flex:1;min-width:100px}#fx{width:100px}#fr{color:var(--mut);white-space:nowrap}
 .fh{font-weight:600;margin-top:4px;cursor:pointer}.fl{cursor:pointer;padding-left:14px}.fl:hover,.fh:hover{background:var(--clbg)}.fn{opacity:.55}
 #mp.term{background:#0c0c0c;color-scheme:dark}
+#mt{overflow-y:auto;scrollbar-width:none}
+#p-ia{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;background:var(--bg);color:var(--fg)}#p-ia[hidden],#p-ia [hidden]{display:none!important}
+#iab{display:flex;gap:8px;align-items:center;padding:4px 8px;border-bottom:1px solid var(--bd);background:var(--ui);flex-wrap:wrap}
+#iab select,#iab input[type=text],#iab input[type=password]{height:22px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);padding:0 6px}#iam{width:180px}#iak{width:190px}#iab label{white-space:nowrap}
+#ial{flex:1;overflow:auto;padding:6px 10px;white-space:pre-wrap;word-break:break-word;font-family:var(--ff)}#ial .u{color:var(--kw);margin-top:8px}#ial .a{margin-top:8px}#ial .t{color:var(--mut);font-size:.92em}#ial .e{color:#f14c4c;margin-top:4px}
+#iain{display:flex;gap:6px;padding:6px 8px;border-top:1px solid var(--bd);background:var(--ui)}#iat{flex:1;resize:none;height:44px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);padding:4px 6px;font-family:var(--ff)}
+#iain button{padding:3px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:3px}
 #mp #p-term{bottom:30px;background:#0c0c0c;color:#cccccc;font-family:"Cascadia Mono","Cascadia Code",Consolas,"DejaVu Sans Mono",monospace!important;caret-color:#fff}
 #p-term .err{color:#f14c4c}#p-term .tcmd{color:#f9f1a5;font-weight:400}
 #p-term::selection,#p-term *::selection{background:#264f78;color:#fff}
@@ -239,8 +246,8 @@ body.cmpon #cmph{display:flex;border-top:1px solid var(--bd)}
 </div>
 <div id="msgr" title="Arrastra para cambiar el tamaño"></div>
 <div id="msg">
-  <div id="mt"><button class="on" data-p="status">Estado</button><button data-p="prob" id="mt-prob">Mensajes</button><button data-p="build">Salida</button><button data-p="find">Buscar</button><button data-p="term">Consola</button></div>
-  <div id="mp"><button id="mt-clear" title="Vaciar Estado, Mensajes y Salida">🗑 Limpiar</button><pre id="p-status"></pre><pre id="p-prob" hidden></pre><pre id="p-build" tabindex="0" hidden></pre><pre id="p-find" hidden></pre><div id="fbar" hidden><input id="fq" placeholder="texto a buscar" spellcheck="false"><input id="fx" placeholder="tipos: py,js" spellcheck="false" title="Extensiones separadas por comas; vacío = todos"><label><input type="checkbox" id="fc"> Aa</label><button id="fgo">Buscar en carpeta</button><span id="fr"></span></div><pre id="p-term" hidden></pre><div id="tin" hidden><span id="tpr"></span><input id="ti" spellcheck="false" autocomplete="off" placeholder="orden de cmd… (cls, Ctrl+C reinicia, ↑↓)"></div></div>
+  <div id="mt"><button class="on" data-p="status">Estado</button><button data-p="prob" id="mt-prob">Mensajes</button><button data-p="build">Salida</button><button data-p="find">Buscar</button><button data-p="term">Consola</button><button data-p="ia">IA</button></div>
+  <div id="mp"><button id="mt-clear" title="Vaciar Estado, Mensajes y Salida">🗑 Limpiar</button><pre id="p-status"></pre><pre id="p-prob" hidden></pre><pre id="p-build" tabindex="0" hidden></pre><pre id="p-find" hidden></pre><div id="fbar" hidden><input id="fq" placeholder="texto a buscar" spellcheck="false"><input id="fx" placeholder="tipos: py,js" spellcheck="false" title="Extensiones separadas por comas; vacío = todos"><label><input type="checkbox" id="fc"> Aa</label><button id="fgo">Buscar en carpeta</button><span id="fr"></span></div><div id="p-ia" hidden><div id="iab"><select id="iap" title="Proveedor"><option value="ollama">Ollama (local)</option><option value="anthropic">Claude (API)</option><option value="chat">Chat externo (MCP)</option><option value="cc">Claude Code (tu plan)</option></select><input type="text" id="iam" list="iaml" placeholder="modelo" spellcheck="false" autocomplete="off"><datalist id="iaml"></datalist><label id="iakl" title="Márcala solo si quieres usar la API de Anthropic (de pago). Sin marcar, tus mensajes los lee la IA conectada por MCP"><input type="checkbox" id="iakon"> usar clave API</label><input type="password" id="iak" placeholder="clave de API" spellcheck="false" autocomplete="off" title="Clave de la API de Anthropic. Solo se guarda si marcas «recordar»"><label title="Guarda la clave en settings.db, en texto plano, en este PC"><input type="checkbox" id="iar"> recordar</label><label title="Permite que la IA modifique el texto de las pestañas (no guarda en disco)"><input type="checkbox" id="iaed"> editar</label><label title="Permite que la IA ejecute el código de las pestañas (como F5): cuidado, corre en tu PC"><input type="checkbox" id="iaru"> ejecutar</label></div><div id="ial"></div><div id="iain"><textarea id="iat" rows="2" placeholder="Escribe aquí… (Intro envía, Mayús+Intro salto de línea)" spellcheck="false"></textarea><button id="iaS">Enviar</button><button id="iaN" title="Nueva conversación">🗑</button></div></div><pre id="p-term" hidden></pre><div id="tin" hidden><span id="tpr"></span><input id="ti" spellcheck="false" autocomplete="off" placeholder="orden de cmd… (cls, Ctrl+C reinicia, ↑↓)"></div></div>
 </div>
 <div id="st"><span id="pos"></span><span id="dgc"></span><span id="smsg"></span><span class="sp" style="flex:1"></span><select id="lang"></select></div>
 <script>
@@ -2133,7 +2140,7 @@ const MENUS={
  'Documento':()=>Object.keys(LANGS).map(k=>[LANGS[k].n,'',()=>{docs[cur].lang=k;docs[cur].auto=false;$('lang').value=k;recheck()},docs[cur].lang===k]),
  'Proyecto':()=>[['(sin proyectos todavía)','',null]],
  'Construir':()=>[['Ejecutar','F5',run],['Ejecutar en consola externa (cmd)','Mayús+F5',runExt],['Configurar Run… (comando y carpeta)','',runCfgDlg],['Compilar (dejar el .exe junto al fuente)','F9',compileOnly],['Detener proceso','Ctrl+F2',stopProc],...(docs[cur]&&docs[cur].lang==='cs'?[['C#: compilar con AOT (.exe nativo, sin .NET)','',()=>{CSAOT=!CSAOT;try{localStorage.setItem('csaot',CSAOT?'1':'0')}catch{}},CSAOT]]:[]),['Abrir fuera de la vista previa','',openExternal],['HTML: abrir en ventana aparte al ejecutar','',()=>{OUT=!OUT;try{localStorage.setItem('slo',OUT?'1':'0')}catch{}},OUT],['Limpiar salida','',()=>{$('p-build').textContent=''}]],
- 'Herramientas':()=>[['Autocompletar (LSP)','Ctrl+Espacio',()=>{ta.focus();lspComplete(true)}],['Ir a la definición (LSP)','F12',lspDef],['Servidor de lenguaje (LSP) activo','',lspToggle,LSPON],['Reiniciar servidores LSP','',lspRestart],'-',['Limpiar Estado, Mensajes y Salida','',limpiarPaneles]],
+ 'Herramientas':()=>[['Autocompletar (LSP)','Ctrl+Espacio',()=>{ta.focus();lspComplete(true)}],['Ir a la definición (LSP)','F12',lspDef],['Servidor de lenguaje (LSP) activo','',lspToggle,LSPON],['Reiniciar servidores LSP','',lspRestart],'-',['Panel IA (chat)','',()=>showPane('ia')],['Conexión con IAs (lite-mcp)','',()=>mcpSet(!MCP.on),MCP.on],['IAs: permitir editar','',()=>mcpEd(!MCP.ed),MCP.ed],['IAs: permitir ejecutar','',()=>mcpRun(!MCP.run),MCP.run],'-',['Limpiar Estado, Mensajes y Salida','',limpiarPaneles]],
  'Arduino':()=>[['Modo Arduino (arduino-cli)','',toggleArd,ARD],'-',['Verificar / compilar','Ctrl+R',()=>ardAct('verify')],['Subir a la placa','Ctrl+U',()=>ardAct('upload')],'-',
    ['Buscar placas conectadas','',()=>ardPorts(true)],['Actualizar lista de placas instaladas','',()=>ardBoards(true)],'-',
    ['Buscar placa / núcleo…','',()=>ardSearch('core')],['Instalar núcleo…','',()=>ardInstall('core')],['Buscar librería…','',()=>ardSearch('lib')],['Instalar librería…','',()=>ardInstall('lib')],'-',
@@ -2929,11 +2936,296 @@ addEventListener('beforeunload',e=>{if(docs.some(d=>d.dirty)){recSave();e.preven
 /* ---------- arranque ---------- */
 {let f;try{f=+localStorage.getItem('slf2')}catch{}setFont(f||DEF,true)}
 
+/* ---------- conexión con IAs (lite-mcp) ---------- */
+// lite-mcp(.exe) es un servidor MCP por stdio que arranca la IA; escucha en 127.0.0.1 y el editor se conecta por WebSocket
+// con un token que lite-mcp deja en <datos de la app>\lite-editor\mcp-token.txt. Por defecto, solo lectura:
+// editar exige además «IAs: permitir editar». Ambas casillas están en Herramientas.
+const MCP={on:false,ed:false,run:false,ws:null,t:0,port:47653,ok:false};
+try{MCP.on=localStorage.getItem('mcpon')==='1';MCP.ed=localStorage.getItem('mcped')==='1';MCP.run=localStorage.getItem('mcprun')==='1'}catch{}
+function mcpDoc(a){
+  const i=a.tab==null?cur:(a.tab|0);
+  if(i<0||i>=docs.length)throw new Error('pestaña inexistente (hay '+docs.length+', índices 0..'+(docs.length-1)+')');
+  const d=docs[i];if(d.media)throw new Error('«'+d.name+'» no es un archivo de texto');
+  if(i===cur)d.text=todo();
+  return [d,i];
+}
+const MCPT={
+  async read_messages(a){
+    iaInit();iaOye(true);
+    const fin=Date.now()+Math.min(25,Math.max(0,a.wait_s|0))*1000;
+    while(!IA.inbox.length&&Date.now()<fin)await new Promise(r=>setTimeout(r,300));
+    const m=IA.inbox.splice(0);
+    if(m.length)iaLog('t','✓✓ leído por la IA');
+    // se mantiene unos segundos para que no parpadee entre una lectura y la siguiente
+    clearTimeout(IA.oyeT);IA.oyeT=setTimeout(()=>iaOye(false),6000);
+    return {messages:m};
+  },
+  say(a){
+    const t=String(a.text==null?'':a.text).slice(0,20000);if(!t.trim())throw new Error('falta text');
+    showPane('ia');iaLog('a',t);return {ok:true};
+  },
+  list_tabs(){return docs.map((d,i)=>({index:i,name:d.name,path:d.path||null,lang:d.lang,dirty:!!d.dirty,active:i===cur,lines:d.media?0:(i===cur?todo():d.text||'').split('\n').length}))},
+  get_text(a){
+    const [d,i]=mcpDoc(a),L=d.text.split('\n'),n=L.length;
+    const f=Math.max(1,(a.from_line|0)||1),t=Math.min(n,(a.to_line|0)||n);
+    let x=f>t?'':L.slice(f-1,t).join('\n'),cut=false;if(x.length>200000){x=x.slice(0,200000);cut=true}
+    return {tab:i,name:d.name,total_lines:n,from_line:f,to_line:t,truncated:cut,text:x};
+  },
+  get_diagnostics(a){
+    const [d,i]=mcpDoc(a);
+    const v=d.blq?[]:(d.lspOn?(d.lsp||[]):(d.syn||[])).concat(d.run||[]);
+    return {tab:i,name:d.name,source:d.lspOn?'lsp':'sintaxis',diagnostics:JSON.parse(JSON.stringify(v))};
+  },
+  get_output(a){const t=$('p-build').textContent||'',m=Math.max(100,(a.max_chars|0)||20000);return {text:t.length>m?t.slice(-m):t,truncated:t.length>m}},
+  goto(a){
+    const i=a.tab==null?cur:(a.tab|0);if(i<0||i>=docs.length)throw new Error('pestaña inexistente');
+    if(i!==cur){docs[cur].text=todo();cur=i;load()}
+    gotoLine(a.line|0,a.col|0);return {tab:i,line:a.line|0};
+  },
+  async run(a){
+    if(!MCP.run)throw new Error('ejecución desactivada: el usuario debe marcar «ejecutar» (panel IA) o activar Herramientas ▸ IAs: permitir ejecutar');
+    const i=a.tab==null?cur:(a.tab|0);if(i<0||i>=docs.length)throw new Error('pestaña inexistente');
+    if(curProc!=null)throw new Error('ya hay un proceso en ejecución: usa stop_run');
+    if(i!==cur){docs[cur].text=todo();cur=i;load()}
+    const T=Math.min(120,Math.max(1,(a.timeout_s|0)||30))*1000;let fin=false;
+    const pr=run().catch(()=>{}).then(()=>{fin=true});
+    await Promise.race([pr,new Promise(r=>setTimeout(r,T))]);
+    const t=$('p-build').textContent||'';
+    return {finished:fin&&curProc==null,still_running:curProc!=null,output:t.length>20000?t.slice(-20000):t,truncated:t.length>20000};
+  },
+  async stop_run(){
+    if(!MCP.run)throw new Error('ejecución desactivada por el usuario');
+    await stopProc();return {ok:true};
+  },
+  async replace_lines(a){
+    if(!MCP.ed)throw new Error('edición desactivada: el usuario debe marcar «editar» (panel IA) o activar Herramientas ▸ IAs: permitir editar');
+    const [d,i]=mcpDoc(a);if(d.blq)throw new Error('archivo grande editado por bloques: no soportado');
+    const L=d.text.split('\n'),n=L.length,f=a.from_line|0,t=a.to_line|0;
+    if(f<1||f>n+1||t<f-1||t>n)throw new Error('rango inválido: el archivo tiene '+n+' líneas (from_line 1..'+(n+1)+', to_line from_line-1..'+n+')');
+    const nt=String(a.text==null?'':a.text);
+    // animación: se ve cómo se escribe el texto nuevo (unos 4 s como máximo)
+    if(i===cur&&nt&&nt.length<=20000){
+      const antes=L.slice(0,f-1),despues=L.slice(t),paso=Math.max(1,Math.ceil(nt.length/130));
+      for(let k=0;k<nt.length;k+=paso){
+        if(docs[cur]!==d)break;   // el usuario cambió de pestaña: se aplica de golpe
+        const parte=nt.slice(0,k).split('\n');
+        d.text=antes.concat(parte,despues).join('\n');load();
+        gotoLine(f+parte.length-1,parte[parte.length-1].length+1);
+        await new Promise(r=>setTimeout(r,30));
+      }
+    }
+    L.splice(f-1,t-f+1,...(nt===''&&t>=f?[]:nt.split('\n')));
+    d.text=L.join('\n');d.dirty=true;
+    if(i===cur){const p=ta.selectionStart;load();try{ta.setSelectionRange(Math.min(p,ta.value.length),Math.min(p,ta.value.length))}catch{}lspTouch(50)}else tabs();
+    status('IA: editó «'+d.name+'» (líneas '+f+'–'+t+').');
+    return {ok:true,total_lines:L.length};
+  }
+};
+async function mcpTokenPath(){
+  const V=VV();let b=null;try{b=await V.env('LOCALAPPDATA')}catch{}
+  if(b)return b.replace(/[\\\/]+$/,'')+'\\lite-editor\\mcp-token.txt';
+  let h=null;try{h=await V.env('HOME')}catch{}
+  return h?h.replace(/\/+$/,'')+'/.local/share/lite-editor/mcp-token.txt':null;
+}
+function mcpConn(){
+  clearTimeout(MCP.t);if(!MCP.on||MCP.ws)return;
+  const retry=()=>{clearTimeout(MCP.t);if(MCP.on)MCP.t=setTimeout(mcpConn,3000)};
+  (async()=>{
+    const p=await mcpTokenPath();let tok=null;try{tok=p&&await VV().readFile(p)}catch{}
+    tok=tok?String(tok).trim():'';if(!tok||!MCP.on||MCP.ws){retry();return}
+    let ws;try{ws=new WebSocket('ws://127.0.0.1:'+MCP.port+'/')}catch{retry();return}
+    MCP.ws=ws;
+    ws.onopen=()=>{try{ws.send(JSON.stringify({hello:tok}))}catch{}};
+    ws.onmessage=async ev=>{
+      let m;try{m=JSON.parse(ev.data)}catch{return}
+      if(m.hello==='ok'){MCP.ok=true;status('Conexión con IAs: conectado a lite-mcp.');return}
+      if(m.id==null||!m.tool)return;
+      let r;
+      try{const f=MCPT[m.tool];if(!f)throw new Error('herramienta desconocida: '+m.tool);r={id:m.id,ok:true,result:await f(m.args||{})}}
+      catch(e){r={id:m.id,ok:false,error:String(e&&e.message||e)}}
+      try{ws.send(JSON.stringify(r))}catch{}
+    };
+    ws.onclose=()=>{if(MCP.ok)status('Conexión con IAs: desconectado.');MCP.ws=null;MCP.ok=false;retry()};
+    ws.onerror=()=>{};
+  })().catch(retry);
+}
+function mcpSet(on){
+  MCP.on=!!on;try{localStorage.setItem('mcpon',on?'1':'0')}catch{}
+  if(on){status('Conexión con IAs activada: esperando a lite-mcp (127.0.0.1:'+MCP.port+').');mcpConn()}
+  else{clearTimeout(MCP.t);const w=MCP.ws;MCP.ws=null;MCP.ok=false;if(w)try{w.close()}catch{}status('Conexión con IAs desactivada.')}
+}
+function mcpRun(on){MCP.run=!!on;try{localStorage.setItem('mcprun',on?'1':'0')}catch{}status(on?'IAs: ahora pueden ejecutar el código de las pestañas (como F5).':'IAs: ejecución desactivada.')}
+function mcpEd(on){MCP.ed=!!on;try{localStorage.setItem('mcped',on?'1':'0')}catch{}status(on?'IAs: ahora pueden editar el texto de las pestañas (no guardan en disco).':'IAs: solo lectura.')}
+if(MCP.on)setTimeout(mcpConn,1500);
+
+/* ---------- panel IA: chat con Ollama (local) o Claude (API) que usa las herramientas de MCPT ---------- */
+// La clave de API solo se guarda si marcas «recordar» (en settings.db, en texto plano). Ollama: http://127.0.0.1:11434.
+const IA={inbox:[],msgs:[],busy:false,ac:null,inited:false,ollama:'http://127.0.0.1:11434'};
+const IATOOLS=[
+  {name:'list_tabs',description:'Lista las pestañas abiertas (índice, nombre, ruta, lenguaje, modificada, activa, nº de líneas).',schema:{type:'object',properties:{}}},
+  {name:'get_text',description:'Texto de una pestaña (por defecto la activa), opcionalmente solo las líneas from_line..to_line (desde 1, incluidas).',schema:{type:'object',properties:{tab:{type:'integer'},from_line:{type:'integer'},to_line:{type:'integer'}}}},
+  {name:'get_diagnostics',description:'Errores y avisos actuales de una pestaña (sintaxis, LSP y última ejecución).',schema:{type:'object',properties:{tab:{type:'integer'}}}},
+  {name:'get_output',description:'Últimos caracteres del panel de salida (compilación y ejecución).',schema:{type:'object',properties:{max_chars:{type:'integer'}}}},
+  {name:'goto',description:'Activa una pestaña y coloca el cursor en una línea (y columna).',schema:{type:'object',properties:{tab:{type:'integer'},line:{type:'integer'},col:{type:'integer'}},required:['line']}},
+  {name:'run',description:'Ejecuta la pestaña (como F5) y devuelve la salida. Espera hasta timeout_s segundos (por defecto 30); si el programa sigue en marcha lo indica y puedes pararlo con stop_run. Solo funciona si el usuario ha marcado «ejecutar».',schema:{type:'object',properties:{tab:{type:'integer'},timeout_s:{type:'integer'}}}},
+  {name:'stop_run',description:'Detiene el proceso que lanzó run.',schema:{type:'object',properties:{}}},
+  {name:'replace_lines',description:'Reemplaza las líneas from_line..to_line (incluidas) por text. Con to_line = from_line-1 inserta antes de from_line; con text vacío borra el rango. Solo funciona si el usuario ha marcado «editar». No guarda en disco.',schema:{type:'object',properties:{tab:{type:'integer'},from_line:{type:'integer'},to_line:{type:'integer'},text:{type:'string'}},required:['from_line','to_line','text']}}
+];
+const IAD={cc:{m:'iacc',def:''},chat:{m:'iamc',def:''},ollama:{m:'iamo',def:''},anthropic:{m:'iama',def:'claude-sonnet-5-5'}};
+const iaLS=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
+const iaPut=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+function iaSys(){
+  const d=docs[cur]||{},ln=ta.value.slice(0,ta.selectionStart).split('\n').length;
+  return 'Eres el asistente integrado en lite-editor, un editor de código. Responde en español, breve y concreto. '+
+   'Con las herramientas puedes ver las pestañas abiertas; usa get_text antes de proponer cambios sobre un archivo. '+
+   'Solo puedes modificar el texto si el usuario ha marcado «editar», y ejecutar código (run) si ha marcado «ejecutar»; si una herramienta falla por eso, dilo y propón el cambio en el chat. '+
+   'Las líneas se numeran desde 1. Pestaña activa: «'+(d.name||'')+'» (lenguaje '+(d.lang||'?')+'), cursor en la línea '+ln+'.';
+}
+function iaLog(cls,txt){const l=$('ial'),e=document.createElement('div');e.className=cls;e.textContent=txt;l.append(e);l.scrollTop=l.scrollHeight;return e}
+function iaProv(){return $('iap').value}
+function iaSinApi(){return iaProv()==='chat'||(iaProv()==='anthropic'&&!$('iakon').checked)}
+// indicador: la IA externa está (o no) leyendo este chat
+function iaOye(si){
+  clearTimeout(IA.oyeT);IA.oye=si;const c=$('iat');
+  c.placeholder=!iaSinApi()?'Escribe aquí… (Intro envía, Mayús+Intro salto de línea)':
+    si?'👂 La IA está leyendo este chat: escribe y pulsa Intro':'💤 La IA no está leyendo ahora. Escribe y pon «lee» en su chat';
+  c.style.borderColor=si&&iaSinApi()?'#16a34a':'';c.style.borderWidth=si&&iaSinApi()?'2px':'';
+}
+function iaLoadModels(){
+  if(iaProv()==='chat'||iaProv()==='cc'){$('iaml').innerHTML='';return}
+  if(iaProv()!=='ollama'){$('iaml').innerHTML='<option value="claude-sonnet-5-5"><option value="claude-opus-5-5"><option value="claude-haiku-5-5">';return}
+  $('iaml').innerHTML='';
+  fetch(IA.ollama+'/api/tags').then(r=>r.json()).then(j=>{
+    for(const m of (j.models||[])){const o=document.createElement('option');o.value=m.name;$('iaml').append(o)}
+    if(!$('iam').value&&j.models&&j.models[0])$('iam').value=j.models[0].name;
+  }).catch(()=>{});
+}
+function iaInit(){
+  if(IA.inited){$('iaed').checked=MCP.ed;$('iaru').checked=MCP.run;return}
+  IA.inited=true;
+  $('iap').value=['anthropic','chat','cc'].includes(iaLS('iap'))?iaLS('iap'):'ollama';
+  const key=iaLS('iak');$('iak').value=key;$('iar').checked=!!key;
+  const setM=()=>{const k=IAD[iaProv()];$('iam').value=iaLS(k.m)||k.def;const a=iaProv()==='anthropic';$('iakl').hidden=!a;$('iak').hidden=$('iar').parentNode.hidden=!a||!$('iakon').checked;$('iam').hidden=iaSinApi()||a===false&&iaProv()==='cc';iaOye(IA.oye);iaLoadModels()};
+  $('iakon').checked=iaLS('iakon')==='1'||(iaLS('iakon')===''&&!!key);
+  $('iakon').onchange=()=>{iaPut('iakon',$('iakon').checked?'1':'0');setM()};
+  setM();$('iaed').checked=MCP.ed;$('iaru').checked=MCP.run;
+  $('iap').onchange=()=>{iaPut('iap',iaProv());IA.msgs=[];IA.ccSid=null;$('ial').textContent='';setM()};
+  $('iam').onchange=()=>iaPut(IAD[iaProv()].m,$('iam').value.trim());
+  $('iak').onchange=$('iar').onchange=()=>iaPut('iak',$('iar').checked?$('iak').value.trim():'');
+  $('iaed').onchange=()=>mcpEd($('iaed').checked);
+  $('iaru').onchange=()=>mcpRun($('iaru').checked);
+  $('iaN').onclick=()=>{if(IA.busy&&IA.ac)IA.ac.abort();IA.msgs=[];IA.ccSid=null;$('ial').textContent=''};
+  $('iaS').onclick=iaSend;
+  $('iat').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();iaSend()}};
+  iaLog('t','Chat con IA. Elige proveedor y modelo arriba. Las herramientas leen tus pestañas; para que también las modifique marca «editar».');
+}
+async function iaCall(sig){
+  const tools=IATOOLS;
+  if(iaProv()==='anthropic'){
+    const key=$('iak').value.trim();if(!key)throw new Error('Falta la clave de API (campo «clave»).');
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:sig,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:$('iam').value.trim(),max_tokens:4096,system:iaSys(),messages:IA.msgs,tools:tools.map(t=>({name:t.name,description:t.description,input_schema:t.schema}))})});
+    const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.error&&j.error.message)||('HTTP '+r.status));
+    IA.msgs.push({role:'assistant',content:j.content});
+    const calls=[];for(const b of j.content){if(b.type==='text'&&b.text)iaLog('a',b.text);else if(b.type==='tool_use')calls.push({id:b.id,name:b.name,args:b.input})}
+    if(j.stop_reason==='max_tokens')iaLog('t','(respuesta cortada por longitud)');
+    return calls;
+  }
+  const model=$('iam').value.trim();if(!model)throw new Error('Elige un modelo de Ollama (campo «modelo»).');
+  const r=await fetch(IA.ollama+'/api/chat',{method:'POST',signal:sig,body:JSON.stringify({model,stream:false,messages:[{role:'system',content:iaSys()}].concat(IA.msgs),
+    tools:tools.map(t=>({type:'function',function:{name:t.name,description:t.description,parameters:t.schema}}))})});
+  const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.error)||('HTTP '+r.status));
+  const m=j.message||{};IA.msgs.push(m);if(m.content)iaLog('a',m.content);
+  return (m.tool_calls||[]).map(c=>({id:null,name:c.function&&c.function.name,args:(c.function&&c.function.arguments)||{}}));
+}
+// proveedor «Claude Code»: el editor lanza «claude -p» con tu plan (sin clave) y Claude usa las herramientas por lite-mcp
+async function iaCC(t,reintento){
+  const V=window.__spkui;
+  if(!V||!V.invoke||IS_LINUX){iaLog('e','Error: Claude Code desde el panel solo funciona en Windows y dentro de spkui.');return}
+  if(!MCP.on)mcpSet(true);
+  IA.busy=true;$('iaS').textContent='Detener';
+  const wait=iaLog('t','Claude Code está pensando…');let id=null,parado=false,repetir=false;
+  IA.ac={abort(){parado=true;if(id!=null)V.invoke('procClose',{id}).catch(()=>{})}};
+  try{
+    const tmp=String(await V.env('TEMP')).replace(/[\\\/]+$/,''),fp=tmp+'\\le-ia-prompt.txt',fc=tmp+'\\le-ia-mcp.json';
+    const d=docs[cur]||{},ln=ta.value.slice(0,ta.selectionStart).split('\n').length;
+    await V.writeFile(fc,JSON.stringify({mcpServers:{'lite-editor':{command:'C:\\opt\\lite-editor\\lite-mcp.exe'}}}));
+    await V.writeFile(fp,'(Pestaña activa: '+(d.name||'?')+', línea '+ln+')\n'+t);
+    const sys='Estas en el panel IA del editor lite-editor. Responde en espanol, breve y sin markdown. Usa las herramientas de lite-editor para ver y cambiar las pestanas. Tu respuesta final ya se muestra en el panel.';
+    const lines=['chcp 65001 >nul',
+      'set "PATH=%PATH%;%USERPROFILE%\\.local\\bin;%APPDATA%\\npm"',
+      'set "ANTHROPIC_API_KEY="',
+      'if not exist "%TEMP%\\le-ia" mkdir "%TEMP%\\le-ia"',
+      'cd /d "%TEMP%\\le-ia"',
+      'call claude -p --output-format json --strict-mcp-config --mcp-config "'+fc+'" --tools "" --allowedTools "mcp__lite-editor" --disallowedTools "mcp__lite-editor__say,mcp__lite-editor__read_messages" --append-system-prompt "'+sys+'"'+(IA.ccSid?' --resume '+IA.ccSid:'')+' < "'+fp+'"'
+    ].join('\r\n');
+    if(parado)return;
+    id=await runCmd(lines,false);
+    let out='',err='';
+    const code=await new Promise(res=>procWatch(id,x=>{if(x.k==='exit'){res(x.code);return}if(x.k==='err')err+=x.line+'\n';else out+=x.line+'\n'}));
+    if(parado){iaLog('t','(detenido)');return}
+    let j=null;for(const l of out.split('\n').reverse()){if(l.trim().startsWith('{')){try{j=JSON.parse(l.trim());break}catch{}}}
+    const fallo=j?(j.is_error?String(j.result||''):''):(err+out);
+    if(!reintento&&/not logged in|failed to authenticate|oauth|run \/login/i.test(fallo)){
+      // sin sesión o caducada: se abre el navegador para autorizar y después se reenvía el mensaje
+      iaLog('t','Falta iniciar sesión: autoriza en el navegador que se va a abrir…');
+      id=await runCmd(['set "PATH=%PATH%;%USERPROFILE%\\.local\\bin;%APPDATA%\\npm"','set "ANTHROPIC_API_KEY="','call claude auth login --claudeai'].join('\r\n'),false);
+      const rc=await new Promise(res=>procWatch(id,x=>{if(x.k==='exit')res(x.code)}));
+      if(parado){iaLog('t','(detenido)');return}
+      if(rc)throw new Error('no se pudo iniciar sesión. Prueba en PowerShell: claude auth login');
+      iaLog('t','Sesión iniciada. Reenviando tu mensaje…');IA.ccSid=null;repetir=true;return;
+    }
+    if(!j)throw new Error((err+out).trim().slice(-600)||('claude terminó con código '+code));
+    if(/^[\w-]+$/.test(j.session_id||''))IA.ccSid=j.session_id;
+    iaLog(j.is_error?'e':'a',String(j.result||'(sin respuesta: '+(j.subtype||code)+')'));
+  }catch(e){iaLog('e','Error: '+(e&&e.message||e))}
+  finally{wait.remove();IA.busy=false;IA.ac=null;$('iaS').textContent='Enviar';$('iat').focus();if(repetir)iaCC(t,true)}
+}
+async function iaSend(){
+  if(IA.busy){if(IA.ac)IA.ac.abort();return}
+  const t=$('iat').value.trim();if(!t)return;$('iat').value='';
+  iaInit();iaPut('iap',iaProv());
+  if(iaProv()==='cc'){iaLog('u','▸ '+t);await iaCC(t);return}
+  if(iaSinApi()){
+    // sin API: el mensaje queda en cola hasta que la IA conectada por MCP lo lea (read_messages)
+    IA.inbox.push(t);if(IA.inbox.length>50)IA.inbox.shift();iaLog('u','▸ '+t);
+    if(!IA.oye)iaLog('t','✓ guardado, sin leer todavía');
+    return;
+  }
+  IA.msgs.push({role:'user',content:t});iaLog('u','▸ '+t);
+  IA.busy=true;IA.ac=new AbortController();$('iaS').textContent='Detener';
+  const wait=iaLog('t','pensando…');
+  try{
+    for(let i=0;i<12;i++){
+      const calls=await iaCall(IA.ac.signal);
+      if(!calls.length)break;
+      const res=[];
+      for(const c of calls){
+        let out,err=false;if(typeof c.args==='string'){try{c.args=JSON.parse(c.args)}catch{c.args={}}}
+        try{out=JSON.stringify(await (MCPT[c.name]?MCPT[c.name](c.args||{}):Promise.reject(new Error('herramienta desconocida: '+c.name))))}catch(e){out=String(e&&e.message||e);err=true}
+        if(out.length>60000)out=out.slice(0,60000)+'…(recortado)';
+        iaLog(err?'e':'t','🔧 '+c.name+' '+JSON.stringify(c.args||{}).slice(0,120)+(err?' → '+out:' → ok'));
+        res.push({c,out,err});
+      }
+      if(iaProv()==='anthropic')IA.msgs.push({role:'user',content:res.map(x=>({type:'tool_result',tool_use_id:x.c.id,content:x.out,is_error:x.err}))});
+      else for(const x of res)IA.msgs.push({role:'tool',tool_name:x.c.name,content:x.out});
+      if(i===11)iaLog('t','(límite de pasos alcanzado)');
+    }
+  }catch(e){
+    if(e&&e.name==='AbortError')iaLog('t','(detenido)');
+    else{
+      const m=String(e&&e.message||e);
+      iaLog('e','Error: '+m+(/Failed to fetch|NetworkError|Load failed/i.test(m)?(iaProv()==='ollama'?' — ¿Ollama está en marcha? Si es un bloqueo CORS, arráncalo con OLLAMA_ORIGINS=*':' — sin conexión o bloqueado por el WebView'):''));
+    }
+  }finally{wait.remove();IA.busy=false;IA.ac=null;$('iaS').textContent='Enviar';$('iat').focus()}
+}
+{const _sp2=showPane;showPane=function(p){_sp2(p);$('p-ia').hidden=p!=='ia';$('mt-clear').style.display=p==='ia'?'none':'';if(p==='ia'){iaInit();setTimeout(()=>$('iat').focus(),30)}}}
+
 /* ---------- ajustes en SQLite ---------- */
 // El localStorage del WebView depende del origen (puerto) y puede perderse: los ajustes se guardan además en
 // <datos de la app>/settings.db (spkui: sqlOpen/sqlExec/sqlQuery). Al arrancar manda lo guardado en SQLite;
 // sin spkui, o sin SQL en esa versión, se sigue como antes con localStorage.
-const KV={db:null,applying:false,pend:{},KEYS:['slff','slf2','slt','slo','lspon','sled','lwrap']};
+const KV={db:null,applying:false,pend:{},KEYS:['slff','slf2','slt','slo','lspon','sled','lwrap','mcpon','mcped','mcprun','iap','iamo','iama','iak','iakon']};
 const kvExec=(sql,params)=>VV().invoke('sqlExec',{db:KV.db,sql,params});
 async function kvFlush(){const p=KV.pend;KV.pend={};for(const k in p){try{await kvExec('INSERT INTO kv(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v',[k,String(p[k])])}catch{}}}
 function kvPut(k,v){if(KV.applying||!KV.KEYS.includes(k))return;KV.pend[k]=v;if(KV.db!=null)kvFlush()}
@@ -2952,6 +3244,9 @@ try{const si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){s
     if(m.slo!=null&&(m.slo==='1')!==OLD)setOld(m.slo==='1');
     if(m.lspon!=null&&(m.lspon!=='0')!==LSPON)lspToggle();
     if(m.lwrap!=null&&(m.lwrap==='1')!==WRAP){WRAP=m.lwrap==='1';applyWrap()}
+    if(m.mcped!=null)MCP.ed=m.mcped==='1';
+    if(m.mcprun!=null)MCP.run=m.mcprun==='1';
+    if(m.mcpon!=null&&(m.mcpon==='1')!==MCP.on)mcpSet(m.mcpon==='1');
   }finally{KV.applying=false}
   for(const k of KV.KEYS)if(m[k]==null){let v=null;try{v=localStorage.getItem(k)}catch{}if(v!=null)KV.pend[k]=v}   // lo que solo estaba en localStorage pasa a SQLite
   await kvFlush();

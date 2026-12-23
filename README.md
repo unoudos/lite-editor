@@ -12,7 +12,7 @@ Resaltado de sintaxis, pestañas, buscar/reemplazar, consola integrada, panel de
 | F5 | Ejecutar |
 | Mayús+F5 | Ejecutar en consola externa (Windows) |
 | ⚙ (barra) / Construir ▸ Configurar Run… | Comando y carpeta de ejecución por lenguaje (variables `%f %n %e %d %p`), como en Geany |
-| F9 | Compilar y dejar el `.exe` junto al fuente (C, C++, Go, Rust, V, C#). En C#, la casilla *Construir ▸ C#: compilar con AOT* elige un `.exe` nativo sin .NET (necesita las herramientas de C++ de Visual Studio) o el build normal (`nombre_net\`) |
+| F9 | Compilar y dejar el `.exe` junto al fuente (C, C++, Go, Rust, V, C#, NASM y Spork Basic, este último a través de Rust con `spk rs --build`). En C#, la casilla *Construir ▸ C#: compilar con AOT* elige un `.exe` nativo sin .NET (necesita las herramientas de C++ de Visual Studio) o el build normal (`nombre_net\`) |
 | Ctrl+E · Ctrl+F · F3 · Ctrl+H · Ctrl+L | comentar · buscar · siguiente · reemplazar · ir a línea |
 | Ctrl+Shift+E | ir al explorador de archivos; allí ↑ ↓ Inicio Fin AvPág RePág navegan, → / ← abren y cierran carpetas, Intro abre, Esc vuelve al editor |
 | Imágenes | rueda = zoom hacia el puntero · `+` `−` · `0` ajustar · `1` tamaño real · flechas o arrastrar para mover · doble clic ajusta |

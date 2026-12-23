@@ -1567,6 +1567,10 @@ async function runExternal(d,opt){
     const nm=file.split(/[\\\/]/).pop().replace(/\.[^.]+$/,'')+'.exe';
     goKeep='if exist Cargo.toml (cargo build --release && echo Compilado en target\\release) else if exist ..\\Cargo.toml (cd .. && cargo build --release && echo Compilado en target\\release) else (rustc --edition 2021 -o "'+nm+'" "'+file+'" && echo Compilado: %CD%\\'+nm+')';
   }
+  if(!IS_LINUX&&d.lang==='sb'&&opt&&opt.keep){ // F9: Spork Basic pasa por Rust y «spk» deja el .exe junto al fuente
+    if(!d.path)throw new Error('guarda el archivo antes de compilar (el .exe se deja junto al fuente)');
+    goKeep='spk rs "'+file+'" --build';
+  }
   if(d.lang==='java')d.bx=javaBx(d,file,dir);
   const rdir=runDirOf(d,file,dir),ccmd=(opt&&opt.keep)?'':runCustomCmd(d,file,dir);
   if(rdir!==dir)blog('Carpeta de ejecución: '+rdir);if(ccmd)blog('Comando: '+ccmd);
@@ -2096,7 +2100,8 @@ async function runExt(){
 }
 async function compileOnly(){
   const d=docs[cur];d.text=todo();if(autoLang(d))d.syn=checkSyntax(d.text,d.lang);d.run=[];render();showPane('build');setPanel(true);$('p-build').textContent='';
-  if(d.lang!=='c'&&d.lang!=='cpp'&&d.lang!=='go'&&d.lang!=='rust'&&d.lang!=='v'&&d.lang!=='cs'&&d.lang!=='asm'){blog('Compilar (F9) deja el .exe junto al fuente y por ahora solo vale para C, C++, Go, Rust, V, C# y NASM.','err');return}
+  if(d.lang!=='c'&&d.lang!=='cpp'&&d.lang!=='go'&&d.lang!=='rust'&&d.lang!=='v'&&d.lang!=='cs'&&d.lang!=='asm'&&d.lang!=='sb'){blog('Compilar (F9) deja el .exe junto al fuente y por ahora solo vale para C, C++, Go, Rust, V, C#, NASM y Spork Basic.','err');return}
+  if(d.lang==='sb'){const h=/^#@([\w-]+)/.exec(d.text);if(h&&h[1]!=='rs'){blog('Compilar (F9) convierte Spork Basic a Rust, y este archivo lleva #@'+h[1]+': usa Run.','err');return}}
   blog(`Compilando «${d.name}»…`);
   try{await runExternal(d,{keep:true})}catch(e){reportText(e&&e.message?e.message:String(e))}
 }

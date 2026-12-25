@@ -55,6 +55,8 @@ fn main() {
         ..Default::default()
     };
     let html = String::from_utf8_lossy(HTV).to_string();
+    // al soltar archivos, spkui manda sus rutas a la página (window.__spkuiDrop); solo Windows
+    std::env::set_var("SPKUI_DROP_PATHS", "1");
     if let Err(e) = spkui::run_html(&html, &o) {
         msg(&format!("No se pudo abrir la ventana: {e:?}\n(hace falta WebView2 de Microsoft Edge)"));
     }

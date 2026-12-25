@@ -811,6 +811,16 @@ addEventListener('drop',e=>{
   const list=[...e.dataTransfer.items].filter(i=>i.kind==='file').map(i=>({f:i.getAsFile(),hp:i.getAsFileSystemHandle?i.getAsFileSystemHandle():null}));
   (async()=>{for(const it of list){let h=null;try{h=it.hp?await it.hp:null}catch{} if(it.f){const m=mediaOf(it.f.name);add(it.f.name,m?'':await it.f.text(),h&&h.kind==='file'?h:null);if(m){const d=docs[cur];d.media=m;d.url=URL.createObjectURL(it.f);mediaSync()}}}})();
 });
+// En la ventana de lite-editor, spkui entrega la ruta real de lo soltado: se abre como con «Abrir» y se guarda sobre el original.
+window.__spkuiDrop=async(rutas,x,y)=>{
+  const enCmp=!!document.elementFromPoint(x,y)?.closest('#cmp');
+  for(const p of rutas){
+    if(!enCmp){await openPath(p);continue}
+    try{const r=await leeTexto(p),n=baseName(p),d={name:n,lang:langOf(n),text:r.text||'',handle:null,dirty:false};docs.push(d);cmpDoc=d;tabs();cmpUpdate()}
+    catch(e){status('No se pudo abrir '+p+': '+(e&&e.message||e))}
+    break;
+  }
+};
 {const f=document.createElement('input');f.type='file';f.id='file';f.multiple=true;f.hidden=true;document.body.append(f);
  f.onchange=async e=>{for(const x of e.target.files)add(x.name,await x.text(),null);f.value=''}}
 

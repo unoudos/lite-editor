@@ -14,7 +14,7 @@ server = ["dep:ureq"]
 ureq       = { version = "2", features = ["charset"], optional = true }
 chrono     = { version = "0.4", default-features = false, features = ["clock", "std"], optional = true }
 tokio      = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "macros", "time"], optional = true }
-spkui      = { path = "../../spork/spkui" }
+spkui      = { git = "https://github.com/unoudos/spkui", rev = "c60fc6353fcc720a28c0921d18dc8a641d0630d6" }
 
 [build-dependencies]
 winres = "0.1"

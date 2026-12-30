@@ -989,11 +989,11 @@ const allDiag=()=>{const d=docs[cur];if(d.blq)return[];return(d.lspOn?(d.lsp||[]
 function recheck(){const d=docs[cur];d.syn=checkSyntax(todo(),d.lang);render()}
 // bloques «html { … }» de Spork: contienen HTML/JS crudo; se tapan con espacios (mismas líneas) para que el comprobador de llaves no se líe
 function htmlBlocks(t){ // regiones [inicio,fin) del interior de cada «html { … }»
-  const re=/^[ \t]*html[ \t]*\{[ \t]*$/gm,res=[];let m;
+  const re=/^([ \t]*)html[ \t]*\{[ \t]*$/gm,res=[];let m;
   while((m=re.exec(t))){
     const a=m.index+m[0].length;let e=-1;
     if(/^\s*<(?:!doctype|html)/i.test(t.slice(a,a+40))){const k=t.toLowerCase().indexOf('</html>',a);e=k<0?-1:t.indexOf('}',k)}
-    if(e<0){const r=/\n\}[ \t]*(?:\n|$)/g;r.lastIndex=a;const x=r.exec(t);e=x?x.index+1:-1}
+    if(e<0){const r=new RegExp('\\n'+m[1]+'\\}[ \\t]*(?=\\r?\\n|$)','g');r.lastIndex=a;let x,y=null;while((x=r.exec(t))){y=y||x;if(t.slice(a,x.index).trimEnd().endsWith('>')){y=x;break}}e=y?y.index+1+m[1].length:-1} // la «}» con la misma sangría que «html {», tras una etiqueta
     if(e<0)break;
     res.push([a,e]);re.lastIndex=e;
   }
@@ -1388,7 +1388,7 @@ const RUNS={bat:{ext:'cmd',pre:'',build:f=>'cmd /d /c "'+f+'"'},
     'if not defined SH where bash >nul 2>&1 && set "SH=bash"',
     'if not defined SH (echo No se encontro bash: instala Git para Windows & exit /b 9)',
     '"%SH%" "'+f.replace(/\\/g,'/')+'"'].join('\r\n')},
-  html:{cmd:'spk',ext:'html',pre:''},py:{cmd:'python -u',ext:'py',pre:'set PYTHONIOENCODING=utf-8\r\nset PYTHONUNBUFFERED=1\r\n'},php:{cmd:'php',ext:'php',pre:''},spork:{cmd:'spork run',ext:'spk',pre:''},sb:{cmd:'spk run',ext:'sb',pre:''},
+  html:{cmd:'spk',ext:'html',pre:''},py:{cmd:'python -u',ext:'py',pre:'set PYTHONIOENCODING=utf-8\r\nset PYTHONUNBUFFERED=1\r\n'},php:{cmd:'php',ext:'php',pre:''},spork:{cmd:'sporkc.exe run',ext:'spk',pre:''},sb:{cmd:'spk run',ext:'sb',pre:''},
   // compilados: compilan a %TEMP% y ejecutan (gcc/clang, dotnet 10+ con «dotnet run archivo.cs», kotlinc + java)
   c:{ext:'c',pre:CPATH,build:(f,t,bx)=>cBuild(f,t,bx,false)},
   cpp:{ext:'cpp',pre:CPATH,build:(f,t,bx)=>cBuild(f,t,bx,true)},
@@ -1468,7 +1468,7 @@ function linuxLines(d,file,dir,tag,rc){
   const q=x=>"'"+String(x).replace(/'/g,"'\\''")+"'", f=q(file), l=d.lang;
   const run={
     py:()=>(rc&&/^uv /.test(rc)?rc:'python3 -u')+' '+f,
-    php:()=>'php '+f, spork:()=>'spork run '+f, sb:()=>'spk run '+f,
+    php:()=>'php '+f, spork:()=>'sporkc run '+f, sb:()=>'spk run '+f,
     js:()=>'if command -v bun >/dev/null 2>&1; then bun run '+f+'; else node '+f+'; fi',
     ts:()=>'if command -v bun >/dev/null 2>&1; then bun run '+f+'; else npx --yes tsx '+f+'; fi',
     v:()=>'if [ -f v.mod ]; then v -path ".|@vlib|@vmodules" run '+f+'; elif [ -f ../v.mod ]; then v -path "..|@vlib|@vmodules" run '+f+'; else v run '+f+'; fi',
@@ -1498,6 +1498,8 @@ function javaBx(d,file,dir){ // «package a.b;» → la raíz de fuentes es la c
 // Por lenguaje: «cmd» (vacío = el comando por defecto) y «dir» (vacío = carpeta del archivo).
 // Variables: %f ruta completa · %n nombre con extensión · %e nombre sin extensión · %d carpeta del archivo · %p carpeta del proyecto (la abierta en el explorador)
 let RUNCFG={};try{RUNCFG=JSON.parse(localStorage.getItem('runcfg')||'{}')||{}}catch{}
+// un «spk %f» guardado para Spork (abre ventana y falla): se descarta para usar sporkc
+if(/^spk(\.exe)?\s+"?%f"?$/i.test(((RUNCFG.spork||{}).cmd||'').trim())){RUNCFG.spork.cmd='';try{localStorage.setItem('runcfg',JSON.stringify(RUNCFG))}catch{}}
 const runCfgSave=()=>{try{localStorage.setItem('runcfg',JSON.stringify(RUNCFG))}catch{}};
 const runCfgGet=l=>RUNCFG[l]||{};
 function runVars(s,file,dir){

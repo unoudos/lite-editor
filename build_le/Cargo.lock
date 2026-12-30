@@ -2963,8 +2963,8 @@ dependencies = [
 
 [[package]]
 name = "spkui"
-version = "0.7.5"
-source = "git+https://github.com/unoudos/spkui?rev=c60fc6353fcc720a28c0921d18dc8a641d0630d6#c60fc6353fcc720a28c0921d18dc8a641d0630d6"
+version = "0.8.1"
+source = "git+https://github.com/unoudos/spkui?rev=5478c362a36abd699c29f9de4e740473d5c480eb#5478c362a36abd699c29f9de4e740473d5c480eb"
 dependencies = [
  "arboard",
  "gtk",

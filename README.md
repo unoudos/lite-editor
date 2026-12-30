@@ -44,7 +44,7 @@ Los ajustes (fuente, tema…) se guardan en `%LOCALAPPDATA%\lite-editor\settings
 sh build_le/compila.sh
 lite-editor [archivos]
 ```
-Necesita Rust, GTK 3 y WebKitGTK 4.1. El LSP usa `lsp-bridge.py` (python3) y la consola es bash.
+Necesita Rust; GTK 3 y WebKitGTK 4.1 los instala el script si faltan. El LSP usa `lsp-bridge.py` (python3) y la consola es bash.
 
 ## Archivos
 - `lite_editor.htv` — el editor entero (HTML + JS).

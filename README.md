@@ -39,7 +39,12 @@ Necesita el repositorio de [spkui](https://github.com/unoudos/spkui) en `..\spor
 `lite-editor.reg` añade «Editar con lite-editor» al menú contextual (ajusta la ruta).
 Los ajustes (fuente, tema…) se guardan en `%LOCALAPPDATA%\lite-editor\settings.db`.
 
-**Linux:** `spork lite_editor.htv [archivos]` (Run, LSP vía `lsp-bridge.py` y consola bash soportados).
+**Linux:** compila e instala en `~/.local/bin` con
+```sh
+sh build_le/compila.sh
+lite-editor [archivos]
+```
+Necesita Rust, GTK 3 y WebKitGTK 4.1. El LSP usa `lsp-bridge.py` (python3) y la consola es bash.
 
 ## Archivos
 - `lite_editor.htv` — el editor entero (HTML + JS).

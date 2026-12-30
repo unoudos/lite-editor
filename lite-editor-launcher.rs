@@ -17,7 +17,17 @@ fn msg(t: &str) { eprintln!("lite-editor: {t}"); }
 // El editor va incrustado en el exe.
 static HTV: &[u8] = include_bytes!("lite_editor.htv");
 static ICO: &[u8] = include_bytes!("icon.ico");
-static BRIDGE: &[u8] = include_bytes!("lsp-bridge.exe");   // puente LSP: el editor lo usa para hablar con gopls, clangd, rust-analyzer…
+// puente LSP: el editor lo usa para hablar con gopls, clangd, rust-analyzer… (.exe en Windows, Python en Linux)
+#[cfg(windows)]
+static BRIDGE: (&str, &[u8]) = ("lsp-bridge.exe", include_bytes!("lsp-bridge.exe"));
+#[cfg(not(windows))]
+static BRIDGE: (&str, &[u8]) = ("lsp-bridge.py", include_bytes!("lsp-bridge.py"));
+
+/// Carpeta de datos: %LOCALAPPDATA% en Windows; ~/.local/share (o XDG_DATA_HOME) en Linux.
+fn datos() -> PathBuf {
+    let var = |n: &str| std::env::var(n).ok().filter(|v| !v.is_empty()).map(PathBuf::from);
+    var("LOCALAPPDATA").or_else(|| var("XDG_DATA_HOME")).or_else(|| var("HOME").map(|h| h.join(".local/share"))).unwrap_or_else(std::env::temp_dir)
+}
 
 fn put(p: &PathBuf, data: &[u8]) {
     if std::fs::read(p).map(|b| b != data).unwrap_or(true) {
@@ -27,13 +37,13 @@ fn put(p: &PathBuf, data: &[u8]) {
 
 fn main() {
     // Carpeta donde se extrae el editor (procOpen solo ejecuta archivos de la carpeta de la app).
-    let base = std::env::var("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(|_| std::env::temp_dir()).join("lite-editor");
+    let base = datos().join("lite-editor");
     let _ = std::fs::create_dir_all(&base);
     let htv = base.join("lite_editor.htv");
     if std::fs::read(&htv).map(|b| b != HTV).unwrap_or(true) {
         if let Err(e) = std::fs::write(&htv, HTV) { msg(&format!("No se pudo preparar el editor: {e}")); return; }
     }
-    put(&base.join("lsp-bridge.exe"), BRIDGE);
+    put(&base.join(BRIDGE.0), BRIDGE.1);
     put(&base.join("icon.ico"), ICO);
 
     // Archivos a abrir: también por fichero (open.txt), como siempre.
@@ -58,6 +68,6 @@ fn main() {
     // al soltar archivos, spkui manda sus rutas a la página (window.__spkuiDrop); solo Windows
     std::env::set_var("SPKUI_DROP_PATHS", "1");
     if let Err(e) = spkui::run_html(&html, &o) {
-        msg(&format!("No se pudo abrir la ventana: {e:?}\n(hace falta WebView2 de Microsoft Edge)"));
+        msg(&format!("No se pudo abrir la ventana: {e:?}\n(hace falta WebView2 en Windows o WebKitGTK en Linux)"));
     }
 }

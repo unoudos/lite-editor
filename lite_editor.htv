@@ -1269,7 +1269,7 @@ async function runCmd(lines,ask=true){ // ejecuta un .cmd temporal en la carpeta
   if(cfg){try{const t=await V.readFile(cfg);if(t)add(String(t).trim())}catch{}} // carpeta recordada (localStorage no persiste: el puerto de spkui cambia)
   try{const e=await V.env('LITE_EDITOR_DIR');if(e)add(e)}catch{}
   add('');['C:\\opt\\lite-editor','C:\\00\\spork_studio\\workspace\\lite-editor'].forEach(add);
-  const cmd='.spk_'+Date.now().toString(36)+(++vwN)+(IS_LINUX?'.sh':'.cmd');lastRunName=cmd;const txt0=0,txt=IS_LINUX?'#!/bin/bash\n'+lines+'\nrm -f "$0"\n':'@echo off\r\n'+lines+'\r\n(goto) 2>nul & del "%~f0"\r\n';
+  const cmd='.spk_'+Date.now().toString(36)+(++vwN)+(IS_LINUX?'.sh':'.cmd');lastRunName=cmd;const txt0=0,txt=IS_LINUX?'#!/bin/bash\n'+lines+'\nrc=$?\nrm -f "$0"\nexit $rc\n':'@echo off\r\n'+lines+'\r\n(goto) 2>nul & del "%~f0"\r\n';
   let last='no se encontró la carpeta del editor',asked=false;const trace=[];
   for(let i=0;i<cand.length;i++){
     const dir=cand[i];
@@ -1485,7 +1485,7 @@ function linuxLines(d,file,dir,tag,rc){
     sh:()=>/^#!.*\bsh\s*$/m.test(String(d.text||'').split('\n')[0])?'sh '+f:'bash '+f,
     ps1:()=>'pwsh -NoProfile -File '+f
   }[l];
-  const head='export PYTHONIOENCODING=utf-8 PYTHONUNBUFFERED=1\nexport PATH="$PATH:$HOME/.bun/bin:$HOME/.cargo/bin:$HOME/.juliaup/bin:/usr/local/go/bin:$HOME/go/bin"\ncd '+q(dir)+'\n';
+  const head='export PYTHONIOENCODING=utf-8 PYTHONUNBUFFERED=1\nexport PATH="$PATH:$HOME/.local/bin:$HOME/.bun/bin:$HOME/.cargo/bin:$HOME/.juliaup/bin:/usr/local/go/bin:$HOME/go/bin"\ncd '+q(dir)+'\n';
   return head+(run?run():'echo "Run todavia no esta disponible en Linux para: '+l+'"; exit 1');
 }
 function javaBx(d,file,dir){ // «package a.b;» → la raíz de fuentes es la carpeta que contiene a/b; se compila con javac -sourcepath para ver las otras clases del paquete
@@ -2083,13 +2083,13 @@ function reportText(text){ // muestra la salida; marca líneas con errores y nú
     else blog(l,bad?'err':'');
   }
 }
-async function runWindow(d){ if(IS_LINUX){blog('La consola externa (Mayús+F5) aún no está disponible en Linux: usa Run (F5).','err');return}
+async function runWindow(d){
   // Run fuera del editor: abre una consola cmd aparte (útil con programas interactivos, colores, curses…)
   const V=window.__spkui,R=RUNS[d.lang]||(runCfgGet(d.lang).cmd?{ext:'txt',pre:''}:null);
   if(d.media){startDetached(d.path);return}
   if(!R||!V||!V.invoke){blog('Este lenguaje no se puede ejecutar en una consola externa.','err');return}
   let tmp='';try{tmp=(await V.env('TEMP'))||(await V.env('TMP'))||''}catch{}
-  if(!tmp)throw new Error('no hay carpeta TEMP');
+  if(!tmp&&IS_LINUX)tmp='/tmp';if(!tmp)throw new Error('no hay carpeta TEMP');
   const join=(a,n)=>a.replace(/[\\\/]+$/,'')+(a.includes('\\')?'\\':'/')+n;
   let file,dir;
   if(d.path){await escribe(d);file=d.path;dir=dirOf(d.path);marcaDisco(d);tabs()}
@@ -2097,9 +2097,18 @@ async function runWindow(d){ if(IS_LINUX){blog('La consola externa (Mayús+F5) a
   let rc=R.cmd||'';
   if(d.lang==='py'){const pk=uvPkgs(d.text);if(pk.length)rc='uv run -q '+pk.map(x=>'--with "'+x+'"').join(' ')}
   const tag=Date.now().toString(36);
-  if(d.lang==='c'||d.lang==='cpp')d.bx=await cExtra(d,file,dir);
+  if(!IS_LINUX&&(d.lang==='c'||d.lang==='cpp'))d.bx=await cExtra(d,file,dir);
   if(d.lang==='java')d.bx=javaBx(d,file,dir);
   const rdir=runDirOf(d,file,dir),ccmd=runCustomCmd(d,file,dir);
+  if(IS_LINUX){ // abre el terminal que haya (en Lubuntu, qterminal)
+    const q=x=>"'"+String(x).replace(/'/g,"'\\''")+"'";
+    const body=ccmd?'export PATH="$PATH:$HOME/.local/bin:$HOME/.bun/bin:$HOME/.cargo/bin:$HOME/go/bin:/usr/local/go/bin"\ncd '+q(rdir)+'\n'+ccmd:linuxLines(d,file,rdir,tag,rc);
+    const sh=join(tmp,'spk_win_'+tag+'.sh');
+    await V.writeFile(sh,'#!/bin/bash\n(\n'+body+'\n)\nrc=$?\necho\necho "(terminado con codigo $rc) - pulsa Intro para cerrar"\nread -r _\nrm -f "$0"\n');
+    const id=await runCmd('for t in x-terminal-emulator qterminal lxterminal xfce4-terminal gnome-terminal konsole xterm; do\n  command -v "$t" >/dev/null 2>&1 || continue\n  o=-e; [ "$t" = gnome-terminal ] && o=--; [ "$t" = xfce4-terminal ] && o=-x\n  setsid -f "$t" $o bash '+q(sh)+' >/dev/null 2>&1; exit 0\ndone\necho "No encuentro un terminal (instala qterminal o xterm)"',false);
+    procWatch(id,x=>{if(x.k==='exit')blog('Consola externa abierta para «'+d.name+'».');else if(x.line)blog(String(x.line),'err')});
+    return;
+  }
   const lines='chcp 65001 >nul\r\n'+R.pre+'cd /d "'+rdir+'"\r\n'+pkgPre(d)+(ccmd?ccmd:R.build?R.build(file,tag,d.bx):rc+' "'+file+'"');
   const inner=join(tmp,'spk_win_'+tag+'.cmd');
   await V.writeFile(inner,'@echo off\r\nchcp 65001 >nul\r\ntitle lite-editor: '+d.name.replace(/[&|<>^"%]/g,'_')+'\r\n'+lines+'\r\nset RC=%errorlevel%\r\necho.\r\necho (terminado con codigo %RC%) - pulsa una tecla para cerrar\r\npause >nul\r\n(goto) 2>nul & del "%~f0"\r\n');

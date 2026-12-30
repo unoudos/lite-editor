@@ -67,6 +67,9 @@ fn main() {
     let html = String::from_utf8_lossy(HTV).to_string();
     // al soltar archivos, spkui manda sus rutas a la página (window.__spkuiDrop); solo Windows
     std::env::set_var("SPKUI_DROP_PATHS", "1");
+    // Sin aceleración gráfica (xrdp) Mesa llena la consola de avisos «libEGL warning»; los programas de Run heredan esto
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("EGL_LOG_LEVEL").is_none() { std::env::set_var("EGL_LOG_LEVEL", "fatal"); }
     if let Err(e) = spkui::run_html(&html, &o) {
         msg(&format!("No se pudo abrir la ventana: {e:?}\n(hace falta WebView2 en Windows o WebKitGTK en Linux)"));
     }

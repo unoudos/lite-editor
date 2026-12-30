@@ -1680,7 +1680,7 @@ async function tstart(){
       if(!tcwd){try{tcwd=(await V.env(IS_LINUX?'HOME':'USERPROFILE'))||''}catch{}}}
     // PROMPT imprime «@@CWD@@carpeta» en su propia línea tras cada orden: así sabemos dónde estamos y cuándo terminó
     const id=IS_LINUX
-      ? await runCmd('export PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin:$HOME/go/bin:$HOME/.bun/bin:/usr/local/go/bin"\n'+(tcwd?"cd '"+tcwd.replace(/'/g,"'\\''")+"' 2>/dev/null\n":'')+"export PS1='' PS2='' PROMPT_COMMAND='printf \"@@CWD@@%s\\n\" \"$PWD\"'\nbash --norc --noprofile -i 2>&1",false)
+      ? await runCmd('export PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin:$HOME/go/bin:$HOME/.bun/bin:/usr/local/go/bin"\n'+(tcwd?"cd '"+tcwd.replace(/'/g,"'\\''")+"' 2>/dev/null\n":'')+"export PS1='' PS2='' PROMPT_COMMAND='printf \"@@CWD@@%s\\n\" \"$PWD\"'\nsetsid -w bash --norc --noprofile -i 2>&1",false)
       : await runCmd('chcp 65001 >nul\r\nprompt @@CWD@@$P$_\r\n'+(tcwd?'cd /d "'+tcwd+'" 2>nul\r\n':'')+BUNSHIM+'cmd /q /k',false);
     tproc=id;
     procWatch(id,x=>{

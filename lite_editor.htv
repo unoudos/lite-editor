@@ -746,7 +746,7 @@ function mdAuto(){const d=docs[cur];if(!d)return;const on=$('pv').classList.cont
   if(d.lang==='md')mdShow(d);
   else if(d.lang==='html'&&d.text.trim()){if(cmpOpen)return;pvRef=d;$('pv').classList.add('show');pvSet(d);sync()}
   else if(on&&pvRef&&(pvRef.lang==='md'||pvRef.lang==='html'))pvClose()}
-function load(){const prev=curRef;curRef=docs[cur];if(cmpOpen&&(cmpDoc===curRef||!docs.includes(cmpDoc)))cmpDoc=(prev&&prev!==curRef&&docs.includes(prev))?prev:(docs.find(d=>d!==curRef)||null);ta.value=parte(docs[cur]);if(cmpOpen&&docs[cur].blq)toggleCmp();docs[cur].syn=checkSyntax(docs[cur].text,docs[cur].lang);$('lang').value=docs[cur].lang;tabs();render();ta.focus();ta.setSelectionRange(0,0);pos();try{mdAuto()}catch{}}
+function load(){const prev=curRef;curRef=docs[cur];if(cmpOpen&&(cmpDoc===curRef||!docs.includes(cmpDoc)))cmpDoc=(prev&&prev!==curRef&&docs.includes(prev))?prev:(docs.find(d=>d!==curRef)||null);ta.value=parte(docs[cur]);if(cmpOpen&&docs[cur].blq)toggleCmp();docs[cur].syn=checkSyntax(docs[cur].text,docs[cur].lang);$('lang').value=docs[cur].lang;tabs();render();ta.focus();ta.setSelectionRange(0,0);pos();try{mdAuto()}catch{}try{aplicaPanel()}catch{}}
 function newDoc(){docs[cur].text=todo();docs.push({name:'sin título',lang:'spork',text:'',handle:null,dirty:false,auto:true});cur=docs.length-1;load();status('Se ha abierto un archivo nuevo: «sin título».')}
 async function closeTab(i=cur){
   const d=docs[i];if(!d)return;
@@ -796,7 +796,7 @@ async function save(as){
   try{
     if(d.path&&as!==true&&window.__spkui){await escribe(d)}
     else if(window.showSaveFilePicker){
-      if(!d.handle||as===true){d.handle=await showSaveFilePicker({suggestedName:d.name});d.name=d.handle.name;d.path=null;d.lang=langOf(d.name);$('lang').value=d.lang}
+      if(!d.handle||as===true){d.handle=await showSaveFilePicker({suggestedName:d.name});d.name=d.handle.name;d.path=null;d.lang=langOf(d.name);$('lang').value=d.lang;aplicaPanel()}
       const w=await d.handle.createWritable();await w.write(d.text);await w.close();
     }else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d.text]));a.download=d.name==='sin título'?'sin_titulo.spk':d.name;a.click()}
     d.dirty=false; tabs(); render(); status('Archivo guardado: '+d.name);
@@ -979,10 +979,10 @@ function theme(t){BASE=t;OLD=false;try{localStorage.setItem('slt',t);localStorag
 function setOld(on){OLD=on;try{localStorage.setItem('slo',on?'1':'0')}catch{}applyTheme()}
 const toggleTheme=()=>theme(BASE==='dark'?'light':'dark');
 applyTheme();
-function showPane(p){document.querySelectorAll('#mt button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('p-status').hidden=p!=='status';$('p-build').hidden=p!=='build';$('p-term').hidden=p!=='term';$('tin').hidden=p!=='term';$('mp').classList.toggle('term',p==='term');if(p==='term'){tinit();setTimeout(()=>$('ti').focus(),30)}$('msg').classList.remove('hide')}
+function showPane(p){document.querySelectorAll('#mt button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('p-status').hidden=p!=='status';$('p-build').hidden=p!=='build';$('p-term').hidden=p!=='term';$('tin').hidden=p!=='term';$('mp').classList.toggle('term',p==='term');if(p==='term'){tinit();setTimeout(()=>$('ti').focus(),30)}$('msg').classList.remove('hide');$('b-msg').classList.add('on')}
 document.querySelectorAll('#mt button[data-p]').forEach(b=>b.onclick=()=>showPane(b.dataset.p));
 $('mt-clear').onclick=limpiarPaneles;
-$('lang').onchange=e=>{docs[cur].lang=e.target.value;docs[cur].auto=false;recheck();status('Lenguaje: '+LANGS[docs[cur].lang].n)};
+$('lang').onchange=e=>{docs[cur].lang=e.target.value;docs[cur].auto=false;recheck();aplicaPanel();status('Lenguaje: '+LANGS[docs[cur].lang].n)};
 
 /* ---------- fallos: sintaxis y errores de ejecución ---------- */
 const allDiag=()=>{const d=docs[cur];if(d.blq)return[];return(d.lspOn?(d.lsp||[]):(d.syn||[])).concat(d.run||[])};
@@ -2316,7 +2316,7 @@ save=async function(as){
   if(d.media){status('«'+d.name+'» no es un archivo de texto: no se guarda desde el editor.');return}
   if(V&&V.dialog&&(as===true||!d.path)){
     let f=null;try{f=await askSavePath(defSavePath(d,d.name==='sin título'?'sin_titulo.txt':d.name))}catch{}
-    if(!f)return;d.path=String(f);d.name=baseName(f);d.lang=langOf(d.name);d.auto=false;$('lang').value=d.lang;
+    if(!f)return;d.path=String(f);d.name=baseName(f);d.lang=langOf(d.name);d.auto=false;$('lang').value=d.lang;aplicaPanel();
   }
   await _save(false);
   const e=docs[cur];if(e.path&&!e.dirty)e.disk=e.text;sessSoon();
@@ -3288,9 +3288,21 @@ try{const si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){s
     const h=Math.max(40,Math.min(innerHeight-200,h0+(y0-e.clientY)));m.style.height=h+'px'});
   r.addEventListener('pointerup',e=>{r.classList.remove('on');try{localStorage.setItem('msgh',m.offsetHeight)}catch{}});
 })();
-function setPanel(on){const m=$('msg');if(on===undefined)on=m.classList.contains('hide');m.classList.toggle('hide',!on);$('b-msg').classList.toggle('on',!on);try{localStorage.setItem('slpn',on?'1':'0')}catch{}sync()}
+// El panel de abajo sale solo en los archivos que se pueden ejecutar; en txt, json, toml, yaml, ini, csv... se abre sin él.
+// En esos, si se abre a mano se recuerda por pestaña. panelPref es la preferencia de siempre para los ejecutables.
+var panelPref=(()=>{try{return localStorage.getItem('slpn')!=='0'}catch{return true}})();
+function conPanel(d){return !d.media&&(d.lang==='html'||d.lang==='ino'||!!RUNS[d.lang]||!!runCfgGet(d.lang).cmd)}
+function pintaPanel(on){$('msg').classList.toggle('hide',!on);$('b-msg').classList.toggle('on',on);sync()}
+function setPanel(on){const d=docs[cur];if(on===undefined)on=$('msg').classList.contains('hide');
+  if(conPanel(d)){panelPref=on;try{localStorage.setItem('slpn',on?'1':'0')}catch{}}else d.panel=on;pintaPanel(on)}
+function aplicaPanel(){const d=docs[cur];
+  // Buscar, Consola e IA no dependen del archivo: si están a la vista, se quedan
+  const fijo=!$('msg').classList.contains('hide')&&!!document.querySelector('#mt button.on:is([data-p=find],[data-p=term],[data-p=ia])');
+  if(conPanel(d)){pintaPanel(panelPref||fijo);return}
+  // un json, toml, xml... con fallos se abre enseñando los Mensajes
+  if(d.panel===undefined&&!fijo&&(d.syn||[]).length){showPane('prob');pintaPanel(true);return}
+  pintaPanel(d.panel??fijo)}
 $('b-msg').onclick=()=>setPanel();
-try{if(localStorage.getItem('slpn')==='0')setPanel(false)}catch{}
 load(); status('Esto es lite-editor · versión '+BUILD+'.'); status('Se ha abierto un archivo nuevo: «sin título».');
 (async()=>{
   const p=new URLSearchParams(location.search);
